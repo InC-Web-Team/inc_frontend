@@ -2,7 +2,7 @@ import { useState } from "react";
 
 /* ─── Static Data ─── */
 const LABS = ["Lab 101", "Lab 102", "Lab 103", "Lab 104", "Lab 105"];
-const DAYS = ["27 Mar 2026", "28 Mar 2026", "29 Mar 2026"];
+const DAYS = ["27 Mar 2027", "28 Mar 2027", "29 Mar 2027"];
 const SESSIONS = ["Session 1", "Session 2", "Session 3"];
 
 const PROJECT_NAMES = ["Smart Irrigation", "AI Chatbot", "Blockchain Voting", "AR Navigation", "IoT Health", "Cloud Manager", "ML Fraud"];

@@ -7,8 +7,8 @@ import {
 } from "../assets";
 
 const notifications = [
-  "🔴 Impetus registrations are now closed.",
-  "🔴 Concepts registrations are now closed.",
+  "🟢 Impetus registrations are now open.",
+  "🟢 Concepts registrations are now open.",
 ]
 
 //   export const navItems = [
@@ -184,10 +184,10 @@ const sponsors = {
 //   { id: 5, _id: 'impetus', title: "Special Event", description: "An exciting surprise awaits! Stay tuned for something unforgettable.", logo: logo, color:"bg-slate-700", team_size: '1-5 members', type: 'Unveiling Soon', date: "To Be Announced" },
 // ];
 const events = [
-  { id: 1, _id: 'impetus', title: "Impetus", description: "International Level Project Exhibition and Competition.", logo: impetus, color: "bg-slate-700", team_size: '2-5 members', type: 'Project Expo', date: "Registration Closed" },
-  { id: 2, _id: 'pradnya', title: "Pradnya", description: "Compete with the best minds in the National Level Coding Contest.", logo: pradnya, color: "bg-slate-700", team_size: '1-2 members', type: 'Coding Competition', date: "Registration Closed" },
-  { id: 3, _id: 'concepts', title: "Concepts", description: "The most grand project exhibition event Concepts for final year student.", logo: concepts, color: "bg-slate-700", team_size: '1-6 members', type: 'Project Expo', date: "Registration Closed" },
-  { id: 4, _id: 'techfiesta', title: "TechFiesta", description: "International Hackathon", logo: techfiesta, color: "bg-slate-700", team_size: '4-5 members', type: 'Hackathon', date: "Registration Closed" },
+  { id: 1, _id: 'impetus', title: "Impetus", description: "International Level Project Exhibition and Competition.", logo: impetus, color: "bg-slate-700", team_size: '2-5 members', type: 'Project Expo', date: "Registration Open" },
+  { id: 2, _id: 'pradnya', title: "Pradnya", description: "Compete with the best minds in the National Level Coding Contest.", logo: pradnya, color: "bg-slate-700", team_size: '1-2 members', type: 'Coding Competition', date: "Registration Open" },
+  { id: 3, _id: 'concepts', title: "Concepts", description: "The most grand project exhibition event Concepts for final year student.", logo: concepts, color: "bg-slate-700", team_size: '1-6 members', type: 'Project Expo', date: "Registration Open" },
+  { id: 4, _id: 'techfiesta', title: "TechFiesta", description: "International Hackathon", logo: techfiesta, color: "bg-slate-700", team_size: '4-5 members', type: 'Hackathon', date: "Registration Open" },
   { id: 5, _id: 'impetus', title: "Special Event", description: "An exciting surprise awaits! Stay tuned for something unforgettable.", logo: logo, color: "bg-slate-700", team_size: '1-5 members', type: 'Unveiling Soon', date: "To Be Announced" },
 ];
 
@@ -229,7 +229,7 @@ const eventsData = {
     // ],
 
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
         national: `&#8377;100/-`,
         international: `Free`,
@@ -246,13 +246,13 @@ const eventsData = {
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "March 27, 2026",
+    schedule: "March 27, 2027",
   },
   concepts: {
     id: 'concepts',
     logo: concepts,
     criteria: "Final year students enrolled in BE / BTech degree.",
-    schedule: "March 27, 2026",
+    schedule: "March 27, 2027",
     name: "Concepts",
     notices: [
       "1. The Participants should be present on campus and the labs during the time period allocated.",
@@ -293,7 +293,7 @@ const eventsData = {
     // ],
 
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
         national: `&#8377;300/-`,
         international: `Free`,
@@ -320,7 +320,7 @@ const eventsData = {
     prize: "Total Cash prizes worth &#8377;7 Lakh",
     note1: `🔹Judge's decision will be final.`,
     note3: `🔹Already registered candidates need not register again.`,
-    schedule: "March 27, 2026",
+    schedule: "March 27, 2027",
     criteria: `Junior Level - First or Second year students of any undergraduate degree/course.#$Senior Level - Third and Final year students of any undergraduate degree/course.`,
     logo: pradnya,
     name: "Pradnya",
@@ -365,7 +365,7 @@ const eventsData = {
       },
     ],
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
         national: `&#8377;100/-`,
         international: `Free`,

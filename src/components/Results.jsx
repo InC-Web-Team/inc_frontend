@@ -61,7 +61,7 @@ const Results = () => {
       text: "InC ",
     },
     {
-      text: "2026. ",
+      text: "2027. ",
     },
   ];
 
@@ -77,7 +77,7 @@ const Results = () => {
         >
           <h2 className={`${styles.sectionHeadText} flex flex-col sm:-space-y-2 text-white-100 pb-4 px-2 items-center`}>
             <span className='sm:text-[50px] xs:text-[40px] text-[25px] sm:hidden'>
-              Results of InC 2026.
+              Results of InC 2027.
             </span>
             <TypewriterEffectSmooth words={words} className={'max-sm:hidden'} />
           </h2>

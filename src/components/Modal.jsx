@@ -104,22 +104,22 @@ const SpringModal = ({ isOpen, setIsOpen }) => {
 										</span>
 										<span className="text-white">Hurry up! Registrations close on March 5 at 11:59 PM IST. Don&apos;t miss out!</span>
 									</li> */}
-									<li className="text-red-600 flex items-center gap-2">
+									<li className="text-green-500 flex items-center gap-2">
 										<span className="flex-shrink-0">
 											<IconCircleFilled className="w-4 h-4" />
 										</span>
-										<span className="text-white">Registrations for Impetus are now officially closed.</span>
-									</li><li className="text-red-600 flex items-center gap-2">
+										<span className="text-white">Registrations for Impetus are now open.</span>
+									</li><li className="text-green-500 flex items-center gap-2">
 										<span className="flex-shrink-0">
 											<IconCircleFilled className="w-4 h-4" />
 										</span>
-										<span className="text-white">Registrations for Concepts are now officially closed.</span>
+										<span className="text-white">Registrations for Concepts are now open.</span>
 									</li>
 									<li className="text-green-500 flex items-center gap-2">
 										<span className="flex-shrink-0">
 											<IconCircleFilled className="w-4 h-4" />
 										</span>
-										<span className="text-white">Registrations for Pradnya are now officially closed.</span>
+										<span className="text-white">Registrations for Pradnya are now open.</span>
 									</li>
 								</ul>
 								<div className="flex gap-2">
