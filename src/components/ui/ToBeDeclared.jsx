@@ -7,6 +7,6 @@ export const ToBeDeclared = ({ children }) => (
       <p className="text-3xl font-semibold tracking-tight sm:text-5xl">To be declared soon</p>
       <p className="mt-5 max-w-[46ch] text-slate-300 sm:text-lg">{children}</p>
     </div>
-    <img loading="lazy" src={bottom_lg} alt="" className="mx-auto w-56 self-end sm:w-72" />
+    <img loading="lazy" src={bottom_lg} alt="" className="mx-auto aspect-square w-56 self-end object-contain object-bottom sm:w-72" />
   </div>
 );

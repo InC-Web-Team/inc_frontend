@@ -8,9 +8,9 @@ import scrollToTop from '../utils/scrollToTop';
 import { cn } from '../lib/utils';
 
 const Fact = ({ label, children }) => (
-  <div className='border-t border-slate-700 py-5'>
+  <div className='border-t border-slate-800 py-4 first:border-t-0'>
     <dt className='text-sm text-slate-400'>{label}</dt>
-    <dd className='mt-1 text-lg font-medium'>{children}</dd>
+    <dd className='mt-1 font-medium'>{children}</dd>
   </div>
 );
 
@@ -78,7 +78,8 @@ const EventDetails = () => {
       </header>
 
       <div className='mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.9fr]'>
-        <dl className='self-start border-b border-slate-700'>
+        <div className='panel self-start p-6 sm:p-8 lg:sticky lg:top-24'>
+        <dl className='-mt-4'>
           <Fact label='Eligibility'>
             {data.criteria.split('#$').map((c) => <span key={c} className='block [&+&]:mt-2'>{c}</span>)}
           </Fact>
@@ -87,6 +88,12 @@ const EventDetails = () => {
           <Fact label='Fee per team'>{fees.national} for national entries, free for international entries</Fact>
           <Fact label='Prizes'>{data.prize}</Fact>
         </dl>
+        {isRegistrationOpen && (
+          <Link to={`/register/${data.id}`} className='btn btn-primary mt-4 w-full'>
+            Register for {data.name} <IconArrowRight size={20} aria-hidden='true' />
+          </Link>
+        )}
+        </div>
 
         <div className='space-y-14'>
           <Block title='About the event'>
@@ -95,9 +102,9 @@ const EventDetails = () => {
 
           {data.domains && (
             <Block title='Domains'>
-              <ul className='grid gap-x-10 sm:grid-cols-2'>
+              <ul className='flex flex-wrap gap-3'>
                 {data.domains.map((domain) => (
-                  <li key={domain} className='border-t border-slate-800 py-3 text-slate-200'>{domain}</li>
+                  <li key={domain} className='rounded-lg border border-slate-700 bg-tertiary px-4 py-2.5 text-slate-200'>{domain}</li>
                 ))}
               </ul>
             </Block>

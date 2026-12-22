@@ -4,9 +4,10 @@ import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
 import { events } from "../constants";
 import { styles } from "../styles";
 import { cn } from "../lib/utils";
+import { Reveal } from "./ui/Reveal";
 
-const cardClass = "panel group relative flex h-full overflow-hidden transition-transform duration-300 ease-out";
-const linkedClass = "hover:-translate-y-1 motion-reduce:hover:translate-y-0";
+const cardClass = "panel group relative flex h-full overflow-hidden transition-[transform,box-shadow] duration-300 ease-out";
+const linkedClass = "hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(23,70,162,0.75)] motion-reduce:hover:translate-y-0";
 const titleClass = "text-2xl font-semibold tracking-tight transition-colors duration-200 sm:text-3xl";
 
 const Facts = ({ event }) => (
@@ -67,19 +68,22 @@ const OtherEvent = ({ event }) => {
 };
 
 const Events = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
+  <section className="relative isolate">
+    <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_30%,rgba(23,70,162,0.28),transparent_50%),radial-gradient(ellipse_at_100%_85%,rgba(212,98,28,0.12),transparent_45%)] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]" aria-hidden="true" />
+    <div className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
     <span className="hash-span" id="events">&nbsp;</span>
     <h2 className={styles.sectionHeadText}>Events</h2>
     <p className="mt-4 max-w-[60ch] text-lg text-slate-300">
       Choose the event that suits your year and register directly, or read its eligibility, fees and rules first.
     </p>
     <ul className="mt-12 grid gap-6 lg:grid-cols-6">
-      {events.map((event) => (
-        <li key={event.id} className={event.art ? "lg:col-span-2" : "lg:col-span-3"}>
+      {events.map((event, index) => (
+        <Reveal as="li" key={event.id} delay={(index % 3) * 0.08} className={event.art ? "lg:col-span-2" : "lg:col-span-3"}>
           {event.art ? <MainEvent event={event} /> : <OtherEvent event={event} />}
-        </li>
+        </Reveal>
       ))}
     </ul>
+    </div>
   </section>
 );
 

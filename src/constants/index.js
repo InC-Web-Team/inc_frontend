@@ -59,6 +59,11 @@ const navLinks = [
     title: "Committee",
   },
   {
+    id: "contact",
+    isHome: true,
+    title: "Contact",
+  },
+  {
     id: "register",
     isHome: false,
     title: "Register",

@@ -5,7 +5,8 @@ import { navLinks } from '../constants'
 const linkClass = 'underline-offset-4 transition-colors duration-200 hover:text-orange-100 hover:underline'
 
 const Footer = () => (
-  <footer className='w-full border-t border-slate-800 bg-tertiary'>
+  <footer className='w-full bg-tertiary'>
+    <div className='h-px bg-gradient-to-r from-dark-blue via-light-blue to-orange-100' aria-hidden='true' />
     <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-[1.4fr_1.4fr_1fr_1fr]'>
       <Link to='/' className='flex items-center gap-3 self-start'>
         <img loading='lazy' src={logo} alt='' className='size-14' />

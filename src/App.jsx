@@ -5,7 +5,10 @@ import Hero from "./components/HeroParallax";
 import Events from "./components/Events";
 import Notification from "./components/Modal";
 import RegisterHome from "./components/RegisterHome";
+import Contact from "./components/Contact";
+import HowToRegister from "./components/HowToRegister";
 import AnimatedCounter from "./components/AnimatedCounter";
+import { MotionConfig } from "framer-motion";
 import { ToastContainer, Zoom } from "react-toastify";
 import PageNotFound from "./components/PageNotFound";
 import Footer from "./components/footer";
@@ -62,6 +65,7 @@ const App = () => {
 
           <div className="relative z-0 bg-primary min-h-full" key={location.pathname}>
             <main>
+            <MotionConfig reducedMotion="user">
             <Suspense fallback={<PageLoading />}>
             <Routes>
               {/* PUBLIC ROUTES */}
@@ -72,9 +76,11 @@ const App = () => {
                   <>
                     <Hero key="hero-component" />
                     <Events key="events-component" />
+                    <HowToRegister />
                     <About />
                     <AnimatedCounter />
                     <Sponsors />
+                    <Contact />
                     <Notification />
                   </>
                 }
@@ -117,6 +123,7 @@ const App = () => {
               <Route path="*" element={<PageNotFound />} />
             </Routes>
             </Suspense>
+            </MotionConfig>
             </main>
 
             <Footer />
