@@ -14,6 +14,7 @@ import { cn } from '../lib/utils'
 
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
   const [ processLogout, { isFetching } ] = useLazyProcessLogoutQuery();
   const dispatch = useDispatch();
@@ -48,6 +49,13 @@ const Navbar = () => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const handleLogout = async (e) => {
@@ -91,7 +99,10 @@ const Navbar = () => {
   };
 
   return (
-    <header ref={menuRef} className='fixed inset-x-0 top-0 z-30 border-b border-slate-800 bg-primary'>
+    <header ref={menuRef} className={cn(
+      'fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+      toggle ? 'border-line bg-primary' : scrolled ? 'border-line bg-primary/70 backdrop-blur-lg' : 'border-transparent'
+    )}>
       <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8'>
         <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
           <a href="https://pict.edu" target="_blank" rel="noopener noreferrer" className='shrink-0'>
@@ -130,7 +141,7 @@ const Navbar = () => {
         <nav
           id='mobile-menu'
           aria-label='Main'
-          className={cn('max-h-[calc(100svh-72px)] overflow-y-auto border-t border-slate-800 bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
+          className={cn('max-h-[calc(100svh-72px)] overflow-y-auto border-t border-line bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
         >
           <ul className='mx-auto flex max-w-7xl flex-col gap-2 text-lg'>
             {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}

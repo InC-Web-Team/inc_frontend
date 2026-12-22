@@ -1,46 +1,64 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { IconArrowUp } from '@tabler/icons-react'
 import { logo } from '../assets'
-import { navLinks } from '../constants'
+import { events, navLinks } from '../constants'
+import scrollToTop from '../utils/scrollToTop'
 
-const linkClass = 'underline-offset-4 transition-colors duration-200 hover:text-orange-100 hover:underline'
+const linkClass = 'inline-block py-1.5 transition-colors duration-200 hover:text-orange-100'
 
-const Footer = () => (
-  <footer className='w-full bg-tertiary'>
-    <div className='h-px bg-gradient-to-r from-dark-blue via-light-blue to-orange-100' aria-hidden='true' />
-    <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-[1.4fr_1.4fr_1fr_1fr]'>
-      <Link to='/' className='flex items-center gap-3 self-start'>
-        <img loading='lazy' src={logo} alt='' className='size-14' />
-        <span>
-          <span className='block text-xl font-semibold'>InC 2027</span>
-          <span className='block text-sm text-slate-300'>Impetus and Concepts</span>
-        </span>
-      </Link>
-      <div>
-        <h2 className='font-semibold'>Address</h2>
-        <address className='mt-3 max-w-[34ch] text-sm not-italic leading-relaxed text-slate-300'>
-          Pune Institute of Computer Technology, Sr. No. 27, near Trimurti Chowk, Dhankawadi, Pune, Maharashtra 411043
-        </address>
-      </div>
-      <div>
-        <h2 className='font-semibold'>Contact</h2>
-        <a href='mailto:inc@pict.edu' className={`mt-3 inline-block text-sm text-slate-300 ${linkClass}`}>inc@pict.edu</a>
-      </div>
-      <nav aria-label='Footer'>
-        <h2 className='font-semibold'>Explore</h2>
-        <ul className='mt-3 space-y-2 text-sm text-slate-300'>
-          {navLinks.map(({ id, isHome, title }) => (
-            <li key={id}><Link to={isHome ? `/#${id}` : `/${id}`} className={linkClass}>{title}</Link></li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+const Column = ({ title, links }) => (
+  <nav aria-label={`Footer: ${title}`}>
+    <h3 className='text-sm text-slate-400'>{title}</h3>
+    <ul className='mt-3 font-medium'>
+      {links.map(({ to, label }) => <li key={to}><Link to={to} className={linkClass}>{label}</Link></li>)}
+    </ul>
+  </nav>
+)
+
+const Footer = () => {
+  // no invitation to register for visitors who are already registering
+  const isRegistering = useLocation().pathname.startsWith('/register')
+
+  return (
+  <footer className='w-full border-t border-line bg-tertiary'>
     <div className='mx-auto w-full max-w-7xl px-4 sm:px-8'>
-    <div className='flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-slate-800 py-6 text-sm text-slate-400'>
-      <p>© 2027 PICT InC. All rights reserved.</p>
-      <p>Designed and developed by the InC web team.</p>
-    </div>
+      {!isRegistering && <div className='flex flex-col gap-8 border-b border-line py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between'>
+        <h2 className='text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl'>
+          Join us at PICT, Pune <span className='block text-orange-100'>12, 13 and 15 March 2027</span>
+        </h2>
+        <Link to='/register' className='btn btn-primary min-h-[54px] self-start px-7 text-lg lg:self-auto'>Register now</Link>
+      </div>}
+
+      <div className='grid grid-cols-2 gap-x-8 gap-y-12 py-14 lg:grid-cols-[1.7fr_1.5fr_0.8fr_0.8fr]'>
+        <Link to='/' className='col-span-2 flex items-center gap-4 self-start lg:col-span-1'>
+          <img loading='lazy' src={logo} alt='' className='size-16' />
+          <span>
+            <span className='block text-2xl font-semibold tracking-tight'>InC 2027</span>
+            <span className='block text-slate-300'>Impetus and Concepts</span>
+          </span>
+        </Link>
+        <div className='col-span-2 lg:col-span-1'>
+          <h3 className='text-sm text-slate-400'>Contact</h3>
+          <a href='mailto:inc@pict.edu' className={`mt-3 text-lg font-medium ${linkClass}`}>inc@pict.edu</a>
+          <address className='mt-2 max-w-[36ch] not-italic leading-relaxed text-slate-300'>
+            Pune Institute of Computer Technology, Sr. No. 27, near Trimurti Chowk, Dhankawadi, Pune, Maharashtra 411043
+          </address>
+        </div>
+        <Column title='Events' links={events.filter((event) => event.art).map(({ _id, title }) => ({ to: `/events/${_id}`, label: title }))} />
+        <Column title='Explore' links={navLinks.map(({ id, isHome, title }) => ({ to: isHome ? `/#${id}` : `/${id}`, label: title }))} />
+      </div>
+
+      {/* the space on the right keeps the last line clear of the notification button */}
+      <div className='flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line py-6 pr-16 text-sm text-slate-400 min-[1440px]:pr-0'>
+        <p>© 2027 PICT InC. All rights reserved.</p>
+        <p>Designed and developed by the InC web team.</p>
+        <button type='button' onClick={scrollToTop} className='inline-flex items-center gap-1.5 py-2 font-medium text-white-100 transition-colors duration-200 hover:text-orange-100'>
+          Back to top <IconArrowUp size={18} aria-hidden='true' />
+        </button>
+      </div>
     </div>
   </footer>
-)
+  )
+}
 
 export default Footer

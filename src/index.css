@@ -44,13 +44,8 @@
 }
 
 @layer components {
-  /* The InC signature: a one pixel blue-to-orange edge on a softly rounded panel. */
   .panel {
-    @apply rounded-xl;
-    border: 1px solid transparent;
-    background:
-      linear-gradient(theme('colors.tertiary'), theme('colors.tertiary')) padding-box,
-      linear-gradient(to right, theme('colors.dark-blue'), theme('colors.light-blue'), theme('colors.orange-100')) border-box;
+    @apply rounded-xl border border-line bg-tertiary;
   }
 
   .btn {
@@ -67,23 +62,65 @@
   }
 
   .btn-outline {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(theme('colors.black-100'), theme('colors.black-100')) padding-box,
-      linear-gradient(to right, theme('colors.dark-blue'), theme('colors.light-blue'), theme('colors.orange-100')) border-box;
+    @apply border border-white-100/30 enabled:hover:border-white-100;
   }
 
-  a.btn-outline:hover,
-  .btn-outline:enabled:hover {
-    @apply text-orange-100;
+  a.btn-outline {
+    @apply hover:border-white-100;
   }
 
   .field {
-    @apply w-full min-h-[48px] rounded-lg border border-slate-600 bg-black-100 px-4 py-2.5 text-base text-white-100
-      placeholder:text-slate-400 transition-colors duration-200 hover:border-light-blue
-      focus:border-light-blue focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-light-blue
-      disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-slate-600
-      aria-[invalid=true]:border-red-400;
+    @apply w-full min-h-[56px] rounded-lg border border-white-100/[0.14] bg-white-100/[0.045] px-4 py-3.5 text-base text-white-100
+      placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200
+      hover:border-white-100/30 hover:bg-white-100/[0.07]
+      focus:border-orange-100 focus:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-100/20
+      aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus-visible:ring-red-400/20
+      disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-slate-300 disabled:hover:border-white-100/[0.14];
+  }
+
+  .field option {
+    @apply bg-tertiary text-white-100;
+  }
+
+  /* Text that the browser fills in keeps the colours of the field */
+  .field:autofill {
+    -webkit-text-fill-color: theme('colors.white-100');
+    box-shadow: inset 0 0 0 100px #0c2029;
+  }
+
+  /* An option that can be selected anywhere on its tile */
+  .tile {
+    @apply flex min-h-[56px] cursor-pointer items-center gap-3.5 rounded-lg border border-white-100/[0.14] bg-white-100/[0.045] px-4 py-3
+      font-medium leading-snug transition-[background-color,border-color,box-shadow] duration-200
+      hover:border-white-100/30 hover:bg-white-100/[0.07]
+      has-[:checked]:border-orange-100 has-[:checked]:bg-orange-100/10
+      has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange-100/20
+      has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60;
+  }
+
+  .tick {
+    @apply grid size-[22px] shrink-0 cursor-[inherit] appearance-none place-items-center rounded-md border-[1.5px] border-white-100/40 bg-transparent
+      transition-colors duration-200 checked:border-orange-100 checked:bg-orange-100 focus-visible:outline-none;
+  }
+
+  .tick[type='radio'] {
+    @apply rounded-full checked:bg-transparent;
+  }
+
+  .tick:checked::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    background: theme('colors.primary');
+    clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 20%, 84% 6%, 38% 66%);
+  }
+
+  .tick[type='radio']:checked::before {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: theme('colors.orange-100');
+    clip-path: none;
   }
 }
 
@@ -131,10 +168,8 @@ input:-webkit-autofill {
 }
 
 .Toastify__toast {
-  border: 1px solid transparent !important;
-  background:
-    linear-gradient(#000609, #000609) padding-box,
-    linear-gradient(to right, #1746A2, #5F9DF7, #d4621c) border-box !important;
+  border: 1px solid rgba(255, 247, 233, 0.18) !important;
+  background: #041b26 !important;
   color: #FFF7E9 !important;
   border-radius: 10px !important;
   overflow: hidden !important;

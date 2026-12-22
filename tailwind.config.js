@@ -18,6 +18,7 @@ const config = {
         'light-blue': '#5F9DF7',
         "white-100": "#FFF7E9",
         'orange-100': '#d4621c',
+        line: 'rgba(255, 247, 233, 0.13)',
       },
       boxShadow: {
         card: "0px 35px 120px -15px #211e35",

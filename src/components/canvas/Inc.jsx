@@ -1,55 +1,72 @@
-import { Suspense, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from "@react-three/drei";
+import { Edges, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import { useInView, useReducedMotion } from "framer-motion";
-import { MeshStandardMaterial } from "three";
+import { BoxGeometry, MeshStandardMaterial } from "three";
 
 const MODEL = "/inc4.gltf";
-const HALF_TURN = Math.PI / 2;
+const box = new BoxGeometry(2, 2, 2);
 
-const GLOW = new MeshStandardMaterial({ color: "#ffffff", emissive: "#fff1d6", emissiveIntensity: 1.1, roughness: 0.3 });
+// The original InC cube, with satin faces and solid white letters that cast their own shadows
+const Cube = () => {
+  const { scene } = useGLTF(MODEL);
 
-// The InC logo: I on light blue, N on blue, C on amber. Each face looks along +z before it is turned into place.
-const FACES = [
-  { letter: "I", color: "#4f97f2", rotation: [-HALF_TURN, 0, -HALF_TURN] },
-  { letter: "I", color: "#4f97f2", rotation: [HALF_TURN, 0, 0] },
-  { letter: "N", color: "#3f83e6", rotation: [0, -HALF_TURN, 0] },
-  { letter: "N", color: "#3f83e6", rotation: [0, HALF_TURN, 0] },
-  { letter: "C", color: "#ff9d1c", rotation: [0, 0, 0] },
-  { letter: "C", color: "#ff9d1c", rotation: [0, Math.PI, 0] },
-];
+  const cube = useMemo(() => {
+    const copy = scene.clone(true);
+    copy.traverse((part) => {
+      if (!part.isMesh) return;
+      part.castShadow = true;
+      part.receiveShadow = true;
+      if (part.name.startsWith("Text")) {
+        part.material = new MeshStandardMaterial({ color: "#fbf8f1", emissive: "#fbf8f1", emissiveIntensity: 0.16, side: part.material.side, roughness: 0.45 });
+      } else {
+        part.material = new MeshStandardMaterial({
+          color: part.material.color,
+          side: part.material.side,
+          metalness: 0.2,
+          roughness: 0.5,
+        });
+      }
+    });
+    return copy;
+  }, [scene]);
 
-const Face = ({ letter, color, rotation }) => {
-  const { nodes } = useGLTF(MODEL);
-  const { geometry } = nodes[{ I: "Text006", N: "Text004", C: "Text002" }[letter]];
+  // the cube's own tilt inside the model, so that the lit edges sit exactly on it
+  const tilt = useMemo(() => scene.getObjectByName("Cube001").quaternion.clone(), [scene]);
+
   return (
-    <group rotation={rotation}>
-      <RoundedBox args={[1.8, 1.8, 0.12]} radius={0.055} smoothness={6} position={[0, 0, 1]}>
-        <meshPhysicalMaterial color={color} metalness={0.1} roughness={0.26} clearcoat={1} clearcoatRoughness={0.06} envMapIntensity={1.15} />
-      </RoundedBox>
-      {/* the letters are modelled lying down, slightly off centre */}
-      <mesh geometry={geometry} material={GLOW} position={[0, -0.06, 1.13]} rotation-x={HALF_TURN} scale={[1.5, 1, 1.5]} />
+    <group scale={1.5} position={[0, 0.1, 0]} rotation={[Math.PI / 4, 1, 0.4]}>
+      <primitive object={cube} />
+      <mesh geometry={box} quaternion={tilt}>
+        <meshBasicMaterial visible={false} />
+        <Edges threshold={15} color="#a9d2ff" lineWidth={1.4} transparent opacity={0.55} />
+      </mesh>
     </group>
   );
 };
 
-const Cube = ({ still }) => {
-  const cube = useRef();
-
-  useFrame(({ clock }) => {
-    const t = still ? 0 : clock.elapsedTime;
-    // A slow swing about the logo's own angle, so that I, N and C stay in view
-    cube.current.rotation.y = Math.sin(t * 0.45) * 0.36;
-    cube.current.rotation.x = Math.sin(t * 0.32) * 0.05;
-    cube.current.position.y = Math.sin(t * 0.8) * 0.06;
-  });
+// The lights turn with the viewer, so whichever faces are in view are well lit
+const Lights = () => {
+  const rig = useRef();
+  useFrame(({ camera }) => { rig.current.rotation.y = Math.atan2(camera.position.x, camera.position.z); });
 
   return (
-    <group ref={cube}>
-      <RoundedBox args={[2.04, 2.04, 2.04]} radius={0.13} smoothness={6}>
-        <meshPhysicalMaterial color="#3f6fc4" metalness={0.9} roughness={0.3} clearcoat={1} clearcoatRoughness={0.1} envMapIntensity={2} />
-      </RoundedBox>
-      {FACES.map((face, i) => <Face key={i} {...face} />)}
+    <group ref={rig}>
+      <hemisphereLight intensity={1.7} color="#ffffff" groundColor="#a9b4cc" />
+      <directionalLight
+        position={[-3.5, 5, 6]}
+        intensity={1.5}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.02}
+        shadow-radius={5}
+        shadow-camera-left={-4}
+        shadow-camera-right={4}
+        shadow-camera-top={4}
+        shadow-camera-bottom={-4}
+      />
+      <directionalLight position={[3, -4, 7]} intensity={1.1} color="#ffeedb" />
     </group>
   );
 };
@@ -62,29 +79,24 @@ export default function IncCanvas() {
   return (
     <div ref={wrapper} className="h-full w-full">
       <Canvas
+        shadows
+        flat
         dpr={[1, 2]}
         // nothing is drawn while the cube is off screen
         frameloop={inView && !still ? "always" : "demand"}
-        camera={{ fov: 29, near: 0.1, far: 50, position: [-5.1, 4.3, 5.1] }}
-        gl={{ antialias: true, alpha: true }}
+        camera={{ fov: 45, near: 0.1, far: 200, position: [-4, 3, 6] }}
         className="cursor-grab active:cursor-grabbing [&_canvas]:![touch-action:pan-y]"
       >
         <Suspense fallback={null}>
-          <ambientLight intensity={0.25} />
-          {/* Lights placed close to the faces, so that each one falls off across its surface */}
-          <pointLight position={[-0.9, 3.1, -0.9]} intensity={8} color="#e4f0ff" />
-          <pointLight position={[-3, 1.5, -0.4]} intensity={16} color="#8fc0ff" />
-          <pointLight position={[1.1, 1.5, 3]} intensity={18} color="#ffd49a" />
-          <pointLight position={[-3.4, -1.6, 3.4]} intensity={10} color="#3f86ff" />
+          <Lights />
           {/* A studio built in the scene, so the reflections need no download */}
           <Environment resolution={256} frames={1}>
-            <Lightformer form="rect" intensity={2.2} position={[0, 5, 0]} rotation-x={HALF_TURN} scale={[7, 7, 1]} />
-            <Lightformer form="rect" intensity={1.6} color="#a9d0ff" position={[-6, 1, 2]} rotation-y={HALF_TURN} scale={[5, 2.5, 1]} />
-            <Lightformer form="rect" intensity={1.8} color="#ffc27a" position={[3, 0.5, 6]} rotation-y={Math.PI} scale={[3, 5, 1]} />
-            <Lightformer form="ring" intensity={1.2} color="#ffffff" position={[-4, 3, 6]} scale={2.2} />
+            <Lightformer form="rect" intensity={0.55} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 8, 1]} />
+            <Lightformer form="rect" intensity={0.6} color="#a9d0ff" position={[-7, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+            <Lightformer form="rect" intensity={0.8} color="#ffd9a8" position={[4, 0, 7]} rotation-y={Math.PI} scale={[4, 6, 1]} />
           </Environment>
-          <Cube still={still} />
-          <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={0.7} maxPolarAngle={1.9} />
+          <Cube />
+          <OrbitControls autoRotate={!still} autoRotateSpeed={2} enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 2} maxPolarAngle={Math.PI / 2} />
         </Suspense>
       </Canvas>
     </div>

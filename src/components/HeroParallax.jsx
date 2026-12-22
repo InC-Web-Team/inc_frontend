@@ -10,7 +10,7 @@ import flareCurve from "../assets/flare_curve.webp";
 const IncCanvas = lazy(() => import("./canvas/Inc"));
 
 const FACTS = [
-  { label: "Dates", value: "27 to 29 March 2027" },
+  { label: "Dates", value: "12, 13 and 15 March 2027" },
   { label: "Venue", value: "PICT, Dhankawadi, Pune" },
   { label: "Prize pool", value: "More than ₹7 lakh" },
 ];
@@ -36,7 +36,7 @@ const Hero = () => {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-x-6 gap-y-4 px-4 pb-10 pt-28 sm:px-8 lg:min-h-[calc(100svh-17rem)] lg:grid-cols-[1.15fr_1fr] lg:pb-8 lg:pt-24">
         <div>
-          <motion.h1 {...rise(0)} className="text-[clamp(2.75rem,min(6.4vw,10.5svh),5.25rem)] font-bold leading-[1] tracking-tight">
+          <motion.h1 {...rise(0)} className="text-[clamp(2.75rem,min(6.4vw,10.5svh),5.25rem)] font-semibold leading-[1.02] tracking-tight">
             Impetus and Concepts <span className="text-orange-100">2027</span>
           </motion.h1>
           <motion.p {...rise(1)} className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate-200">
@@ -54,7 +54,7 @@ const Hero = () => {
           </motion.dl>
 
           <motion.div {...rise(3)} className="mt-8 flex flex-wrap gap-4">
-            <Link to="/register" className="btn btn-primary min-h-[54px] px-7 text-lg shadow-[0_12px_36px_-10px_rgba(212,98,28,0.8)]">
+            <Link to="/register" className="btn btn-primary min-h-[54px] px-7 text-lg">
               Register now <IconArrowRight size={22} aria-hidden="true" />
             </Link>
             <Link to="/#events" className="btn btn-outline min-h-[54px] px-7 text-lg">Explore the events</Link>

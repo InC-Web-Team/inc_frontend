@@ -9,7 +9,7 @@ const styles = {
       "text-[#dfd9ff] font-medium lg:text-[30px] sm:text-[26px] xs:text-[20px] text-[16px] lg:leading-[40px]",
   
     sectionHeadText:
-      "text-white-100 font-bold tracking-tight text-3xl sm:text-4xl lg:text-5xl",
+      "text-white-100 font-semibold tracking-tight text-4xl sm:text-5xl lg:text-6xl",
     sectionSubText:
       "sm:text-[18px] text-center text-[14px] text-orange-100 uppercase tracking-wider",
   };
