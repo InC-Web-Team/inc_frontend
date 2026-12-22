@@ -98,18 +98,16 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
     //   toast.info("Registrations closed for PICT.")
     //   return;
     // }
-    if(event === "concepts"){
-      setFormData((prev) => ({...prev, year: "BE"}));
-    }
-    if(validateCollegeDetails(event, formData)){
+    const data = event === "concepts" ? { ...formData, year: "BE" } : formData;
+    if(validateCollegeDetails(event, data)){
       toast.error("Fill all the required details correctly!")
       return;
     }
     try{
       const ticket = window.localStorage.getItem('ticket') || '';
-      await stepThree({ event_name: event, ticket, data: formData }).unwrap()
+      await stepThree({ event_name: event, ticket, data }).unwrap()
       toast.success('College Details Saved')
-      dispatch(submit_step3(formData))
+      dispatch(submit_step3(data))
       nextStep()
     }
     catch(error){

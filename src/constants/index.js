@@ -9,6 +9,7 @@ import {
 const notifications = [
   "🟢 Impetus registrations are now open.",
   "🟢 Concepts registrations are now open.",
+  "🟢 Pradnya registrations are now open.",
 ]
 
 //   export const navItems = [
@@ -417,6 +418,8 @@ const eventsData = {
     // ],
 
     registrations: {
+      // The admin panel and backend cannot verify Nova entries yet
+      isRegistrationOpen: false,
       fees: {
         national: `&#8377;300/-`,
         international: `Free`,
@@ -445,7 +448,7 @@ const eventsData = {
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "March 27, 2026",
+    schedule: "March 27, 2027",
   }, 
   */
 };
