@@ -139,6 +139,6 @@ const VerifyTicket = ({data}) => {
   }
 
   return (
-    <Button variant='outlined' sx={{borderRadius: 0}} onClick={handleVerification}>Verify</Button>
+    <Button variant='outlined' sx={{borderRadius: '8px'}} onClick={handleVerification}>Verify</Button>
   )
 }

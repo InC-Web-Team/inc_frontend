@@ -122,7 +122,7 @@ const JudgeEvaluate = () => {
               <Button
                 variant="outlined"
                 sx={{
-                  borderRadius: 0,
+                  borderRadius: '8px',
                   width: "fit-content",
                   fontSize: { xs: "0.75rem", sm: "0.875rem" },
                   padding: { xs: "4px 8px", sm: "6px 12px" },
@@ -151,7 +151,7 @@ const JudgeEvaluate = () => {
               <Button
               variant="outlined"
               sx={{
-                borderRadius: 0,
+                borderRadius: '8px',
                 width: "fit-content",
                 fontSize: { xs: "0.75rem", sm: "0.875rem" },
                 padding: { xs: "4px 8px", sm: "6px 12px" },
@@ -183,7 +183,7 @@ const AbstractModal = ({data}) => {
       <Button
         variant="outlined"
         sx={{
-          borderRadius: 0,
+          borderRadius: '8px',
           width: "fit-content",
           fontSize: { xs: "0.75rem", sm: "0.875rem" },
           padding: { xs: "4px 8px", sm: "6px 12px" },
@@ -203,7 +203,7 @@ const StyledDialog = styled(Dialog)(() => ({
     width: "100%",
     maxWidth: "800px",
     margin: "16px",
-    borderRadius: "0px",
+    borderRadius: "12px",
   }
 }));
 

@@ -31,7 +31,7 @@ const AdminStats = () => {
       
       <div className='flex items-center justify-between'>
         <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>Evaluation progress: <span className='capitalize'>{event_name}</span></h2>
-        <Button variant='outlined' sx={{borderRadius: 0, width: 'fit-content', '&.Mui-disabled': {color: 'rgba(255, 255, 255, 0.7)', borderColor: 'rgba(255, 255, 255, 0.7)',}}} onClick={() => {refetch()}} disabled={isLoadingStats}> <IconRefresh /> </Button> 
+        <Button variant='outlined' sx={{borderRadius: '8px', width: 'fit-content', '&.Mui-disabled': {color: 'rgba(255, 255, 255, 0.7)', borderColor: 'rgba(255, 255, 255, 0.7)',}}} onClick={() => {refetch()}} disabled={isLoadingStats}> <IconRefresh /> </Button> 
       </div>
 
       <div style={{ height: '500px', width: '100%' }}>

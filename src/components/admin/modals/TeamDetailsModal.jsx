@@ -12,7 +12,7 @@ const TeamDetailsModal = ({ data }) => {
 
   return (
     <div>
-      <Button variant="outlined" sx={{ borderRadius: 0 }} color="primary" onClick={handleOpen}>
+      <Button variant="outlined" sx={{ borderRadius: '8px' }} color="primary" onClick={handleOpen}>
         View Team
       </Button>
       <DataDisplayModal open={open} onClose={handleClose} data={data || []} />
@@ -25,7 +25,7 @@ const StyledDialog = styled(Dialog)(() => ({
     width: "100%",
     maxWidth: "800px",
     margin: "16px",
-    borderRadius: "0px",
+    borderRadius: "12px",
   }
 }));
 
@@ -142,7 +142,7 @@ const ChildModal = ({ email }) => {
     >
       <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 400, bgcolor: "#021720", p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
         {isFetching ? <Loader /> : <img src={imageURL} alt="collge id image" className="object-contain"/>}
-        <Button onClick={handleClose} variant="outlined" sx={{borderRadius: 0}}>Close</Button>
+        <Button onClick={handleClose} variant="outlined" sx={{borderRadius: '8px'}}>Close</Button>
       </Box>
     </Modal>
     </>

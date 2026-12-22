@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { IconArrowRight, IconCalendarEvent, IconMapPin } from "@tabler/icons-react";
 
 import scrollToTop from "../utils/scrollToTop";
+import Domains from "./Domains";
 import flareCurve from "../assets/flare_curve.webp";
 
 const IncCanvas = lazy(() => import("./canvas/Inc"));
@@ -16,12 +17,12 @@ const Hero = () => {
 
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_75%_0%,rgba(23,70,162,0.45),transparent_60%),radial-gradient(ellipse_at_100%_100%,rgba(212,98,28,0.22),transparent_50%)]" />
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_75%_0%,rgba(23,70,162,0.45),transparent_60%),radial-gradient(ellipse_at_100%_100%,rgba(212,98,28,0.22),transparent_50%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
       <div className="absolute inset-0 -z-20 bg-grid-white/[0.04] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
-      <div className="mx-auto grid min-h-[100svh] w-full max-w-7xl items-center gap-6 px-4 pb-12 pt-28 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-4 pb-10 pt-28 sm:px-8 lg:min-h-[calc(100svh-17rem)] lg:grid-cols-[1.15fr_1fr] lg:pb-10 lg:pt-28">
         <div>
-          <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-tight">
+          <h1 className="text-[clamp(2.75rem,min(6.4vw,10svh),5.25rem)] font-bold leading-[1.02] tracking-tight">
             Impetus and Concepts <span className="text-orange-100">2027</span>
           </h1>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate-300">
@@ -46,7 +47,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[460px] lg:max-w-none" aria-hidden="true">
+        <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[min(500px,56svh)]" aria-hidden="true">
           <img
             src={flareCurve}
             alt=""
@@ -58,6 +59,10 @@ const Hero = () => {
             </Suspense>
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-8 sm:pb-20">
+        <Domains />
       </div>
     </section>
   );

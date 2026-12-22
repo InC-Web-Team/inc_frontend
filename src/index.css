@@ -44,8 +44,9 @@
 }
 
 @layer components {
-  /* The InC signature: a one pixel blue-to-orange edge on a square panel. */
+  /* The InC signature: a one pixel blue-to-orange edge on a softly rounded panel. */
   .panel {
+    @apply rounded-xl;
     border: 1px solid transparent;
     background:
       linear-gradient(theme('colors.tertiary'), theme('colors.tertiary')) padding-box,
@@ -53,7 +54,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-2.5 font-semibold whitespace-nowrap
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-2.5 font-semibold whitespace-nowrap
       transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
@@ -78,7 +79,7 @@
   }
 
   .field {
-    @apply w-full min-h-[48px] border border-slate-600 bg-black-100 px-4 py-2.5 text-base text-white-100
+    @apply w-full min-h-[48px] rounded-lg border border-slate-600 bg-black-100 px-4 py-2.5 text-base text-white-100
       placeholder:text-slate-400 transition-colors duration-200 hover:border-light-blue
       focus:border-light-blue focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-light-blue
       disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-slate-600
@@ -130,11 +131,13 @@ input:-webkit-autofill {
 }
 
 .Toastify__toast {
-  background: #000609 !important;
   border: 1px solid transparent !important;
-  border-image: linear-gradient(to right, #1746A2, #5F9DF7, #d4621c) 1 !important;
+  background:
+    linear-gradient(#000609, #000609) padding-box,
+    linear-gradient(to right, #1746A2, #5F9DF7, #d4621c) border-box !important;
   color: #FFF7E9 !important;
-  border-radius: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
 }

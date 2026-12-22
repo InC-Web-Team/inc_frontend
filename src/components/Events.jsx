@@ -12,7 +12,7 @@ const titleClass = "text-2xl font-semibold tracking-tight transition-colors dura
 const Facts = ({ event }) => (
   <p className="text-sm text-slate-300">
     {event.type}. {event.team_size}.{" "}
-    <span className={event._id ? "text-light-blue" : "text-slate-400"}>{event.date}.</span>
+    <span className={event.date === "Registration open" ? "text-light-blue" : "text-slate-400"}>{event.date}.</span>
   </p>
 );
 
@@ -20,7 +20,7 @@ const arrowClass = "shrink-0 text-light-blue transition-[transform,color] durati
 
 // The three events hosted here, each shown on its projector
 const MainEvent = ({ event }) => (
-  <Link to={`/events/${event._id}`} className={cn(cardClass, linkedClass, "flex-col")}>
+  <article className={cn(cardClass, linkedClass, "flex-col")}>
     <div className="relative grid place-items-center overflow-hidden px-6 pt-8">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(23,70,162,0.55),transparent_65%)]" aria-hidden="true" />
       <img
@@ -31,13 +31,19 @@ const MainEvent = ({ event }) => (
       />
     </div>
     <div className="flex flex-1 flex-col border-t border-slate-800 p-6 sm:p-8">
-      <h3 className={cn(titleClass, "flex items-center justify-between gap-4 group-hover:text-orange-100")}>
-        {event.title} <IconArrowRight size={28} aria-hidden="true" className={arrowClass} />
-      </h3>
+      <h3 className={titleClass}>{event.title}</h3>
       <p className="mb-6 mt-3 text-slate-300">{event.description}</p>
-      <div className="mt-auto"><Facts event={event} /></div>
+      <div className="mt-auto">
+        <Facts event={event} />
+        <div className="mt-6 flex gap-3">
+          <Link to={`/register/${event._id}`} aria-label={`Register for ${event.title}`} className="btn btn-primary flex-1 px-4">
+            Register <IconArrowRight size={20} aria-hidden="true" />
+          </Link>
+          <Link to={`/events/${event._id}`} aria-label={`${event.title} details`} className="btn btn-outline flex-1 px-4">Details</Link>
+        </div>
+      </div>
     </div>
-  </Link>
+  </article>
 );
 
 const OtherEvent = ({ event }) => {
@@ -61,11 +67,11 @@ const OtherEvent = ({ event }) => {
 };
 
 const Events = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-8 sm:pb-28">
+  <section className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
     <span className="hash-span" id="events">&nbsp;</span>
     <h2 className={styles.sectionHeadText}>Events</h2>
     <p className="mt-4 max-w-[60ch] text-lg text-slate-300">
-      Choose the event that suits your year and your interests. Each page sets out the eligibility, fees and rules.
+      Choose the event that suits your year and register directly, or read its eligibility, fees and rules first.
     </p>
     <ul className="mt-12 grid gap-6 lg:grid-cols-6">
       {events.map((event) => (

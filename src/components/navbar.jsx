@@ -92,15 +92,15 @@ const Navbar = () => {
 
   return (
     <header ref={menuRef} className='fixed inset-x-0 top-0 z-30 border-b border-slate-800 bg-primary'>
-      <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-8'>
-        <div className='flex shrink-0 items-center gap-3'>
-          <a href="https://pict.edu" target="_blank" rel="noopener noreferrer">
+      <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8'>
+        <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
+          <a href="https://pict.edu" target="_blank" rel="noopener noreferrer" className='shrink-0'>
             <img src={pict} alt="Pune Institute of Computer Technology" className="h-10 w-auto" />
           </a>
           <span className='h-9 w-px bg-slate-600' aria-hidden='true'></span>
           <Link to='/' className='flex items-center gap-2.5'>
             <img src={logo} alt="" className='size-10' />
-            <span className='text-lg font-semibold'>PICT InC 2027</span>
+            <span className='font-semibold sm:text-lg'><span className='max-sm:hidden'>PICT </span>InC 2027</span>
           </Link>
         </div>
 
@@ -109,6 +109,10 @@ const Navbar = () => {
             {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}
           </ul>
         </nav>
+
+        {isPublic && (
+          <Link to='/register' className='btn btn-primary ml-auto min-h-[44px] px-4 py-2 md:hidden'>Register</Link>
+        )}
 
         <button
           type='button'

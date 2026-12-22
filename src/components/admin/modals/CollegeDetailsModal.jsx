@@ -10,7 +10,7 @@ const CollegeDetailsModal = ({ data }) => {
 
   return (
     <div>
-      <Button variant="outlined" sx={{borderRadius: 0}} color="primary" onClick={handleOpen}>
+      <Button variant="outlined" sx={{borderRadius: '8px'}} color="primary" onClick={handleOpen}>
         View College
       </Button>
       <DataDisplayModal open={open} onClose={handleClose} data={data || {}} />
@@ -23,7 +23,7 @@ const StyledDialog = styled(Dialog)(() => ({
     width: "100%",
     maxWidth: "800px",
     margin: "16px",
-    borderRadius: "0px",
+    borderRadius: "12px",
   }
 }));
 

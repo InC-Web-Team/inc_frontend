@@ -1,5 +1,7 @@
 import { animate, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { IconArrowRight } from "@tabler/icons-react";
 import { styles } from "../styles";
 
 const PRIZE_POOL = 700000;
@@ -29,6 +31,9 @@ const AnimatedCounter = () => {
           <p className="mt-4 max-w-[46ch] text-lg text-slate-300">
             Cash prizes recognise the finest work across Impetus, Concepts and Pradnya.
           </p>
+          <Link to="/register" className="btn btn-primary mt-8 max-lg:hidden">
+            Register your team <IconArrowRight size={20} aria-hidden="true" />
+          </Link>
         </div>
         <p
           ref={ref}
@@ -36,6 +41,9 @@ const AnimatedCounter = () => {
         >
           {format(PRIZE_POOL)}
         </p>
+        <Link to="/register" className="btn btn-primary justify-self-start lg:hidden">
+          Register your team <IconArrowRight size={20} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

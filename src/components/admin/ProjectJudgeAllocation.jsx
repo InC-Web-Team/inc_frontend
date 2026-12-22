@@ -603,7 +603,7 @@ const ProjectJudgesAllocation = () => {
         <Box sx={{ 
           bgcolor: '#060C1C', 
           border: '1px dashed #334155', 
-          borderRadius: 0, 
+          borderRadius: '8px', 
           p: 1.5, 
           minHeight: 92, 
           display: 'flex', 
@@ -620,7 +620,7 @@ const ProjectJudgesAllocation = () => {
       <Box sx={{ 
         bgcolor: '#060C1C', 
         border: '1px solid #1e293b', 
-        borderRadius: 0, 
+        borderRadius: '8px', 
         p: 1.5, 
         minHeight: 92 
       }}>
@@ -730,7 +730,7 @@ const ProjectJudgesAllocation = () => {
         {/* Totals; choosing a domain filters the table */}
         <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-9">
           {[['Online', onlineTotal], ['Offline', offlineTotal], ['Matching the filters', filteredProjects.length]].map(([label, value]) => (
-            <div key={label} className="border border-slate-800 bg-tertiary p-4 max-sm:last-of-type:col-span-2">
+            <div key={label} className="rounded-xl border border-slate-800 bg-tertiary p-4 max-sm:last-of-type:col-span-2">
               <p className="text-sm text-slate-300">{label}</p>
               <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>
             </div>
@@ -743,7 +743,7 @@ const ProjectJudgesAllocation = () => {
               aria-label={`${name}: ${domainCounts[key] || 0} projects`}
               aria-pressed={domainFilter === key}
               onClick={() => setDomainFilter(domainFilter === key ? '' : key)}
-              className={`border bg-tertiary p-4 text-left transition-colors duration-200 hover:border-light-blue ${domainFilter === key ? 'border-orange-100' : 'border-slate-800'}`}
+              className={`rounded-xl border bg-tertiary p-4 text-left transition-colors duration-200 hover:border-light-blue ${domainFilter === key ? 'border-orange-100' : 'border-slate-800'}`}
             >
               <span className="block text-sm text-light-blue">{key}</span>
               <span className="mt-1 block text-3xl font-bold tabular-nums">{domainCounts[key] || 0}</span>
@@ -851,7 +851,7 @@ const ProjectJudgesAllocation = () => {
               type="button"
               aria-pressed={statusFilter === key}
               onClick={() => setStatusFilter(statusFilter === key ? null : key)}
-              className={`border bg-tertiary p-5 text-left transition-colors duration-200 hover:border-light-blue ${statusFilter === key ? 'border-orange-100' : 'border-slate-800'}`}
+              className={`rounded-xl border bg-tertiary p-5 text-left transition-colors duration-200 hover:border-light-blue ${statusFilter === key ? 'border-orange-100' : 'border-slate-800'}`}
             >
               <span className="block text-sm text-slate-300">{label}</span>
               <span className="mt-1 block text-3xl font-bold tabular-nums">{statusCounts[key] || 0}</span>
@@ -869,7 +869,7 @@ const ProjectJudgesAllocation = () => {
               <button
                 key={label}
                 onClick={() => setJudgeCountFilter(isActive ? null : num)}
-                className={`px-6 py-2 text-sm font-medium border transition-all ${isActive ? 'border-orange-100 bg-orange-100 text-primary' : 'bg-black-100 border-slate-600 hover:border-light-blue text-white'}`}
+                className={`rounded-lg px-4 py-2 text-sm font-medium border transition-all ${isActive ? 'border-orange-100 bg-orange-100 text-primary' : 'bg-black-100 border-slate-600 hover:border-light-blue text-white'}`}
               >
                 {label === 'All' ? 'All projects' : `${label} judge${num === 1 ? '' : 's'}`}
               </button>
@@ -878,7 +878,7 @@ const ProjectJudgesAllocation = () => {
         </div>
 
         {/* DataGrid */}
-        <div className="bg-tertiary border border-slate-800 overflow-hidden ">
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-tertiary">
           <DataGrid
             rows={rows}
             columns={columns}

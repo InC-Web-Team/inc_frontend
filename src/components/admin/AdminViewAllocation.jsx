@@ -418,7 +418,7 @@ const AdminViewAllocations = () => {
         <EventTabs value={activeTab} onSelect={selectEvent} events={["impetus", "concepts"]} />
         <h2 className="mb-8 mt-6 text-2xl font-bold tracking-tight sm:text-3xl">Judge allocations: <span className="capitalize">{activeTab}</span></h2>
 
-        <dl className="mb-8 grid grid-cols-2 gap-px border border-slate-800 bg-slate-800 sm:grid-cols-4 xl:grid-cols-7">
+        <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 sm:grid-cols-4 xl:grid-cols-7">
           {[
             ['All judges', summary.total],
             ['Online', summary.online],
@@ -445,7 +445,7 @@ const AdminViewAllocations = () => {
                 type="button"
                 aria-pressed={filterStatus === key}
                 onClick={() => setFilterStatus(key)}
-                className={`min-h-[40px] border px-4 text-sm font-medium transition-colors duration-200 ${filterStatus === key ? 'border-orange-100 bg-orange-100 text-primary' : 'border-slate-600 hover:border-light-blue'}`}
+                className={`min-h-[40px] rounded-lg border px-4 text-sm font-medium transition-colors duration-200 ${filterStatus === key ? 'border-orange-100 bg-orange-100 text-primary' : 'border-slate-600 hover:border-light-blue'}`}
               >
                 {label}
               </button>
@@ -541,7 +541,7 @@ const AdminViewAllocations = () => {
         </div>
 
         {/* DataGrid with fixed row height */}
-        <div className="bg-tertiary border border-slate-800 overflow-hidden ">
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-tertiary">
           <div className="overflow-x-auto">
             <DataGrid
               rows={filteredRows}

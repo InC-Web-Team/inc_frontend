@@ -10,5 +10,5 @@ export const muiTheme = createTheme({
     text: { primary: "#FFF7E9" },
   },
   typography: { fontFamily: '"Poppins", sans-serif', button: { textTransform: "none", fontWeight: 600 } },
-  shape: { borderRadius: 0 },
+  shape: { borderRadius: 8 },
 });

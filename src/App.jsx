@@ -5,7 +5,6 @@ import Hero from "./components/HeroParallax";
 import Events from "./components/Events";
 import Notification from "./components/Modal";
 import RegisterHome from "./components/RegisterHome";
-import Domains from "./components/Domains";
 import AnimatedCounter from "./components/AnimatedCounter";
 import { ToastContainer, Zoom } from "react-toastify";
 import PageNotFound from "./components/PageNotFound";
@@ -72,9 +71,8 @@ const App = () => {
                 element={
                   <>
                     <Hero key="hero-component" />
-                    <About />
                     <Events key="events-component" />
-                    <Domains />
+                    <About />
                     <AnimatedCounter />
                     <Sponsors />
                     <Notification />

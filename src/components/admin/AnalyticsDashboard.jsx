@@ -43,7 +43,7 @@ const CHART_THEME = {
   hoverBand: 'rgba(95, 157, 247, 0.14)',
 };
 
-const cardBase = 'border border-slate-800 bg-tertiary';
+const cardBase = 'rounded-xl border border-slate-800 bg-tertiary';
 const sectionWrap = 'space-y-4';
 
 const formatDateLabel = (dateString) => {
@@ -59,7 +59,7 @@ const CustomTooltip = ({ active, payload, label }) => {
 
   return (
     <div
-      className="border border-slate-600 px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+      className="rounded-lg border border-slate-600 px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
       style={{
         backgroundColor: CHART_THEME.tooltipBg,
         color: CHART_THEME.tooltipText,

@@ -1,7 +1,7 @@
 import { styles } from "../styles";
 
 const About = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-12 sm:px-8 sm:pb-28">
+  <section className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-4 sm:px-8 sm:pb-28">
     <span className="hash-span" id="about">&nbsp;</span>
     <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
       <h2 className={styles.sectionHeadText}>A stage for student innovation</h2>

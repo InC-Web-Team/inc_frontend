@@ -33,7 +33,7 @@ export const FileUpload = ({ value, onChange, id = "collegeID", disabled, ...oth
 				disabled={disabled}
 				onClick={() => fileInputRef.current?.click()}
 				className={cn(
-					"flex min-h-[88px] w-full items-center gap-4 border border-dashed border-slate-500 bg-black-100 px-4 py-4 text-left transition-colors duration-200 enabled:hover:border-light-blue disabled:opacity-60",
+					"flex min-h-[88px] w-full items-center gap-4 rounded-lg border border-dashed border-slate-500 bg-black-100 px-4 py-4 text-left transition-colors duration-200 enabled:hover:border-light-blue disabled:opacity-60",
 					isDragActive && "border-orange-100"
 				)}
 			>
