@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
 import { IconArrowRight, IconDownload } from '@tabler/icons-react';
 
-import { eventsData, ruleBookLinks } from '../constants';
+import { events, eventsData, ruleBookLinks } from '../constants';
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel } from './ui/accordian';
 import scrollToTop from '../utils/scrollToTop';
 import { cn } from '../lib/utils';
@@ -31,6 +31,7 @@ const EventDetails = () => {
   if (!Object.hasOwn(eventsData, id)) return <Navigate to='/page-not-found' replace />;
 
   const data = eventsData[id];
+  const art = events.find((event) => event._id === id)?.art;
   const { isRegistrationOpen = true, fees, min_team_size, max_team_size } = data.registrations;
 
   return (
@@ -53,8 +54,9 @@ const EventDetails = () => {
         </ul>
       </nav>
 
-      <header className='panel mt-10 flex flex-col gap-8 p-6 sm:p-10 md:flex-row md:items-center'>
-        <img src={data.logo} alt='' className='size-28 shrink-0 rounded-full sm:size-40' />
+      <header className='panel relative isolate mt-10 flex flex-col gap-x-14 gap-y-6 overflow-hidden px-6 py-8 sm:px-12 md:flex-row md:items-center'>
+        <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_100%,rgba(23,70,162,0.55),transparent_60%)]' aria-hidden='true' />
+        <img src={art || data.logo} alt='' className='size-48 shrink-0 object-contain max-md:mx-auto sm:size-72' />
         <div>
           <h1 className='text-4xl font-bold tracking-tight sm:text-6xl'>{data.name}</h1>
           <p className='mt-3 text-lg text-slate-300 sm:text-xl'>{data.short_desc}</p>

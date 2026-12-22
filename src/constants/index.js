@@ -4,6 +4,7 @@ import {
   concepts,
   pradnya,
   techfiesta,
+  impetus_lg, concepts_lg, pradnya_lg,
 } from "../assets";
 
 const notifications = [
@@ -179,9 +180,9 @@ const sponsors = {
 //   { id: 5, _id: 'impetus', title: "Special Event", description: "An exciting surprise awaits! Stay tuned for something unforgettable.", logo: logo, color:"bg-slate-700", team_size: '1-5 members', type: 'Unveiling Soon', date: "To Be Announced" },
 // ];
 const events = [
-  { id: 1, _id: 'impetus', title: "Impetus", description: "An international project exhibition and competition for first, second and third year engineering students.", logo: impetus, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
-  { id: 2, _id: 'concepts', title: "Concepts", description: "The premier project exhibition for final year engineering students, celebrating innovation and achievement.", logo: concepts, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
-  { id: 3, _id: 'pradnya', title: "Pradnya", description: "A programming contest that tests logical thinking and problem solving at junior and senior levels.", logo: pradnya, team_size: 'Teams of 1 or 2', type: 'Programming contest', date: "Registration open" },
+  { id: 1, _id: 'impetus', title: "Impetus", description: "An international project exhibition and competition for first, second and third year engineering students.", logo: impetus, art: impetus_lg, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
+  { id: 2, _id: 'concepts', title: "Concepts", description: "The premier project exhibition for final year engineering students, celebrating innovation and achievement.", logo: concepts, art: concepts_lg, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
+  { id: 3, _id: 'pradnya', title: "Pradnya", description: "A programming contest that tests logical thinking and problem solving at junior and senior levels.", logo: pradnya, art: pradnya_lg, team_size: 'Teams of 1 or 2', type: 'Programming contest', date: "Registration open" },
   { id: 4, _id: 'techfiesta', title: "TechFiesta", description: "The international hackathon, hosted on its own website.", logo: techfiesta, team_size: 'Teams of 4 or 5', type: 'Hackathon', date: "Registration open" },
   { id: 5, _id: null, title: "Special event", description: "Details of this event will be shared in due course.", logo: logo, team_size: 'Teams of 1 to 5', type: 'Details to follow', date: "To be announced" },
 ];

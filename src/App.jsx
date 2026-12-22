@@ -22,11 +22,6 @@ const Admin = lazy(() => import("./components/admin/AdminRoot"));
 const JudgeRegister = lazy(() => import("./components/forms/JudgeRegister"));
 const Judge = lazy(() => import("./components/judge/JudgeRoot"));
 const GenerateSynopsis = lazy(() => import("./components/GenerateSynopsis"));
-const AdminViewAllocations = lazy(() => import("./components/admin/AdminViewAllocation.jsx"));
-const ProjectJudgesAllocation = lazy(() => import("./components/admin/ProjectJudgeAllocation.jsx"));
-const AnalyticsDashboard = lazy(() => import("./components/admin/AnalyticsDashboard.jsx"));
-const AdminReallocate = lazy(() => import("./components/admin/ProjectReallocate.jsx"));
-const Attendance = lazy(() => import("./components/admin/Attendance.jsx"));
 
 const PageLoading = () => (
   <p role="status" className="grid min-h-[75vh] place-items-center text-lg text-slate-300">Loading…</p>
@@ -88,11 +83,6 @@ const App = () => {
               />
 
               <Route path="/register" element={<RegisterHome />} />
-              <Route path="/admin/view/allocation" element={<AdminViewAllocations />} />
-              <Route path="/admin/view/project-judge" element={<ProjectJudgesAllocation />} />
-              <Route path="/admin/view/analytics" element={<AnalyticsDashboard />} />
-              <Route path="/admin/reallocate" element={<AdminReallocate />} />
-              <Route path="/attendance" element={<Attendance />} />
               <Route
                 path="/register/judge/:event_name"
                 element={<JudgeRegister />}
