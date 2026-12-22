@@ -40,7 +40,8 @@ const initialState = {
 
 export const formSlice = createSlice({
   name: 'form',
-  initialState,
+  // kept for the browser tab, so that a refresh does not lose the answers
+  initialState: () => JSON.parse(window.sessionStorage.getItem('form')) || initialState,
   reducers: {
     submit_step1: (state, action) => {
       state.step1 = { ...state.step1, ...action.payload }
@@ -59,6 +60,7 @@ export const formSlice = createSlice({
       return initialState;
     },
     resetForm() {
+      window.sessionStorage.removeItem('form');
       return initialState;
     }
   },

@@ -4,7 +4,9 @@ import { FieldError } from "./FieldError";
 
 const Input = React.forwardRef(
   ({ className, as: Component = "input", validate, errorMessage, id, ...props }, ref) => {
-    const [error, setError] = React.useState(false);
+    // checked once the field has been left, then kept up to date while it is corrected
+    const [touched, setTouched] = React.useState(false);
+    const error = touched && Boolean(validate) && Boolean(validate(props.value ?? ""));
     const errorId = `${id || props.name}-error`;
 
     return (
@@ -15,7 +17,7 @@ const Input = React.forwardRef(
           className={cn("field", Component === "textarea" && "min-h-[220px] resize-y leading-relaxed", className)}
           aria-invalid={error || undefined}
           aria-describedby={error ? errorId : undefined}
-          onBlur={(e) => validate && setError(Boolean(validate(e.target.value)))}
+          onBlur={() => setTouched(true)}
           {...props}
         />
         {error && <FieldError id={errorId}>{errorMessage}</FieldError>}

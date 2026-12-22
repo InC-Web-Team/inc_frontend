@@ -3,7 +3,7 @@ import { useDropzone } from "react-dropzone";
 import { IconPhoto, IconUpload } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 
-export const FileUpload = ({ value, onChange, id = "collegeID", disabled, ...otherProps }) => {
+export const FileUpload = ({ value, onChange, id = "collegeID", disabled, invalid, ...otherProps }) => {
 	const fileInputRef = useRef(null);
 
 	const { getRootProps, isDragActive } = useDropzone({
@@ -30,14 +30,17 @@ export const FileUpload = ({ value, onChange, id = "collegeID", disabled, ...oth
 			/>
 			<button
 				type="button"
+				aria-invalid={invalid || undefined}
 				disabled={disabled}
 				onClick={() => fileInputRef.current?.click()}
 				className={cn(
-					"flex min-h-[88px] w-full items-center gap-4 rounded-lg border border-dashed border-slate-500 bg-black-100 px-4 py-4 text-left transition-colors duration-200 enabled:hover:border-light-blue disabled:opacity-60",
+					"flex min-h-[88px] w-full items-center gap-4 rounded-lg border border-dashed border-white-100/25 bg-white-100/[0.03] px-5 py-5 text-left transition-colors duration-200 enabled:hover:border-orange-100 enabled:hover:bg-white-100/[0.06] disabled:opacity-60",
 					isDragActive && "border-orange-100"
 				)}
 			>
-				{value ? <IconPhoto className="shrink-0 text-light-blue" aria-hidden="true" /> : <IconUpload className="shrink-0 text-light-blue" aria-hidden="true" />}
+				<span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white-100/10" aria-hidden="true">
+					{value ? <IconPhoto /> : <IconUpload />}
+				</span>
 				<span className="min-w-0">
 					<span className={cn("block font-medium", value && "truncate")}>
 						{value ? value.name : isDragActive ? "Release to add the image" : "Choose an image or drop it here"}

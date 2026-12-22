@@ -1,12 +1,12 @@
-import { useEffect, useState, useCallback } from "react";
-import { Input } from "../ui/input";
+import { useEffect, useState } from "react";
+import { CheckTile, Field, FormHeading, FormSection, actionsClass, formClass } from "../ui/Field";
+import { FieldError } from "../ui/FieldError";
 import { Label } from "../ui/label";
 import FormButton from "./FormButton";
 
-import { logo } from "../../assets";
-import FormsBanner from "./formBanner";
+import FormShell from "./FormShell";
 
-import { validate_isEmpty, validate_email, validate_phone, validateJudgeForm } from "./utils";
+import { showErrors, validate_email, validate_phone, validateJudgeForm } from "./utils";
 import { impetus_domains, getJudgingSlots, yesNoOptions } from "./constants";
 import { toast } from "react-toastify";
 
@@ -75,7 +75,8 @@ const JudgeRegister = () => {
     e.preventDefault();
     setAttempted(true);
     if(validateJudgeForm(formData)){
-      toast.error('Please complete all required fields correctly.');
+      showErrors(e.currentTarget);
+      toast.error('Please complete the marked fields.');
       return;
     }
     else if(formData.domains.length < 2){
@@ -101,216 +102,75 @@ const JudgeRegister = () => {
     }
   };
 
+  const field = (name) => ({ id: name, value: formData[name], onChange: handleChange });
+
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-8">
-    <FormsBanner
-      logo={eventsData[event_name]?.logo || logo}
-      eventName={`Judge registration for ${eventsData[event_name]?.name || "InC"}`}
-      eventDescription={eventsData[event_name]?.short_desc}
-    />
-    <div className="panel mt-8">
-    {isSuccess ? 
-    <div role="status" className="flex flex-col items-start gap-4 p-6 sm:p-10">
-      <IconCircleCheck className="text-light-blue" size={56} aria-hidden="true" />
-      <h2 className="text-3xl font-semibold tracking-tight">Thank you for registering</h2>
-      <p className="text-lg text-slate-300">Your sign-in details will be sent to you by email.</p>
-    </div>
-    :
-    <form
-      className="grid w-full grid-cols-1 gap-x-8 gap-y-7 p-5 sm:grid-cols-2 sm:p-10"
-      onSubmit={handleSubmit}
-    > 
-      {/* Name */}
-      <div className="">
-        <Label htmlFor="name" required>Full name</Label>
-        <Input
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter name"
-        />
-      </div>
+    <FormShell
+      event={event_name}
+      eventData={eventsData[event_name]}
+      type="Judge registration"
+      aside={<p className="leading-relaxed text-slate-300">Thank you for agreeing to judge at InC 2027. Your sign-in details will be sent to you by email after you register.</p>}
+    >
+      {isSuccess ? (
+        <div role="status" className="p-6 py-12 sm:p-10 lg:py-20">
+          <IconCircleCheck className="text-orange-100" size={64} stroke={1.5} aria-hidden="true" />
+          <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">Thank you for registering</h2>
+          <p className="mt-5 text-lg text-slate-300">Your sign-in details will be sent to you by email.</p>
+        </div>
+      ) : (
+        <form className={formClass} onSubmit={handleSubmit} noValidate>
+          <FormHeading title="Your details">
+            Fields marked <span className="text-orange-100">*</span> are required.
+          </FormHeading>
 
-      {/* Email */}
-      <div>
-        <Label htmlFor="email" required>Email</Label>
-        <Input
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          validate={validate_email.bool}
-          errorMessage={validate_email.message()}
-          placeholder="Enter email"
-        />
-      </div>
+          <FormSection title="About you">
+            <Field label="Full name" required {...field("name")} />
+            <Field label="Email" required inputMode="email" validate={validate_email.bool} errorMessage={validate_email.message()} {...field("email")} />
+            <Field label="Mobile number" required inputMode="tel" validate={validate_phone.bool} errorMessage={validate_phone.message()} {...field("phone")} value={phone} />
+            <Field label="City of residence" required {...field("residential_address")} />
+            <Field label="Company or organisation" required {...field("company")} />
+            <Field label="Industry experience in years" required inputMode="numeric" {...field("exp")} />
+            <div>
+              <Label htmlFor="isPICT" required>Are you an alumnus of PICT?</Label>
+              <RadioButton id="isPICT" name="isPICT" options={yesNoOptions} value={formData.isPICT} onChange={handleChange} errorMessage={attempted && formData.isPICT === null && "Please select an option."} />
+            </div>
+            <Field label="Referred by" {...field("referral")} />
+          </FormSection>
 
-      {/* Phone */}
-      <div>
-        <Label htmlFor="phone" required>Mobile number</Label>
-        <Input
-          id="phone"
-          name="phone"
-          value={phone}
-          onChange={handleChange}
-          validate={validate_phone.bool}
-          errorMessage={validate_phone.message()} 
-          placeholder="Enter mobile number"
-        />
-      </div>
+          <FormSection title="Domains you wish to judge">
+            <Checkboxes name="domains" hint="Please select at least two." state={formData} setState={setFormData} options={impetus_domains} />
+            {attempted && formData.domains.length < 2 && <FieldError>Please select at least two domains.</FieldError>}
+          </FormSection>
 
-      {/* Company/Organization */}
-      <div className="sm:col-span-2">
-        <Label htmlFor="company" required>Company or organisation</Label>
-        <Input
-          id="company"
-          name="company"
-          value={formData.company}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter company or organisation"
-        />
-      </div>
+          <FormSection title="Preferred time slots">
+            <Checkboxes name="slots" hint="If you wish to judge both Impetus and Concepts, please select different time slots for each event." state={formData} setState={setFormData} options={getJudgingSlots(event_name)} />
+            {attempted && !formData.slots.length && <FieldError>Please select at least one time slot.</FieldError>}
+            <Field label="Minimum number of projects to judge" required type="number" min="5" className="sm:col-span-2" {...field("min_projects")} />
+          </FormSection>
 
-      {/* Residential Address */}
-      <div className="sm:col-span-2">
-        <Label htmlFor="residential_address" required>City of residence</Label>
-        <Input
-          id="residential_address"
-          name="residential_address"
-          value={formData.residential_address}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter your city of residence"
-        />
-      </div>
-
-      {/* Experience */}
-      <div className="">
-        <Label htmlFor="exp" required>Industry experience in years</Label>
-        <Input
-          id="exp"
-          name="exp"
-          value={formData.exp}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter industry experience in years"
-        />
-      </div>
-
-      {/* Min Projects */}
-      <div className="">
-        <Label htmlFor="min_projects" required>Minimum number of projects to judge</Label>
-        <Input
-          id="min_projects"
-          name="min_projects"
-          min="5"
-          type='number'
-          value={formData.min_projects}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter minimum number of projects you wish to judge"
-        />
-      </div>
-
-      {/* Select Domains for Judging */}
-      <div className="sm:col-span-2">
-        <p className="mb-2 font-medium">Domains you wish to judge <span className="text-orange-100">*</span></p>
-        <Checkboxes label='Select Domain(s) for Judging' name='domains' state={formData} setState={setFormData} options={impetus_domains} error={initialState.domains} required />
-      </div>
-
-      {/* Select Slot(s) for Judging */}
-      <div className="sm:col-span-2">
-  <p className="font-medium">Preferred time slots <span className="text-orange-100">*</span></p>
-
-  <p className="mb-2 mt-1 text-sm text-slate-300">
-    If you wish to judge both Impetus and Concepts, please select different time slots for each event.
-  </p>
-
-  <Checkboxes
-    label="Select Slot(s) for Judging"
-    name="slots"
-    state={formData}
-    setState={setFormData}
-    options={getJudgingSlots(event_name)}
-    error={initialState.domains}
-    required
-  />
-</div>
-
-      {/* PICT alumnus */}
-      <div className="">
-        <Label htmlFor="isPICT" required>Are you an alumnus of PICT?</Label>
-        <RadioButton
-          id="isPICT"
-          name="isPICT"
-          options={yesNoOptions}
-          errorMessage={attempted && formData.isPICT === null && "Please select an option."}
-          onChange={handleChange}
-          className=""
-        />
-      </div>
-
-      {/* Referral */}
-      <div className="">
-        <Label htmlFor="referral">Referred by</Label>
-        <Input
-          id="referral"
-          name="referral"
-          value={formData.referral}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter the name of the person who referred you"
-        />
-      </div>
-
-      {/* Submit Button */}
-      <div className="flex justify-end sm:col-span-2">
-        <FormButton loading={isLoading} className={``} onClick={handleSubmit} text={'Register'}></FormButton>
-      </div>
-    </form>}
-    </div>
-    </section>
+          <div className={actionsClass}>
+            <FormButton loading={isLoading} text="Register" className="ml-auto" />
+          </div>
+        </form>
+      )}
+    </FormShell>
   );
 };
 
 export default JudgeRegister;
 
-function Checkboxes({ options, name, state, setState }) {
-    const handleCheckboxChange = useCallback((e) => {
-        const { value } = e.target
-        setState(prevState => {
-            let newState = { ...prevState }
-            if (!newState[name].includes(value)) {
-                newState[name] = [...newState[name], value]
-            } else {
-                newState[name] = newState[name].filter(item => item !== value)
-            }
-            return newState
-        })
-    }, [setState, state])
+const Checkboxes = ({ options, name, hint, state, setState }) => {
+  const toggle = ({ target: { value } }) => setState((prev) => ({
+    ...prev,
+    [name]: prev[name].includes(value) ? prev[name].filter((item) => item !== value) : [...prev[name], value],
+  }));
 
-    return (
-      <div className='w-full pt-2 relative'>
-        <div className='grid gap-3 sm:grid-cols-2'>
-          {options.map(option => {
-            return (
-              option.value && 
-              <div className='flex min-h-[32px] items-center gap-3' key={option?.value + '_' + name}>
-                <input type='checkbox' name={name} id={option?.value + '_' + name} value={option?.value} checked={state[name].includes(option?.value)} onChange={handleCheckboxChange} required={option?.required ? 'required' : ''} className='size-5 shrink-0' />
-                <label htmlFor={option?.value + '_' + name} className={``}>{option?.label}</label>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    )
-}
+  return (
+    <>
+      <p className="-mt-3 text-slate-300 sm:col-span-2">{hint}</p>
+      {options.filter((option) => option.value).map(({ value, label }) => (
+        <CheckTile key={value} name={name} value={value} checked={state[name].includes(value)} onChange={toggle}>{label}</CheckTile>
+      ))}
+    </>
+  );
+};

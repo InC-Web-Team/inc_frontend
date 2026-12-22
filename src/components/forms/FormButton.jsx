@@ -4,7 +4,7 @@ import { cn } from "../../lib/utils";
 const FormButton = ({ loading, onClick, isPrev, text, className, isDisabled }) => (
   <button
     type={isPrev ? "button" : "submit"}
-    className={cn("btn min-w-[130px]", isPrev ? "btn-outline" : "btn-primary", className)}
+    className={cn("btn sm:min-w-[140px]", isPrev ? "btn-outline max-sm:px-4" : "btn-primary", className)}
     disabled={loading || isDisabled}
     aria-busy={loading || undefined}
     onClick={onClick}
