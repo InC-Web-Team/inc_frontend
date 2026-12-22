@@ -110,7 +110,7 @@ export default TeamDetailsModal;
 const ChildModal = ({ email }) => {
   const [open, setOpen] = useState(false);
   const [imageURL, setImageURL] = useState('');
-  const [ getCollegeID, { data, isSuccess, isFetching }] = useLazyGetCollegeIDQuery()
+  const [ getCollegeID, { data, isSuccess, isFetching, isError }] = useLazyGetCollegeIDQuery()
 
   const handleOpen = async () => {
     try {
@@ -140,8 +140,8 @@ const ChildModal = ({ email }) => {
       aria-labelledby="child-modal-title"
       aria-describedby="child-modal-description"
     >
-      <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 400, bgcolor: "#021720", p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
-        {isFetching ? <Loader /> : <img src={imageURL} alt="collge id image" className="object-contain"/>}
+      <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 'min(720px, 92vw)', maxHeight: '90vh', borderRadius: '12px', bgcolor: "#021720", p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
+        {isFetching ? <Loader /> : isError ? <Typography>No identity card was found for this member.</Typography> : <img src={imageURL} alt={`Identity card of ${email}`} className="max-h-[70vh] w-full object-contain"/>}
         <Button onClick={handleClose} variant="outlined" sx={{borderRadius: '8px'}}>Close</Button>
       </Box>
     </Modal>

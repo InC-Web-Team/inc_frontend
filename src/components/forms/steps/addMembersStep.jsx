@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Field, FormHeading, FormSection, actionsClass, formClass } from "../../ui/Field";
-import { FieldError } from "../../ui/FieldError";
 import { Label } from "../../ui/label";
 import FormButton from "../FormButton";
 
@@ -31,8 +30,6 @@ const GENDERS = [
   { value: "other", label: "Other" },
 ];
 
-const MAX_FILE_SIZE = 512 * 1024;
-
 const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
   
   const ename = window.localStorage.getItem('event_name');
@@ -52,7 +49,7 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
   const [attempted, setAttempted] = useState(false);
   const [formKey, setFormKey] = useState(0); // a new key clears the marks left on the fields
 
-  const handleChange = ({ target: { name, value } }) => setNewMember({ ...newMember, [name]: value });
+  const handleChange = ({ target: { name, value } }) => setNewMember((prev) => ({ ...prev, [name]: value }));
   
   useEffect(() => {
     scrollToTop()
@@ -129,14 +126,9 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
       clearMember();
     }
     catch(error){
-      if(error?.status === 'FETCH_ERROR') toast.error('The image could not be uploaded. Please choose an image of up to 512 KB.');
+      if(error?.status === 'FETCH_ERROR') toast.error('The server could not be reached. Please check your connection and try again.');
       else toast.error(error?.data?.message || error?.message || 'Unable to add the member. Please try again.')
     }
-  };
-
-  const chooseFile = ([file]) => {
-    if (file.size > MAX_FILE_SIZE) toast.error('Please choose an image of up to 512 KB.');
-    else setNewMember({ ...newMember, member_id: file });
   };
 
   const handleDeleteMember = async (id, index=0) => {
@@ -248,7 +240,7 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
             onChange={(e) => {
               const { formatted, numbersOnly } = formatPhoneNumber(e.target.value);
               setPhone(formatted);
-              setNewMember({ ...newMember, phone: numbersOnly });
+              setNewMember((prev) => ({ ...prev, phone: numbersOnly }));
             }}
             validate={validate_phone.bool} errorMessage={validate_phone.message()}
           />
@@ -256,8 +248,13 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
           {isPradnya && <Field label="CodeChef ID (optional)" id="codechef_id" className="sm:col-span-2" disabled={isLoading} value={newMember.codechef_id} onChange={handleChange} />}
           <div className="sm:col-span-2">
             <Label htmlFor="member_id" required>College identity card</Label>
-            <FileUpload id="member_id" value={newMember.member_id} disabled={isLoading} invalid={attempted && !newMember.member_id} onChange={chooseFile} />
-            {attempted && !newMember.member_id && <FieldError>Please add an image of the identity card.</FieldError>}
+            <FileUpload
+              id="member_id"
+              value={newMember.member_id}
+              disabled={isLoading}
+              onChange={(file) => setNewMember((prev) => ({ ...prev, member_id: file }))}
+              errorMessage={attempted && "Please add an image of the identity card."}
+            />
           </div>
           <div className="flex flex-wrap gap-3 sm:col-span-2">
             <button type="submit" onClick={handleAddMember} disabled={isLoading} className="btn btn-outline max-sm:w-full">

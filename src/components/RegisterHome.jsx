@@ -22,7 +22,7 @@ const RegisterHome = () => {
       <div className='mx-auto w-full max-w-7xl px-4 pb-24 pt-32 sm:px-8 sm:pt-36'>
         <h1 className={styles.sectionHeadText}>Register for InC 2027</h1>
         <p className='mt-4 max-w-[60ch] text-lg text-slate-300'>
-          Select an event to begin. Please keep each member&apos;s college identity card at hand, as an image of up to 512 KB.
+          Select an event to begin. Please keep a clear photo of each member&apos;s college identity card at hand.
         </p>
         <ul className='mt-12 grid gap-6 lg:grid-cols-3'>
           {Object.values(eventsData).map(({ id, logo, name, criteria, registrations: { fees, min_team_size, max_team_size, isRegistrationOpen } }) => (

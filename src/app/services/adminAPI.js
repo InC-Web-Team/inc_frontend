@@ -41,7 +41,7 @@ export const adminAPI = createApi({
     }),
     getCollegeID: builder.query({
       query: (email) => ({
-        url: `/verify-file?email=${email}`,
+        url: `/verify-file?email=${encodeURIComponent(email)}`,
         method: 'GET',
         credentials: 'include',
         validateStatus: (res) => {
