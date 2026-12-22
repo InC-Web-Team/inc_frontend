@@ -18,12 +18,12 @@ const ProtectedRoute = ({path, navigate: navigatePath}) => {
       if(!isAuthenticated){
         const data = await processVeriy().unwrap();
         dispatch(setLogin({ username: data.username, roles: data.roles, isAuthenticated: true }));
-        toast.success("Admin Verified.")
+        toast.success("Welcome back.")
         navigate(navigatePath)
       }
     } catch (error) {
       console.error(error);
-      toast.info(error?.data?.message || error?.message || 'Login to Proceed.');
+      toast.info(error?.data?.message || error?.message || 'Please sign in to continue.');
     }
     finally {
       setIsVerifying(false);
@@ -38,7 +38,7 @@ const ProtectedRoute = ({path, navigate: navigatePath}) => {
   <div className="fixed inset-0 z-50 backdrop-blur-sm">
     <div className="absolute left-[50%] translate-x-[-50%] top-[50%] translate-y-[-50%] flex flex-col items-center gap-8">
       <Loader size={150} />
-      <h2 className="sm:text-2xl text-white text-center">Authenticating...</h2>
+      <h2 className="sm:text-2xl text-white text-center">Verifying your session…</h2>
     </div>
   </div> : <Navigate to={path} replace />;
 };

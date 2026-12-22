@@ -1,38 +1,38 @@
 const impetus_domains = [
-	{ value: "", label: "Select Option" },
-	{ value: "AD", label: "Application Development (AD)" },
-	{ value: "CN", label: "Communication Networks and Security Systems (CN)" },
-	{ value: "DSP", label: "Digital / Image/ Speech / Video Processing (DS)" },
-	{ value: "ES", label: "Embedded/VLSI Systems (ES)" },
-	{ value: "ML", label: "Machine Learning and Pattern Recognition (ML)" },
+	{ value: "", label: "Select an option" },
+	{ value: "AD", label: "Application development (AD)" },
+	{ value: "CN", label: "Communication networks and security systems (CN)" },
+	{ value: "DSP", label: "Digital, image, speech and video processing (DS)" },
+	{ value: "ES", label: "Embedded and VLSI systems (ES)" },
+	{ value: "ML", label: "Machine learning and pattern recognition (ML)" },
 	{ value: "OT", label: "Other (OT)" },
 ];
 
 const nova_domains = [
-	{ value: "", label: "Select Option" },
+	{ value: "", label: "Select an option" },
 	{ value: "AR", label: "Game Development (Arena)" },
 	{ value: "MS", label: "Game Development (Mindscape)" },
 	{ value: "DE", label: "3D Design" },
 ]
 
 const yearOptions = [
-	{ value: "", label: "Select Year" },
-	{ value: "FE", label: "First Year" },
-	{ value: "SE", label: "Second Year" },
-	{ value: "TE", label: "Third Year" },
+	{ value: "", label: "Select a year" },
+	{ value: "FE", label: "First year" },
+	{ value: "SE", label: "Second year" },
+	{ value: "TE", label: "Third year" },
 ];
 
 const yearOptionsNova = [
-	{ value: "", label: "Select Year" },
-	{ value: "FE", label: "First Year" },
-	{ value: "SE", label: "Second Year" },
-	{ value: "TE", label: "Third Year" },
-	{ value: "BE", label: "Fourth Year" },
+	{ value: "", label: "Select a year" },
+	{ value: "FE", label: "First year" },
+	{ value: "SE", label: "Second year" },
+	{ value: "TE", label: "Third year" },
+	{ value: "BE", label: "Fourth year" },
 ];
 
 const yearOptionsConcepts = [
-	{ value: "", label: "Select Year" },
-	{ value: "BE", label: "Final Year" }
+	{ value: "", label: "Select a year" },
+	{ value: "BE", label: "Final year" }
 ]
 
 const localityOptions = [
@@ -52,22 +52,22 @@ const yesNoOptions = [
 
 const getJudgingSlots = (event_name) => {
 	const judgingSlotsImpetus = [
-		{ value: "1", label: "Saturday, 27th March (11:00 AM - 2:00 PM)" },
-		{ value: "2", label: "Saturday, 27th March (2:00 PM - 5:00 PM)"},
-		{ value: "3", label: "Saturday, 27th March (5:00 PM - 7:00 PM)"},
-		{ value: "4", label: "Sunday, 28th March (9:00 AM - 12:00 PM)" },
-		{ value: "5", label: "Sunday, 28th March (1:00 PM - 3:00 PM)" },
-		{ value: "6", label: "Sunday, 28th March (4:00 PM - 6:00 PM)" },
+		{ value: "1", label: "Saturday 27 March, 11:00 AM to 2:00 PM" },
+		{ value: "2", label: "Saturday 27 March, 2:00 PM to 5:00 PM"},
+		{ value: "3", label: "Saturday 27 March, 5:00 PM to 7:00 PM"},
+		{ value: "4", label: "Sunday 28 March, 9:00 AM to 12:00 PM" },
+		{ value: "5", label: "Sunday 28 March, 1:00 PM to 3:00 PM" },
+		{ value: "6", label: "Sunday 28 March, 4:00 PM to 6:00 PM" },
 	];
 
 
 const judgingSlotsConcepts = [
-  { value: "1", label: "Saturday, 27th March (11:00 AM - 2:00 PM)" },
-  { value: "2", label: "Saturday, 27th March (2:00 PM - 4:00 PM)"},
-  { value: "3", label: "Saturday, 27th March (4:00 PM - 7:00 PM)"},
-  { value: "4", label: "Sunday, 28th March (10:00 AM - 1:00 PM)" },
-  { value: "5", label: "Sunday, 28th March (1:00 PM - 4:00 PM)" },
-  { value: "6", label: "Sunday, 28th March (4:00 PM - 7:00 PM)" },
+  { value: "1", label: "Saturday 27 March, 11:00 AM to 2:00 PM" },
+  { value: "2", label: "Saturday 27 March, 2:00 PM to 4:00 PM"},
+  { value: "3", label: "Saturday 27 March, 4:00 PM to 7:00 PM"},
+  { value: "4", label: "Sunday 28 March, 10:00 AM to 1:00 PM" },
+  { value: "5", label: "Sunday 28 March, 1:00 PM to 4:00 PM" },
+  { value: "6", label: "Sunday 28 March, 4:00 PM to 7:00 PM" },
 ];
 
 	if(event_name === 'impetus'){

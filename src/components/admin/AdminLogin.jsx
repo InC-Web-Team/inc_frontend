@@ -25,23 +25,26 @@ const AdminLogin = () => {
     "judge_data",
     JSON.stringify({ jids: data?.jids })
   );
-      toast.success("Login Success.");
+      toast.success("You are now signed in.");
     data?.jids?.length ? navigate('/judge') : navigate('/admin');
     } catch (error) {
       console.error(error);
-      toast.error(error?.data?.message || error?.message || 'Failed to Login.');
+      toast.error(error?.data?.message || error?.message || 'Unable to sign in. Please try again.');
     }
   }
 
   return (
-    <section className='w-full h-full py-24 max-sm:px-2'>
-      <div className="bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 w-full max-w-7xl mx-auto p-px">
+    <section className='flex min-h-[85vh] w-full items-center justify-center px-4 pb-20 pt-28'>
+      <div className="panel w-full max-w-md">
         <form
-          className="w-full h-full bg-tertiary p-4 sm:p-10 grid grid-cols-1 gap-8"
+          className="grid w-full gap-6 p-6 sm:p-10"
           onSubmit={handleAdminSubmit}
           autoComplete='on'
         >
-          <h2 className="text-xl font-bold text-white-100">Login to Continue...</h2>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
+            <p className="mt-2 text-slate-300">For InC administrators and judges.</p>
+          </div>
           
           <div>
             <Label htmlFor="username" required>Username</Label>
@@ -70,7 +73,7 @@ const AdminLogin = () => {
             />
           </div>
 
-          <FormButton loading={isLoading} className={`disabled:opacity-80`} text={`Login`} />
+          <FormButton loading={isLoading} className="w-full" text="Sign in" />
         </form>
       </div>
     </section>

@@ -38,14 +38,14 @@ const AdminDashboard = () => {
     }
     else if(isError){
       console.error(error);
-      toast.error(error?.data?.message || error?.message || 'Failed to fetch.');
+      toast.error(error?.data?.message || error?.message || 'Unable to load the data. Please try again.');
     }
   }, [isSuccess, isError, error, data])
 
   return (
     <section className='w-full max-w-7xl mx-auto flex flex-col gap-8'>
-      <div className='font-bold text-3xl'>Total Registrations: {totalRegs}</div>
-      <div className='flex items-center justify-between'>
+      <h1 className='text-2xl font-bold tracking-tight sm:text-3xl'>Total registrations: <span className='tabular-nums text-orange-100'>{totalRegs}</span></h1>
+      <div className='grid gap-6 lg:grid-cols-3'>
         <DashboardCard event_name={'Impetus'} verified={impetus} pending={impetusPending} incomplete={impetusIncomplete} isLoading={isFetching} />
         <DashboardCard event_name={'Concepts'} verified={concepts} pending={conceptsPending} incomplete={conceptsIncomplete} isLoading={isFetching} />
         <DashboardCard event_name={'Pradnya'} verified={pradnya} pending={pradnyaPending} incomplete={pradnyaIncomplete} isLoading={isFetching} />
@@ -65,9 +65,9 @@ const DashboardCard = ({ event_name, verified, pending, incomplete, isLoading })
       {
         data: [verified, pending, incomplete],
         backgroundColor: [
-          '#4bf542',
-          '#42ddf5',
-          '#f5ec42',
+          '#5F9DF7',
+          '#d4621c',
+          '#475569',
         ],
         borderWidth: 0,
       },
@@ -75,16 +75,16 @@ const DashboardCard = ({ event_name, verified, pending, incomplete, isLoading })
   };
 
   return (
-    <div className='bg-tertiary border-secondary border-[1px] h-[450px] w-[400px] p-10 flex flex-col items-center justify-between'>
-      <h3 className='font-bold text-2xl'>{event_name}</h3>
+    <div className='panel flex h-[450px] flex-col items-center justify-between p-8'>
+      <h2 className='text-2xl font-semibold'>{event_name}</h2>
       {isLoading ? <Loader /> : 
-      <div className='w-[300px] h-[250px]'>
+      <div className='h-[250px] w-full max-w-[300px]'>
         <Doughnut 
           data={data} 
-          options={{ maintainAspectRatio: false, aspectRatio: 1 }}
+          options={{ maintainAspectRatio: false, aspectRatio: 1, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Poppins' } } } } }}
         />
       </div>}
-      <FormButton text={`Verify Now`} className={`w-auto h-auto px-4 py-2 hover:scale-105 duration-300 border-secondary`} onClick={() => navigate(`/admin/verify/${event_name.toLowerCase()}`)} />
+      <FormButton text='Review entries' onClick={() => navigate(`/admin/verify/${event_name.toLowerCase()}`)} />
     </div>
   )
 }

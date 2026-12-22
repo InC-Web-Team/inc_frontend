@@ -1,27 +1,28 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { IconMenu2, IconX } from '@tabler/icons-react'
 
 import { navLinks, adminNavlinks, judgeNavLinks, } from '../constants'
 
-import { logo, menu, close, pict } from '../assets'
+import { logo, pict } from '../assets'
 
-import useScrollVisibility from '../hooks/useScrollVisibility'
-import { Button } from '@mui/material'
 import { useLazyProcessLogoutQuery } from '../app/services/authAPI'
 import { useDispatch } from 'react-redux'
 import { resetAuthState } from '../app/features/auth/authSlice'
 import { toast } from 'react-toastify'
+import { cn } from '../lib/utils'
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
-  const isVisible = useScrollVisibility();  
-  const [navItems, setNavItems] = useState(navLinks);
   const menuRef = useRef(null);
   const [ processLogout, { isFetching } ] = useLazyProcessLogoutQuery();
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const isAdmin = location.pathname.startsWith('/admin');
+  const isPublic = !isAdmin && !location.pathname.startsWith('/judge');
+  const navItems = isAdmin ? adminNavlinks : isPublic ? navLinks : judgeNavLinks;
 
   useEffect(() => {
     if (location.hash) {
@@ -34,13 +35,7 @@ const Navbar = () => {
 
       setTimeout(scrollToElement, 300);
     }
-    if(location.pathname.startsWith('/admin')){
-      setNavItems(adminNavlinks);
-    }
-    else if(location.pathname.startsWith('/judge')){
-      setNavItems(judgeNavLinks);
-    }
-    else setNavItems(navLinks);
+    setToggle(false);
   }, [location]);
 
   useEffect(() => {
@@ -60,66 +55,85 @@ const Navbar = () => {
     try {
       await processLogout().unwrap();
       dispatch(resetAuthState());
-      toast.success("Logout Success.");
+      toast.success("You have been signed out.");
       navigate('/auth/login');
     } catch (error) {
-      toast.error(error?.data?.message || error?.message || 'Failed to Logout.');
+      toast.error(error?.data?.message || error?.message || 'Unable to sign out. Please try again.');
     }
   }
 
+  const isActive = ({ id, isHome }) =>
+    isHome ? location.pathname === '/' && location.hash === `#${id}` : location.pathname === `/${id}`;
+
+  const renderItem = (link) => {
+    if (link.id.endsWith('/logout')) {
+      return (
+        <button type='button' className='py-2 font-medium hover:text-orange-100 disabled:opacity-60' onClick={handleLogout} disabled={isFetching}>
+          {isFetching ? 'Signing out…' : 'Sign out'}
+        </button>
+      );
+    }
+    const isCta = link.id === 'register';
+    return (
+      <Link
+        to={link.isHome ? `/#${link.id}` : `/${link.id}`}
+        aria-current={isActive(link) ? 'page' : undefined}
+        onClick={() => setToggle(false)}
+        className={cn(
+          'block whitespace-nowrap py-2 font-medium transition-colors duration-200 hover:text-orange-100',
+          isActive(link) && 'text-orange-100',
+          isCta && 'btn btn-primary inline-flex min-h-[44px] px-5 py-2 text-primary hover:text-primary'
+        )}
+      >
+        {link.title}
+      </Link>
+    );
+  };
+
   return (
-    <nav className={`max-md:px-4 w-full mx-auto flex items-center py-4 fixed backdrop-blur-sm top-0 z-10 transition-transform duration-300 ${!isVisible ? 'transform-none' : '-translate-y-16'}`}>
-      <div className='w-full flex justify-between items-center mx-auto max-w-[82rem]'>
-        <div className='flex items-center gap-2'>
-        <a href="https://pict.edu" target="_blank" rel="noopener noreferrer" onClick={() => setActive("")}>
-          <img loading='lazy'  src={pict} alt="pict" className="object-cover w-13 h-9" />
-        </a>
-        <span className='h-9 bg-white w-[1px]'></span>
-        <Link to={'/'} className='flex items-center gap-2' onClick={() => {setActive("");}}>
-          <img loading='lazy'  src={logo} alt="logo" className='w-9 h-9 object-cover' />
-          <p className='text-white-100 text-[18px] font-bold cursor-pointer'>PICT INC 2027</p>
-        </Link>
+    <header ref={menuRef} className='fixed inset-x-0 top-0 z-30 border-b border-slate-800 bg-primary'>
+      <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-8'>
+        <div className='flex shrink-0 items-center gap-3'>
+          <a href="https://pict.edu" target="_blank" rel="noopener noreferrer">
+            <img src={pict} alt="Pune Institute of Computer Technology" className="h-10 w-auto" />
+          </a>
+          <span className='h-9 w-px bg-slate-600' aria-hidden='true'></span>
+          <Link to='/' className='flex items-center gap-2.5'>
+            <img src={logo} alt="" className='size-10' />
+            <span className='text-lg font-semibold'>PICT InC 2027</span>
+          </Link>
         </div>
-        <ul className='list-none hidden sm:flex flex-row items-center gap-7'>
-          {navItems.map((link) => (
-            link.id === "admin/logout" ? 
-            <Button key={link.id} variant='outlined' sx={{borderRadius: 0, width: 100, color: 'white', borderColor: 'white', '&.Mui-disabled': {color: 'rgba(255, 255, 255, 0.7)', borderColor: 'rgba(255, 255, 255, 0.7)',}}} onClick={handleLogout} disabled={isFetching} >{isFetching ? 'Wait...' : 'Logout' }</Button> 
-            : 
-            <li key={link.id} className={`${active == link.title ? 'text-orange-100 border-b-2 border-orange-100' : 'text-white-100'} hover:text-orange-100 text-[16px] font-medium cursor-pointer`} onClick={() => setActive(link.title)}>
-              {
-                <Link to={link.isHome ? `/#${link.id}` : `/${link.id}`}>{link.title}</Link>
-              }
-            </li>
-          ))}
-        </ul>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center' ref={menuRef}>
-          <img loading='lazy'  src={toggle ? close : menu} alt="menu" className='w-[28px] h-[28px] object-contain cursor-pointer' 
-          onClick={() => setToggle(!toggle)}/>
-          <div className={`${!toggle ? 'hidden' : 'flex'} p-6 bg-tertiary absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10`}>
-          <ul className='list-none flex justify-end items-start flex-col gap-4'>
-            {navItems.map((link) => (
-              link.id === "admin/logout" ? 
-              <Button key={link.id} variant='outlined' sx={{borderRadius: 0, width: 100, color: 'white', borderColor: 'white', '&.Mui-disabled': {color: 'rgba(255, 255, 255, 0.7)', borderColor: 'rgba(255, 255, 255, 0.7)',}}} onClick={(e) => {handleLogout(e); setToggle(!toggle);}} disabled={isFetching} >{isFetching ? 'Wait...' : 'Logout' }</Button> 
-              : 
-              <li key={link.id} className={`${active == link.title ? 'text-orange-100 border-b-2 border-orange-100' : 'text-white-100'} hover:text-orange-100 text-[16px] font-medium cursor-pointer`} onClick={() => {setActive(link.title); setToggle(!toggle);}}>
-                {
-                  // <Link to={link.isHome ? `/#${link.id}` : `/${link.id}`}>{link.title}</Link>
-
-                  <Link 
-  to={link.isHome ? `/#${link.id}` : `/${link.id}`}
->
-  {link.title}
-</Link>
-                }
-              </li>
-            ))}
+        <nav aria-label='Main' className={cn('hidden', isAdmin ? 'text-sm 2xl:block' : 'md:block')}>
+          <ul className={cn('flex items-center', isAdmin ? 'gap-5' : 'gap-8')}>
+            {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}
           </ul>
-          </div>
-        </div>
+        </nav>
 
+        <button
+          type='button'
+          aria-expanded={toggle}
+          aria-controls='mobile-menu'
+          aria-label={toggle ? 'Close menu' : 'Open menu'}
+          onClick={() => setToggle((prev) => !prev)}
+          className={cn('-mr-2 grid size-11 place-items-center', isAdmin ? '2xl:hidden' : 'md:hidden')}
+        >
+          {toggle ? <IconX size={28} /> : <IconMenu2 size={28} />}
+        </button>
       </div>
-    </nav>
+
+      {toggle && (
+        <nav
+          id='mobile-menu'
+          aria-label='Main'
+          className={cn('max-h-[calc(100svh-72px)] overflow-y-auto border-t border-slate-800 bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
+        >
+          <ul className='mx-auto flex max-w-7xl flex-col gap-2 text-lg'>
+            {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}
+          </ul>
+        </nav>
+      )}
+    </header>
   )
 }
 

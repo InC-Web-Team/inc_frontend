@@ -7,10 +7,8 @@ import FormButton from './forms/FormButton';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Select } from './ui/select';
 import { toast } from 'react-toastify';
-import Loader from './ui/Loader';
-import { IconNotebook } from '@tabler/icons-react';
 
-const   GenerateSynopsis = () => {
+const GenerateSynopsis = () => {
   const [getSynopsis, { isFetching }] = useLazyGetSynopsisQuery();
   const [ team_ids, setTeam_ids] = useState('');
   const { event_name } = useParams();
@@ -20,7 +18,7 @@ const   GenerateSynopsis = () => {
     let pdfUrl = '';
     if(value === 1){
       if(!team_ids.trim()){
-        toast.info("Enter Team ID to continue");
+        toast.info("Please enter at least one team ID.");
         return;
       }
       pdfUrl = await getSynopsis({event_name, team_ids})
@@ -45,21 +43,19 @@ const   GenerateSynopsis = () => {
       document.body.removeChild(a);
     }
     else{
-      toast.error("Failed to download PDF.");
+      toast.error("Unable to download the synopsis. Please try again.");
     }
   }
 
   return (
-    <div className='max-w-7xl mx-auto h-full flex max-sm:flex-col justify-center sm:justify-evenly items-center pt-24 pb-28'
-    > 
-      <div className='flex flex-col gap-4 justify-center sm:pt-10 items-center px-2'>
-        <IconNotebook className='text-orange-100 size-16 sm:size-[150px]'/>
-        <h1 className='text-3xl sm:text-[50px] text-center font-bold text-white-100'>Generate Synopsis</h1>
-      </div>
-      <form className='flex flex-col gap-8 px-2' onSubmit={(e) => {e.preventDefault()}}>
-        <div className='h-6 flex justify-center'>{isFetching && <Loader size={80} />}</div>
+    <section className='mx-auto flex min-h-[85vh] w-full max-w-xl flex-col justify-center px-4 pb-20 pt-28'>
+      <form className='panel flex flex-col gap-7 p-6 sm:p-10' onSubmit={(e) => {e.preventDefault()}}>
         <div>
-          <Label htmlFor="event_name" required>Event Name</Label>
+          <h1 className='text-3xl font-bold tracking-tight'>Project synopsis</h1>
+          <p className='mt-2 text-slate-300'>Download the synopsis of selected teams, or of every verified team, as a PDF.</p>
+        </div>
+        <div>
+          <Label htmlFor="event_name" required>Event</Label>
           <Select
             options={[
               { "value": "impetus", "label": "Impetus" },
@@ -74,7 +70,7 @@ const   GenerateSynopsis = () => {
           />
         </div>
         <div>
-          <Label htmlFor="team_ids">Enter Team ID&apos;s (comma seperated)</Label>
+          <Label htmlFor="team_ids">Team IDs, separated by commas</Label>
           <Input
             disabled={isFetching}
             name="team_ids"
@@ -83,15 +79,16 @@ const   GenerateSynopsis = () => {
             validate={validate_isEmpty.bool}
             errorMessage={validate_isEmpty.message()}
             onChange={(e) => setTeam_ids(e.target.value)}
-            placeholder="Eg. IM-AD0001, IM-ML0001"
+            placeholder="For example, IM-AD0001, IM-ML0001"
           />
         </div>
-        <div className='flex items-center justify-between'>
-        <FormButton onClick={() => handleGetSynopsis(1)} text={`Get Synopsis`} className={`w-fit h-fit px-4 py-2`} isDisabled={isFetching}></FormButton>
-        <FormButton onClick={() => handleGetSynopsis(2)} text={`Download All`} className={`w-fit h-fit px-4 py-2`} isDisabled={isFetching}></FormButton>
+        <div className='flex flex-wrap gap-4'>
+          <FormButton onClick={() => handleGetSynopsis(1)} text='Download selected' isDisabled={isFetching} />
+          <button type='button' className='btn btn-outline' onClick={() => handleGetSynopsis(2)} disabled={isFetching}>Download all</button>
         </div>
+        {isFetching && <p role='status' className='text-slate-300'>Preparing your document…</p>}
       </form>
-    </div>  
+    </section>
   )
 }
 

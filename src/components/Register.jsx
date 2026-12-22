@@ -5,20 +5,20 @@ import AddMemberStep from "./forms/steps/addMembersStep";
 import CollegeDetailsStep from "./forms/steps/collegeDetailStep";
 import PaymentStep from "./forms/steps/paymentStep";
 import StepProgressBar from "./forms/stepProgress";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { eventsData } from "../constants";
 import { qr } from "../assets";
 
 const osteps = [
-  { id: 1, label: "Project Details" },
-  { id: 2, label: "Add Members" },
-  { id: 3, label: "College Details" },
+  { id: 1, label: "Project details" },
+  { id: 2, label: "Team members" },
+  { id: 3, label: "College details" },
   { id: 4, label: "Payment" },
 ];  
 
 const pSteps = [
-  { id: 1, label: "Add Members" },
-  { id: 2, label: "College Details" },
+  { id: 1, label: "Team members" },
+  { id: 2, label: "College details" },
   { id: 3, label: "Payment" },
 ];
 
@@ -41,15 +41,11 @@ const Register = () => {
   // Get event data safely
   const eventData = eventsData[event];
 
-  // 🚨 Prevent black screen if event not found
   if (!eventData) {
     return (
-      <div className="text-center text-white pt-32">
-        <h2 className="text-3xl font-bold">Invalid Event: {event}</h2>
-        <p className="text-lg text-gray-400 mt-2">
-          Event not found in eventsData.
-        </p>
-      </div>
+      <Notice title="Event not found">
+        Registration is available for Impetus, Concepts and Pradnya.
+      </Notice>
     );
   }
 
@@ -57,18 +53,15 @@ const Register = () => {
 
   if (!isRegistrationOpen) {
     return (
-      <div className="text-center text-white pt-32 px-3">
-        <h2 className="text-3xl font-bold">Registrations Closed</h2>
-        <p className="text-lg text-gray-400 mt-2">
-          Registrations for {eventData.name} are currently closed.
-        </p>
-      </div>
+      <Notice title="Registration closed">
+        Registration for {eventData.name} is currently closed.
+      </Notice>
     );
   }
 
   return (
     <>
-      <div className="pt-24 p-2">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-28 sm:px-8">
         <FormsBanner
           logo={eventData.logo}
           eventName={eventData.name}
@@ -79,13 +72,13 @@ const Register = () => {
         />
       </div>
 
-      <div className="container mx-auto px-2 pb-16">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-24 pt-10 sm:px-8 sm:pt-12">
         <StepProgressBar
           steps={steps}
           currentStep={event === "pradnya" ? currentStep - 1 : currentStep}
         />
 
-        <div className="mt-8">
+        <div className="mt-10">
 
           {/* Step 0 */}
           {currentStep === 0 && (
@@ -142,10 +135,12 @@ const Register = () => {
 
 export default Register;
 
-const GradientWrapper = ({ children }) => {
-  return (
-    <div className="bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 w-full max-w-7xl mx-auto p-px">
-      {children}
-    </div>
-  );
-};
+const GradientWrapper = ({ children }) => <div className="panel">{children}</div>;
+
+const Notice = ({ title, children }) => (
+  <section className="mx-auto flex min-h-[75vh] w-full max-w-7xl flex-col items-start justify-center px-4 pt-28 sm:px-8">
+    <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+    <p className="mt-4 text-lg text-slate-300">{children}</p>
+    <Link to="/register" className="btn btn-primary mt-8">View all events</Link>
+  </section>
+);

@@ -10,13 +10,13 @@ const Committee = () => {
   }, []);
 
   return (
-    <section className="py-24 px-4 bg-primary w-full flex flex-col items-center justify-center gap-14 min-h-screen">
-      <h2 className={styles.sectionHeadText}>
-        Our Committee<span className="text-orange-100">.</span>
-      </h2>
-      <ToBeDeclared title="To be declared soon">
-        The InC 2027 faculty, core and web committees will be announced here.
-      </ToBeDeclared>
+    <section className="mx-auto min-h-[75vh] w-full max-w-7xl px-4 pb-24 pt-32 sm:px-8 sm:pt-36">
+      <h1 className={styles.sectionHeadText}>Our committee</h1>
+      <div className="mt-10">
+        <ToBeDeclared>
+          The faculty, core and web committees of InC 2027 will be announced here.
+        </ToBeDeclared>
+      </div>
     </section>
   );
 };

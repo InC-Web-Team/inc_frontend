@@ -4,6 +4,7 @@ import { API_BASE } from '../../app/config/api';
 const baseURL = `${API_BASE}/events`;
 
 export const adminAPI = createApi({
+  refetchOnMountOrArgChange: true,
   reducerPath: "admins",
   baseQuery: fetchBaseQuery({ baseUrl: baseURL }),
   endpoints: (builder) => ({

@@ -1,8 +1,6 @@
-export const ToBeDeclared = ({ title, children }) => (
-  <div className="w-full max-w-3xl mx-auto bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 p-px">
-    <div className="bg-tertiary px-6 py-14 flex flex-col items-center gap-4 text-center">
-      <h3 className="sm:text-4xl text-2xl font-bold text-white-100">{title}</h3>
-      <p className="sm:text-lg text-secondary">{children}</p>
-    </div>
+export const ToBeDeclared = ({ children }) => (
+  <div className="panel px-6 py-14 sm:px-12 sm:py-20">
+    <p className="text-2xl font-semibold tracking-tight sm:text-4xl">To be declared soon</p>
+    <p className="mt-4 max-w-[56ch] text-slate-300 sm:text-lg">{children}</p>
   </div>
 );

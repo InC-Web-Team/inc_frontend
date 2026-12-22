@@ -11,7 +11,7 @@ import { useDispatch } from "react-redux";
 import { submit_step2 } from "../../../app/features/form/formSlice";
 import { useAddMemberMutation, useAddTechfiestaMembersMutation, useLazyGetMembersQuery, useLazyGetTechfiestaMembersQuery, useRemoveMemberMutation } from "../../../app/services/formAPI";
 import scrollToTop from "../../../utils/scrollToTop";
-import Loader from "../../ui/Loader";
+import { IconTrash, IconUserPlus } from "@tabler/icons-react";
 
 const initialState = {
   id: "",
@@ -50,7 +50,7 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
         getMembers(ticket);
       }
     } catch (error) {
-      toast.error(error?.data?.message || error?.message || 'Failed to get Members')
+      toast.error(error?.data?.message || error?.message || 'Unable to retrieve your team.')
     }
     if(event === "pradnya"){
       setMinMembers(1);
@@ -78,7 +78,7 @@ const AddMemberStep = ({ event, prevStep, nextStep, isPradnya }) => {
       }
     }
     else if(isTechfiestaError){
-      toast.error(techerr?.data?.message || 'Failed to fetch Team Members');
+      toast.error(techerr?.data?.message || 'Unable to retrieve your TechFiesta team.');
       prevStep();
     }
   }, [data, isSuccess, techfiestaMems, isTechfiestaSuccess, isTechfiestaError]); 
@@ -106,13 +106,12 @@ const tempTicket = (event === ename) ? storedTicket : "";
       newMember.member_id = clg_id_name
 
       setMembers([...members, { ...newMember }])
-      toast.success('Added Successfully')
       setNewMember(initialState);
       setPhone("");
     }
     catch(error){
-      if(error?.status === 'FETCH_ERROR') toast.error('Invalid File Input');
-      else toast.error(error?.data?.message || error?.message || 'Failed to Add Member')
+      if(error?.status === 'FETCH_ERROR') toast.error('The image could not be uploaded. Please choose an image of up to 512 KB.');
+      else toast.error(error?.data?.message || error?.message || 'Unable to add the member. Please try again.')
     }
 
   };
@@ -123,26 +122,25 @@ const tempTicket = (event === ename) ? storedTicket : "";
         await removeMember({ index, ticket }).unwrap()
       }
       setMembers((prev) => prev.filter((member) => member.id !== id));
-      toast.success('Removed Successfully')
+      toast.success('Member removed.')
     }
     catch(error){
       // console.log(error)
-      toast.error(error?.data?.message || error?.message  || 'Failed to Delete Member')
+      toast.error(error?.data?.message || error?.message  || 'Unable to remove the member. Please try again.')
     }
   };
 
   const handleSubmit = async () => {
     if (members.length < minMembers) {
-      toast.info('Min Members must be ' + minMembers)
+      toast.info(`Please add at least ${minMembers} member${minMembers > 1 ? 's' : ''}.`)
       return;
     }
     else if (members.length > maxMembers) {
-      toast.info('Max allowed Members are ' + maxMembers)
+      toast.info(`A team may have at most ${maxMembers} members.`)
       return;
     }
     else{
       dispatch(submit_step2(members))
-      toast.success('Members Saved')
       nextStep()
     } 
   };
@@ -152,13 +150,12 @@ const tempTicket = (event === ename) ? storedTicket : "";
     if(form?.step1?.techfiesta === "1"){
       try {
         await addTechfiestaMembers({ ticket, data: members }).unwrap();
-        toast.success('Added Successfully')
         setNewMember(initialState);
         setPhone("");
         handleSubmit();
       } catch (error) {
         console.error(error);
-        toast.error(error?.data?.message || error?.message  || 'Failed to Add Members')
+        toast.error(error?.data?.message || error?.message  || 'Unable to add the members. Please try again.')
       }
     }
     else{
@@ -169,27 +166,21 @@ const tempTicket = (event === ename) ? storedTicket : "";
   return (
     <>
     {isTechfiestaLoading ?
-      <div className="fixed inset-0 z-50 backdrop-blur-sm">
-        <div className="absolute left-[50%] translate-x-[-50%] top-[50%] translate-y-[-50%] flex flex-col items-center gap-8">
-          <Loader size={150} />
-          <h2 className="sm:text-2xl text-white text-center">Fetching Techfiesta Team...</h2>
-        </div>
-      </div>
+      <p role="status" className="grid min-h-[320px] place-items-center text-lg text-slate-300">Retrieving your TechFiesta team…</p>
     :
     <form
-      className="w-full bg-tertiary p-4 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
+      className="grid w-full grid-cols-1 gap-x-12 gap-y-10 p-5 sm:p-10 lg:grid-cols-[1.3fr_1fr]"
       onSubmit={handleSubmit}
-    > 
-      <h2 className="text-xl font-bold text-white-100">Add Team Members</h2>
-      <div className="text-gray-400 text-sm">
-        <strong>Note:</strong> 
-        <ul className="list-disc list-inside">
-          <li>The first member added will be the&nbsp;<span className="text-blue-500 font-bold">Team Leader</span>.</li>
-          {isTechfiestaSuccess && <li>Techfiesta Participants cannot add new members.</li>}
-        </ul>
+    >
+      <div className="lg:col-span-2">
+        <h2 className="text-2xl font-semibold tracking-tight">Team members</h2>
+        <p className="mt-2 text-slate-300">
+          The first member added is the team leader.
+          {isTechfiestaSuccess && ' Members of TechFiesta teams are added automatically and cannot be extended.'}
+        </p>
       </div>
       {/* Add New Member Form */}
-      <div className="space-y-8">
+      <div className="space-y-7">
         <div>
           <Label htmlFor="name" required>Name</Label>
           <Input
@@ -223,7 +214,7 @@ const tempTicket = (event === ename) ? storedTicket : "";
         </div>
 
         {/* Phone and Gender Side by Side */}
-        <div className="sm:flex gap-4 max-sm:space-y-8">
+        <div className="sm:flex gap-4 max-sm:space-y-7">
           <div className="flex-1">
             <Label htmlFor="phone" required>Phone</Label>
             <Input
@@ -239,7 +230,7 @@ const tempTicket = (event === ename) ? storedTicket : "";
               }}
               validate={validate_phone.bool}
               errorMessage={validate_phone.message()}
-              placeholder="Phone number"
+              placeholder="Enter phone number"
             />
           </div>
           <div className="flex-1">
@@ -253,7 +244,7 @@ const tempTicket = (event === ename) ? storedTicket : "";
                 setNewMember({ ...newMember, gender: e.target.value })
               }
               options={[
-                { value: "", label: "Select Gender" },
+                { value: "", label: "Select an option" },
                 { value: "male", label: "Male" },
                 { value: "female", label: "Female" },
                 { value: "other", label: "Other" },
@@ -265,7 +256,7 @@ const tempTicket = (event === ename) ? storedTicket : "";
         </div>
 
         <div className={!isPradnya ? 'hidden' : 'block'}>
-          <Label htmlFor="codechef_id">Codechef ID</Label>
+          <Label htmlFor="codechef_id">CodeChef ID</Label>
           <Input
             disabled={isLoading}
             id="codechef_id"
@@ -274,13 +265,13 @@ const tempTicket = (event === ename) ? storedTicket : "";
             onChange={(e) =>
               setNewMember({ ...newMember, codechef_id: e.target.value })
             }
-            placeholder="Enter member's Codechef ID"
+            placeholder="Enter member's CodeChef ID"
           />
         </div>
 
         {/* ID Card Photo Upload */}
         <div className="relative">
-          <Label htmlFor="member_id" required>College ID Card</Label>
+          <Label htmlFor="member_id" required>College identity card</Label>
           <FileUpload 
           id="member_id"
           value={newMember.member_id}
@@ -291,96 +282,56 @@ const tempTicket = (event === ename) ? storedTicket : "";
             }
           }
           />
-          {/* <div className="mt-2 flex items-center gap-1 text-sm text-cyan-500">
-            <IconInfoCircleFilled />
-            <p>{`Mandatory for International Candidates`}</p>
-          </div> */}
         </div>
 
         <button
           type="button"
           onClick={handleAddMember}
           disabled={members.length === maxMembers || isLoading || isTechfiestaSuccess}
-          className="bg-black-100 text-white border-[1px] border-secondary px-4 py-2 disabled:opacity-50"
+          className="btn btn-outline max-sm:w-full"
         >
-          { isLoading ? 'Adding...' : 'Add Member' }
+          <IconUserPlus size={20} aria-hidden="true" /> {isLoading ? 'Adding member…' : 'Add member'}
         </button>
       </div>
 
       {/* Added Members Section */}
-      <div className="space-y-6">
-        <h3 className="text-lg font-semibold text-white">
-          Team Members ({members.length}/{maxMembers})
-        </h3>
-        {isGetMemsLoading && <p>Fetching...</p>} 
-        {members.sort((a, b) => new Date(a.id) - new Date(b.id)).map((member, index) => (
-          <div
-            key={member.phone}
-            className={`relative flex items-center justify-between bg-slate-800 p-4 text-white group ${
-              index === 0 ? "border-l-4 border-secondary" : ""
-            }`}
-          >
-            <span className={`text-lg ${index === 0 ? "font-bold" : ""}`}>
-              {member.name}
-              {index === 0 && (
-                <span className="ml-2 text-orange-100">(Team Leader)</span>
-              )}
-            </span>
-
-            {/* Hover Details Card */}
-            <div className="absolute top-full left-0 mt-2 w-[280px] p-4 bg-black-100 text-gray-300 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
-              <p className="font-semibold text-white mb-2">
-                Member Details
-              </p>
-              <p className="font-bold text-sm">
-                Name:
-                <span className="font-normal">&nbsp;{member.name}</span>
-              </p>
-              <p className="font-bold text-sm">
-                Email:
-                <span className="font-normal">&nbsp;{member.email}</span>
-              </p>
-              <p className="font-bold text-sm">
-                Gender:
-                <span className="font-normal">&nbsp;{member.gender || 'saved'}</span>
-              </p>
-              <p className="font-bold text-sm">
-                Phone:
-                <span className="font-normal">&nbsp;{member.phone}</span> 
-              </p>
-              <p className={`font-bold text-sm ${!isPradnya && 'hidden'}`}>
-                CodeChef ID:
-                <span className="font-normal">&nbsp;{member.codechef_id}</span> 
-              </p>
-              <p className="font-bold text-sm">
-                College ID:
-                <span className="font-normal">&nbsp;{member.member_id || 'uploaded'}</span>
-              </p>
-            </div>
-            <button
-              onClick={() => handleDeleteMember(member.id, index)}
-              disabled={ isRemoveLoading }
-              className="text-red-600 hover:scale-110 transform transition duration-200 disabled:text-red-400"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                x="0px"
-                y="0px"
-                width="24"
-                height="24"
-                viewBox="0 0 30 30"
-                fill="currentColor"
+      <div>
+        <h3 className="text-lg font-semibold tabular-nums">Your team ({members.length} of {maxMembers})</h3>
+        {isGetMemsLoading && <p role="status" className="mt-4 text-slate-300">Retrieving members…</p>}
+        {!isGetMemsLoading && members.length === 0 && (
+          <p className="mt-4 text-slate-300">No members added yet. Complete the form and select “Add member”.</p>
+        )}
+        <ul className="mt-4 divide-y divide-slate-800">
+          {[...members].sort((a, b) => new Date(a.id) - new Date(b.id)).map((member, index) => (
+            <li key={member.id || member.email} className="flex items-start justify-between gap-4 py-4">
+              <div className="min-w-0">
+                <p className="font-medium">
+                  {member.name}
+                  {index === 0 && <span className="ml-2 text-sm text-orange-100">Team leader</span>}
+                </p>
+                <p className="mt-1 break-words text-sm text-slate-300">{member.email}</p>
+                <p className="text-sm text-slate-300 tabular-nums">{member.phone}</p>
+                {isPradnya && member.codechef_id && (
+                  <p className="text-sm text-slate-300">CodeChef: {member.codechef_id}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => handleDeleteMember(member.id, index)}
+                disabled={isRemoveLoading}
+                aria-label={`Remove ${member.name}`}
+                className="grid size-11 shrink-0 place-items-center text-slate-300 transition-colors duration-200 hover:text-red-400 disabled:opacity-60"
               >
-                <path d="M 13 3 A 1.0001 1.0001 0 0 0 11.986328 4 L 6 4 A 1.0001 1.0001 0 1 0 6 6 L 24 6 A 1.0001 1.0001 0 1 0 24 4 L 18.013672 4 A 1.0001 1.0001 0 0 0 17 3 L 13 3 z M 6 8 L 6 24 C 6 25.105 6.895 26 8 26 L 22 26 C 23.105 26 24 25.105 24 24 L 24 8 L 6 8 z"></path>
-              </svg>
-            </button>
-          </div>
-        ))}
+                <IconTrash size={20} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className={`sm:col-span-2 ${isPradnya ? 'justify-self-end' : 'flex items-center justify-between'}`}>
-        {!isPradnya && <FormButton loading={false} className={``} isPrev onClick={() => prevStep()} />}
-        <FormButton loading={isAddTechLoading} className={``} onClick={handleFinalSubmit} />
+      <div className="flex justify-between gap-4 lg:col-span-2">
+        {!isPradnya && <FormButton isPrev onClick={() => prevStep()} />}
+        <FormButton loading={isAddTechLoading} className="ml-auto" onClick={handleFinalSubmit} />
       </div>
       </form>
     }

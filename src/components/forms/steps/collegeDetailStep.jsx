@@ -57,6 +57,7 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
   const [formData, setFormData] = useState({...step3});
   const dispatch = useDispatch()
   const [isPICT, setIsPICT] = useState(formData.isPICT === "1");
+  const [attempted, setAttempted] = useState(false);
   const [ stepThree, { isLoading } ] = useStepThreeMutation();
 
   useEffect(() => {
@@ -67,8 +68,8 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
     }
     else if(formData.isPICT === "0"){
       document.querySelectorAll('#isPICT')[1].checked = true
-      if(formData.isInternational === "1"){
-        document.querySelectorAll('#isInternational')[0].checked = true;
+      if(formData.isInternational !== null){
+        document.querySelectorAll('#isInternational')[formData.isInternational === "1" ? 0 : 1].checked = true;
       }
     }
   }, [])
@@ -94,35 +95,35 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setAttempted(true);
     // if(checkForPICTConcepts(formData.college)){
     //   toast.info("Registrations closed for PICT.")
     //   return;
     // }
     const data = event === "concepts" ? { ...formData, year: "BE" } : formData;
     if(validateCollegeDetails(event, data)){
-      toast.error("Fill all the required details correctly!")
+      toast.error("Please complete all required fields correctly.")
       return;
     }
     try{
       const ticket = window.localStorage.getItem('ticket') || '';
       await stepThree({ event_name: event, ticket, data }).unwrap()
-      toast.success('College Details Saved')
       dispatch(submit_step3(data))
       nextStep()
     }
     catch(error){
       // console.log(error)
-      toast.error(error?.data?.message || error?.message  || 'Failed to Save College Details')
+      toast.error(error?.data?.message || error?.message  || 'Unable to save your college details. Please try again.')
     }
   };
 
 
   return (
     <form
-      className="w-full bg-tertiary p-4 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8"
+      className="grid w-full grid-cols-1 gap-x-8 gap-y-7 p-5 sm:grid-cols-2 sm:p-10"
       onSubmit={handleSubmit}
     >
-      <h2 className="text-xl font-bold text-white-100 sm:col-span-2">College Details</h2>
+      <h2 className="text-2xl font-semibold tracking-tight sm:col-span-2">College details</h2>
 
       {/* Are you from PICT? */}
       <div className="">
@@ -131,19 +132,18 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
           id="isPICT"
           name="isPICT"
           options={yesNoOptions}
-          errorMessage={formData.isPICT === null && "Field is Required"}
+          errorMessage={attempted && formData.isPICT === null && "Please select an option."}
           onChange={(e) => {
             const value = e.target.value
             const isInternational = formData.isInternational
-            // console.log(value)
             setIsPICT(value === "1" ? true : false)
-            // console.log(isPICT)
             if (value === "1") {
               setFormData((prev) => ({ ...prev, ...pictState, }))
               document.querySelectorAll('#isInternational')[1].checked = true;
             }
             else {
-              setFormData((prev) => ({ ...prev, ...initialState, isInternational, }))
+              // clear only the details that were filled in for PICT, not what the participant typed
+              setFormData((prev) => prev.isPICT === "1" ? { ...prev, ...initialState, isInternational } : { ...prev, isPICT: "0" })
             }
           }}
           className=""
@@ -152,7 +152,7 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
 
       {/* If Yes, ask only for Year */}
       <div className="">
-        <Label htmlFor="year" required>Which year are you in (Team Leader)?</Label>
+        <Label htmlFor="year" required>Team leader&apos;s year of study</Label>
         <Select
           name="year"
           id="year"
@@ -173,7 +173,7 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
 
       {/* College Details for Non-PICT Users */}
       <div>
-        <Label htmlFor="college" required>Which College?</Label>
+        <Label htmlFor="college" required>College</Label>
         <Input
           type="text"
           id="college"
@@ -262,9 +262,9 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
         />
       </div>
 
-      {/* Mode of Study */}
+      {/* Mode of study */}
       <div className="">
-        <Label htmlFor="mode" required>Mode of Study</Label>
+        <Label htmlFor="mode" required>Mode of study</Label>
         <Select
           name="mode"
           id="mode"
@@ -280,7 +280,7 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
       </div>
 
       <div className="">
-        <Label htmlFor="reason_of_mode" required>Reason for Online Mode</Label>
+        <Label htmlFor="reason_of_mode" required={formData.mode === "0"}>Reason for online mode</Label>
         <Input
           type="text"
           name="reason_of_mode"
@@ -297,11 +297,11 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
 
       {/* International Student */}
       <div className="">
-        <Label htmlFor="isInternational" required>Are you International Student?</Label>
+        <Label htmlFor="isInternational" required>Are you an international student?</Label>
         <RadioButton
           id="isInternational"
           name="isInternational"
-          errorMessage={formData.isInternational === null && "Field is Required"}
+          errorMessage={attempted && formData.isInternational === null && "Please select an option."}
           options={yesNoOptions}
           disabled={isPICT}
           onChange={(e) => {
@@ -313,7 +313,7 @@ const CollegeDetailsStep = ({ event, prevStep, nextStep }) => {
       </div>
 
       {/* Submit Button */}
-      <div className="sm:col-span-2 flex justify-between">
+      <div className="flex justify-between gap-4 sm:col-span-2">
         <FormButton loading={false} isPrev onClick={() => prevStep()}></FormButton>
         <FormButton loading={isLoading} className={``} onClick={handleSubmit}></FormButton>
       </div>

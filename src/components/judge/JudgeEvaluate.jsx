@@ -42,7 +42,7 @@ const JudgeEvaluate = () => {
   //     console.log(data);
   //   } catch(error){
   //     console.error(error);
-  //     toast.error(error?.data?.message || error?.message || 'Something went wrong');
+  //     toast.error(error?.data?.message || error?.message || 'Something went wrong. Please try again.');
   //   }
   // }
 
@@ -68,7 +68,7 @@ const JudgeEvaluate = () => {
 
   } catch(error){
     console.error(error);
-    toast.error(error?.data?.message || error?.message || 'Something went wrong');
+    toast.error(error?.data?.message || error?.message || 'Something went wrong. Please try again.');
   }
 }
 
@@ -86,15 +86,16 @@ const JudgeEvaluate = () => {
   }, [])
 
   const renderP = (key, value) => {
-    return <p className='text-orange-100 font-semibold sm:text-lg'>{key}: <span className='text-white-100 font-normal'>{value}</span></p>
+    return <p><span className='block text-sm text-slate-400'>{key}</span><span className='font-medium'>{value || 'Not assigned'}</span></p>
   }
 
   return (
-    <div className='max-w-7xl sm:mx-auto mx-2 pt-8'>
-      <form className='max-w-5xl mx-auto flex flex-col items-center' onSubmit={handleSubmit}>
+    <div className='mx-auto max-w-7xl'>
+      <h1 className='text-3xl font-bold tracking-tight sm:text-4xl'>Project evaluation</h1>
+      <form className='mt-8 max-w-xl' onSubmit={handleSubmit}>
         <div>
-        <Label htmlFor="project_id">Enter Project ID for Extra Evaluation</Label>
-        <div className='flex items-center gap-1 pt-1'>
+        <Label htmlFor="project_id">Evaluate an additional project</Label>
+        <div className='grid grid-cols-[1fr_auto] gap-3'>
           <Input
             id="project_id"
             name="project_id"
@@ -102,17 +103,17 @@ const JudgeEvaluate = () => {
             onChange={handleChange}
             placeholder="Enter project ID"
             />
-          <FormButton loading={false} className={`h-[45px] w-20`}/>
+          <FormButton text="Evaluate" />
         </div>
         </div>
       </form>
-      {isFetching && <p>Loading...</p>}
+      {isFetching && <p role='status' className='pt-10 text-slate-300'>Retrieving your projects…</p>}
       {allocatedProjects?.impetus?.length ? 
       <div className='flex flex-col gap-4 pt-10'>
-        <h2 className='sm:text-2xl text-xl text-orange-100 font-bold'>Allocated Projects - Impetus</h2>
+        <h2 className='text-xl font-semibold sm:text-2xl'>Allocated projects: Impetus</h2>
         {allocatedProjects.impetus.map((project) => (
-          <div key={project.pid} className='bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 p-px'>
-            <div className='text-white-100 bg-tertiary p-6 grid grid-cols-2 gap-4'>
+          <div key={project.pid} className='panel'>
+            <div className='grid gap-4 p-6 sm:grid-cols-2'>
               {renderP('Title', project.title)}
               {renderP('ID', project.pid)}
               {renderP('Lab', project.lab)}
@@ -138,10 +139,10 @@ const JudgeEvaluate = () => {
 
       {allocatedProjects?.concepts?.length ? 
       <div className='flex flex-col gap-4 pt-10'>
-        <h2 className='sm:text-2xl text-xl text-orange-100 font-bold'>Allocated Projects - Concepts</h2>
+        <h2 className='text-xl font-semibold sm:text-2xl'>Allocated projects: Concepts</h2>
         {allocatedProjects.concepts.map((project) => (
-          <div key={project.pid} className='bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 p-px'>
-            <div className='text-white-100 bg-tertiary p-6 grid grid-cols-2 gap-4'>
+          <div key={project.pid} className='panel'>
+            <div className='grid gap-4 p-6 sm:grid-cols-2'>
               {renderP('Title', project.title)}
               {renderP('ID', project.pid)}
               {renderP('Lab', project.lab)}
@@ -165,7 +166,7 @@ const JudgeEvaluate = () => {
         ))}
       </div> : <></>}
 
-      {!isFetching && !allocatedProjects?.concepts?.length && !allocatedProjects?.impetus?.length && <p className='text-center text-red-500 text-xl font-semibold pt-10'>No projects allocated.</p>}
+      {!isFetching && !allocatedProjects?.concepts?.length && !allocatedProjects?.impetus?.length && <p className='pt-10 text-lg text-slate-300'>No projects have been allocated to you yet.</p>}
     </div>
   )
 }
@@ -190,7 +191,7 @@ const AbstractModal = ({data}) => {
         color="primary"
         onClick={handleOpen}
       >
-        View Abstract
+        View abstract
       </Button>
       <DataDisplayModal open={open} onClose={handleClose} data={data} />
     </div>
@@ -228,11 +229,11 @@ const DataDisplayModal = ({ open, onClose, data }) => {
           justifyContent: "space-between",
           alignItems: "center",
           bgcolor: "#021720",
-          borderBottom: "1px solid #e9ecef"
+          borderBottom: "1px solid #1e293b"
         }}
       >
         <Typography variant="h6" component="div" fontWeight="bold">
-          Project Abstract
+          Project abstract
         </Typography>
         <IconButton
           aria-label="close"

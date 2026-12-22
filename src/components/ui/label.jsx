@@ -9,13 +9,13 @@ const Label = React.forwardRef((props, ref) => {
     <LabelPrimitive.Root
       ref={ref}
       className={cn(
-        "pb-1 text-lg font-medium text-orange-100 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+        "mb-2 block font-medium text-white-100 leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
         className
       )}
       {...otherProps}
     >
       {children}
-      {required && <span className="text-red-600 ml-1">*</span>}
+      {required && <span className="ml-1 text-orange-100">*</span>}
     </LabelPrimitive.Root>
   );
 });

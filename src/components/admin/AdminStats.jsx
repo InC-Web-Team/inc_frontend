@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import EventTabs from './EventTabs';
 import { toast } from 'react-toastify';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
-import FormButton from '../forms/FormButton';
 import { useGetEvaluationStatsQuery } from '../../app/services/allocationAPI';
 import { IconRefresh } from '@tabler/icons-react';
 import { Button } from '@mui/material';
@@ -13,8 +13,6 @@ const AdminStats = () => {
 
   const { data, refetch, isFetching: isLoadingStats, isSuccess, isError, error } = useGetEvaluationStatsQuery(event_name);
   const [stats, setStats] = useState([]);
-
-  const navigate = useNavigate();
 
   useEffect(() => {
     if(isSuccess){
@@ -27,15 +25,12 @@ const AdminStats = () => {
   }, [isSuccess, data]);  
 
   return (
-    <section className='max-w-[90rem] mx-auto flex flex-col gap-6'>
+    <section className='w-full max-w-[90rem] mx-auto flex flex-col gap-6'>
 
-      <div className='flex items-center justify-center gap-4'>
-        <FormButton className={`w-auto h-auto px-4 py-2`} text={`Impetus`} onClick={() => {navigate('/admin/stats/impetus')}}/>
-        <FormButton className={`w-auto h-auto px-4 py-2`} text={`Concepts`} onClick={() => {navigate('/admin/stats/concepts')}}/>
-      </div>
+      <EventTabs base="/admin/stats" events={["impetus", "concepts"]} />
       
       <div className='flex items-center justify-between'>
-        <h2 className='font-bold text-3xl'>Evaluation Stats - <span className='text-slate-400'>{event_name}</span></h2>
+        <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>Evaluation progress: <span className='capitalize'>{event_name}</span></h2>
         <Button variant='outlined' sx={{borderRadius: 0, width: 'fit-content', '&.Mui-disabled': {color: 'rgba(255, 255, 255, 0.7)', borderColor: 'rgba(255, 255, 255, 0.7)',}}} onClick={() => {refetch()}} disabled={isLoadingStats}> <IconRefresh /> </Button> 
       </div>
 
@@ -66,5 +61,5 @@ const statColumns = [
 ];
 
 const CustomNoResultsOverlay = () => {
-  return <p className='h-full flex justify-center items-center text-secondary'>No rows or Click on another Event to load data.</p>
+  return <p className='h-full flex justify-center items-center text-slate-300'>There are no entries to display.</p>
 }

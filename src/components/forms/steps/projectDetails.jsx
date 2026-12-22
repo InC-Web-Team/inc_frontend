@@ -101,7 +101,7 @@ const ProjectDetailsFormStep = ({ event, nextStep }) => {
   //     return;
   //   }
 
-  //   toast.error("Fill all the required details correctly!");
+  //   toast.error("Please complete all required fields correctly.");
   // };
   const [stepOne, { isLoading }] = useStepOneMutation();
 
@@ -112,7 +112,7 @@ const handleSubmit = async (e) => {
     event === "nova" ? { ...formData, project_type: "software" } : formData;
 
   if (validate(event, updatedFormData)) {
-    toast.error("Fill all the required details correctly!");
+    toast.error("Please complete all required fields correctly.");
     return;
   }
 
@@ -137,20 +137,21 @@ const handleSubmit = async (e) => {
     // ✅ Save to redux too
     dispatch(submit_step1(updatedFormData));
 
-    toast.success("Project details saved");
     nextStep();
   } catch (error) {
     console.error(error);
-    toast.error(error?.data?.message || error?.message || "Something went wrong");
+    toast.error(error?.data?.message || error?.message || "Something went wrong. Please try again.");
   }
 };
 
   return (
     <>
       <form
-        className="w-full bg-tertiary p-4 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8"
+        className="grid w-full grid-cols-1 gap-x-8 gap-y-7 p-5 sm:grid-cols-2 sm:p-10"
         onSubmit={handleSubmit}
       >
+        <h2 className="text-2xl font-semibold tracking-tight sm:col-span-2">Project details</h2>
+
         {/* Title */}
         <div className="sm:col-span-2">
           <Label htmlFor="title" required>
@@ -191,7 +192,7 @@ const handleSubmit = async (e) => {
             </Label>
             <Select
               options={[
-                { value: "", label: "Select Option" },
+                { value: "", label: "Select an option" },
                 { value: "hardware", label: "Hardware" },
                 { value: "software", label: "Software" }
               ]}
@@ -205,10 +206,10 @@ const handleSubmit = async (e) => {
           </div>
         )}
 
-        {/* Guide Name */}
+        {/* Guide name */}
         <div>
           <Label htmlFor="guide_name" required={event === "concepts"}>
-            Guide Name
+            Guide name
           </Label>
           <Input
             name="guide_name"
@@ -221,10 +222,10 @@ const handleSubmit = async (e) => {
           />
         </div>
 
-        {/* Guide Email */}
+        {/* Guide email */}
         <div>
           <Label htmlFor="guide_email" required={event === "concepts"}>
-            Guide Email
+            Guide email
           </Label>
           <Input
             id="guide_email"
@@ -237,10 +238,10 @@ const handleSubmit = async (e) => {
           />
         </div>
 
-        {/* Guide Phone */}
+        {/* Guide phone */}
         <div>
           <Label htmlFor="guide_phone" required={event === "concepts"}>
-            Guide Phone
+            Guide phone
           </Label>
           <Input
             id="guide_phone"
@@ -253,15 +254,15 @@ const handleSubmit = async (e) => {
           />
         </div>
 
-        {/* HOD Email */}
+        {/* Head of department email */}
         <div>
-          <Label htmlFor="hod_email">HOD Email</Label>
+          <Label htmlFor="hod_email">Head of department email</Label>
           <Input
             id="hod_email"
             name="hod_email"
             value={formData.hod_email}
             onChange={handleChange}
-            placeholder="Enter HOD's email"
+            placeholder="Enter the head of department's email"
           />
         </div>
 
@@ -280,32 +281,32 @@ const handleSubmit = async (e) => {
               validate_wordCount.bool(abstractWordCount, 50, 300)
             }
             errorMessage={validate_wordCount.message("", 50, 300)}
-            placeholder="Enter abstract (50-300 words)"
+            placeholder="Enter abstract (50 to 300 words)"
             rows={8}
           />
-          <div className="mt-1 text-sm text-secondary">
-            Word count: {abstractWordCount} (50-300 words required)
+          <div className="mt-2 text-sm text-slate-300 tabular-nums">
+            {abstractWordCount} words. Please write between 50 and 300.
           </div>
         </div>
 
         {/* Techfiesta */}
         <div className="flex flex-col gap-4">
-          <Label htmlFor="techfiesta" className="flex items-center gap-2">
+          <Label htmlFor="techfiesta" className="mb-0 flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="techfiesta"
               id="techfiesta"
               checked={formData.techfiesta === "1"}
               onChange={handleChange}
-              className="h-5 w-5"
+              className="size-5 shrink-0"
             />
-            Did you participate in Techfiesta?
+            Our team participated in TechFiesta
           </Label>
 
           {formData.techfiesta === "1" && (
             <div>
               <Label htmlFor="team_id" required>
-                Techfiesta Team ID
+                TechFiesta team ID
               </Label>
               <Input
                 id="team_id"
@@ -314,7 +315,7 @@ const handleSubmit = async (e) => {
                 onChange={handleChange}
                 validate={validate_isEmpty.bool}
                 errorMessage={validate_isEmpty.message()}
-                placeholder="Eg. 014"
+                placeholder="For example, 014"
               />
             </div>
           )}
@@ -322,22 +323,22 @@ const handleSubmit = async (e) => {
 
         {/* Demo */}
         <div className="flex flex-col gap-4">
-          <Label htmlFor="demo" required className="flex items-center gap-2">
+          <Label htmlFor="demo" className="mb-0 flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               name="demo"
               id="demo"
               checked={formData.demo === "1"}
               onChange={handleChange}
-              className="h-5 w-5"
+              className="size-5 shrink-0"
             />
-            Would you like to showcase your project with a demo?
+            We will present a live demonstration
           </Label>
 
           {formData.demo === "0" && (
             <div>
               <Label htmlFor="reason_of_demo" required>
-                Reason for no demo
+                Reason for not presenting a demonstration
               </Label>
               <Input
                 id="reason_of_demo"
@@ -346,7 +347,7 @@ const handleSubmit = async (e) => {
                 onChange={handleChange}
                 validate={validate_isEmpty.bool}
                 errorMessage={validate_isEmpty.message()}
-                placeholder="Enter reason for not showing a demo"
+                placeholder="Briefly state the reason"
               />
             </div>
           )}
@@ -354,22 +355,22 @@ const handleSubmit = async (e) => {
 
         {/* Sponsored */}
         <div className="flex flex-col gap-4">
-          <Label htmlFor="sponsored" className="flex items-center gap-2">
+          <Label htmlFor="sponsored" className="mb-0 flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               id="sponsored"
               name="sponsored"
               checked={formData.sponsored === "1"}
               onChange={handleChange}
-              className="h-5 w-5"
+              className="size-5 shrink-0"
             />
-            Is the project sponsored?
+            The project is sponsored
           </Label>
 
           {formData.sponsored === "1" && (
             <div>
               <Label htmlFor="company" required>
-                Company Name
+                Sponsoring company
               </Label>
               <Input
                 id="company"
@@ -381,23 +382,23 @@ const handleSubmit = async (e) => {
                 placeholder="Enter company name"
               />
 
-              <Label htmlFor="nda" className="flex items-center gap-2 py-8">
+              <Label htmlFor="nda" className="mb-0 mt-5 flex cursor-pointer items-center gap-3">
                 <input
                   type="checkbox"
                   id="nda"
                   name="nda"
                   checked={formData.nda === "1"}
                   onChange={handleChange}
-                  className="h-5 w-5"
+                  className="size-5 shrink-0"
                 />
-Is this project covered by a Non-Disclosure Agreement?
+                The project is covered by a non-disclosure agreement
               </Label>
             </div>
           )}
         </div>
 
         {/* Submit Button */}
-        <div className="sm:col-span-2 justify-self-end">
+        <div className="flex justify-end sm:col-span-2">
           {/* <FormButton loading={false} type="submit" /> */}
           <FormButton loading={isLoading} type="submit" />
 

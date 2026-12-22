@@ -3,7 +3,8 @@ import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import FormButton from "./FormButton";
 
-import { impetus, concepts } from "../../assets";
+import { logo } from "../../assets";
+import FormsBanner from "./formBanner";
 
 import { validate_isEmpty, validate_email, validate_phone, validateJudgeForm } from "./utils";
 import { impetus_domains, getJudgingSlots, yesNoOptions } from "./constants";
@@ -39,12 +40,13 @@ const JudgeRegister = () => {
   const [searchParams] = useSearchParams();
   const { event_name } = useParams();
   const [phone, setPhone] = useState("");
+  const [attempted, setAttempted] = useState(false);
   const [ processJudgeRegister, { isLoading, isSuccess } ] = useProcessJudgeRegisterMutation();
 
   useEffect(() => {
     scrollToTop()
     if(!searchParams.get('URLAccessCode')){
-      toast.info('URL Access Code missing in query param');
+      toast.info('This link is incomplete. Please use the full link from your invitation.');
     }
     setFormData({
       ...formData,
@@ -71,16 +73,17 @@ const JudgeRegister = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setAttempted(true);
     if(validateJudgeForm(formData)){
-      toast.error('Fill all the required details correctly!');
+      toast.error('Please complete all required fields correctly.');
       return;
     }
     else if(formData.domains.length < 2){
-      toast.info('Select aleast 2 domains for judging.');
+      toast.info('Please select at least two domains.');
       return;
     }
     else if(Number(formData.min_projects) < 5){
-      toast.info('Select atleast 5 projects for judging.')
+      toast.info('Please choose a minimum of five projects.')
       return;
     }
     try{
@@ -88,51 +91,38 @@ const JudgeRegister = () => {
       const data = await processJudgeRegister(tempData).unwrap();
       if(data?.success){
         scrollToTop();
-        toast.success('Registered Successfully');
+        toast.success('Your registration has been received.');
       }
-      else toast.info('Unable to register');
+      else toast.info('Unable to complete your registration. Please try again.');
     }
     catch(error){
       console.error(error);
-      toast.error(error?.data?.message || error?.message || 'Something went wrong');
+      toast.error(error?.data?.message || error?.message || 'Something went wrong. Please try again.');
     }
   };
 
   return (
-    <section className="py-24 h-full flex flex-col gap-y-8 p-2">
-    <div className={"w-full max-w-7xl mx-auto relative p-px"}
-		>
-			<span className="absolute inset-0 bg-gradient-to-r from-dark-blue via-light-blue to-orange-100"></span>
-
-			<div className="w-full sm:px-6 p-4 flex flex-col sm:flex-row max-sm:items-center gap-6 sm:gap-8 bg-tertiary relative">
-				<div className="flex max-sm:flex-col justify-between max-sm:gap-4 w-full">
-				<div className='flex max-sm:flex-col items-center gap-8 sm:flex-[0.8]'>
-          <img src={event_name === 'impetus' ? impetus : concepts} alt="event logo" className="w-[120px] sm:w-[180px] sm:pr-8 sm:border-r-[1px]" />
-					<div className="flex flex-col gap-2">
-            <h1 className="font-bold text-2xl sm:text-3xl">{`Registering as a Judge for ${formData.events[0]?.toUpperCase() + formData.events?.slice(1)}`}</h1>
-            <p className="text-secondary max-sm:text-sm">{eventsData[event_name]?.short_desc}</p>
-          </div>
-				</div>
-				</div>
-			</div>
-		</div>
-    <div className="bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 w-full max-w-7xl mx-auto p-px">
+    <section className="mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-8">
+    <FormsBanner
+      logo={eventsData[event_name]?.logo || logo}
+      eventName={`Judge registration for ${eventsData[event_name]?.name || "InC"}`}
+      eventDescription={eventsData[event_name]?.short_desc}
+    />
+    <div className="panel mt-8">
     {isSuccess ? 
-    <div className="bg-tertiary p-6 border flex flex-col items-center border-blue-500/30">
-      <IconCircleCheck color="#22c55e" size={80}/>
-      <h3 className="text-xl font-semibold text-center text-green-500">
-        Thank You for Registering <br />
-        <span className="text-secondary">Credentials will be sent to you via email.</span>
-      </h3>
+    <div role="status" className="flex flex-col items-start gap-4 p-6 sm:p-10">
+      <IconCircleCheck className="text-light-blue" size={56} aria-hidden="true" />
+      <h2 className="text-3xl font-semibold tracking-tight">Thank you for registering</h2>
+      <p className="text-lg text-slate-300">Your sign-in details will be sent to you by email.</p>
     </div>
     :
     <form
-      className="w-full bg-tertiary p-4 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-8"
+      className="grid w-full grid-cols-1 gap-x-8 gap-y-7 p-5 sm:grid-cols-2 sm:p-10"
       onSubmit={handleSubmit}
     > 
       {/* Name */}
       <div className="">
-        <Label htmlFor="name" required>Full Name</Label>
+        <Label htmlFor="name" required>Full name</Label>
         <Input
           id="name"
           name="name"
@@ -160,7 +150,7 @@ const JudgeRegister = () => {
 
       {/* Phone */}
       <div>
-        <Label htmlFor="phone" required>Mobile No.</Label>
+        <Label htmlFor="phone" required>Mobile number</Label>
         <Input
           id="phone"
           name="phone"
@@ -174,7 +164,7 @@ const JudgeRegister = () => {
 
       {/* Company/Organization */}
       <div className="sm:col-span-2">
-        <Label htmlFor="company" required>Company/Organization</Label>
+        <Label htmlFor="company" required>Company or organisation</Label>
         <Input
           id="company"
           name="company"
@@ -182,27 +172,13 @@ const JudgeRegister = () => {
           onChange={handleChange}
           validate={validate_isEmpty.bool}
           errorMessage={validate_isEmpty.message()}
-          placeholder="Enter company or organization name"
+          placeholder="Enter company or organisation"
         />
       </div>
 
-      {/* Company/Organization Address */}
-      {/* <div className="sm:col-span-2">
-        <Label htmlFor="commercial_address" required>Company/Organization Address</Label>
-        <Input
-          id="commercial_address"
-          name="commercial_address"
-          value={formData.commercial_address}
-          onChange={handleChange}
-          validate={validate_isEmpty.bool}
-          errorMessage={validate_isEmpty.message()}
-          placeholder="Enter company or organization address"
-        />
-      </div> */}
-
       {/* Residential Address */}
       <div className="sm:col-span-2">
-        <Label htmlFor="residential_address" required>City of Residence</Label>
+        <Label htmlFor="residential_address" required>City of residence</Label>
         <Input
           id="residential_address"
           name="residential_address"
@@ -210,13 +186,13 @@ const JudgeRegister = () => {
           onChange={handleChange}
           validate={validate_isEmpty.bool}
           errorMessage={validate_isEmpty.message()}
-          placeholder="Enter your residence city name"
+          placeholder="Enter your city of residence"
         />
       </div>
 
       {/* Experience */}
       <div className="">
-        <Label htmlFor="exp" required>Industry Experience (in years)</Label>
+        <Label htmlFor="exp" required>Industry experience in years</Label>
         <Input
           id="exp"
           name="exp"
@@ -230,7 +206,7 @@ const JudgeRegister = () => {
 
       {/* Min Projects */}
       <div className="">
-        <Label htmlFor="min_projects" required>Minimum No. of Projects to Judge</Label>
+        <Label htmlFor="min_projects" required>Minimum number of projects to judge</Label>
         <Input
           id="min_projects"
           name="min_projects"
@@ -246,18 +222,16 @@ const JudgeRegister = () => {
 
       {/* Select Domains for Judging */}
       <div className="sm:col-span-2">
-        <Label htmlFor="min_projects" required>Select Domain(s) for Judging</Label>
+        <p className="mb-2 font-medium">Domains you wish to judge <span className="text-orange-100">*</span></p>
         <Checkboxes label='Select Domain(s) for Judging' name='domains' state={formData} setState={setFormData} options={impetus_domains} error={initialState.domains} required />
       </div>
 
       {/* Select Slot(s) for Judging */}
       <div className="sm:col-span-2">
-  <Label htmlFor="min_projects" required>
-    Select Slot(s) for Judging
-  </Label>
+  <p className="font-medium">Preferred time slots <span className="text-orange-100">*</span></p>
 
-  <p className="text-red-500 text-sm mt-1">
-    Note: If you wish to judge both <b>Impetus</b> and <b>Concepts</b>, please select different time slots for each event.
+  <p className="mb-2 mt-1 text-sm text-slate-300">
+    If you wish to judge both Impetus and Concepts, please select different time slots for each event.
   </p>
 
   <Checkboxes
@@ -271,14 +245,14 @@ const JudgeRegister = () => {
   />
 </div>
 
-      {/* Are you a PICT Alumini? */}
+      {/* PICT alumnus */}
       <div className="">
-        <Label htmlFor="isPICT" required>Are you a PICT Alumini?</Label>
+        <Label htmlFor="isPICT" required>Are you an alumnus of PICT?</Label>
         <RadioButton
           id="isPICT"
           name="isPICT"
           options={yesNoOptions}
-          errorMessage={formData.isPICT === null && "Field is Required"}
+          errorMessage={attempted && formData.isPICT === null && "Please select an option."}
           onChange={handleChange}
           className=""
         />
@@ -294,12 +268,12 @@ const JudgeRegister = () => {
           onChange={handleChange}
           validate={validate_isEmpty.bool}
           errorMessage={validate_isEmpty.message()}
-          placeholder="Enter referral's name"
+          placeholder="Enter the name of the person who referred you"
         />
       </div>
 
       {/* Submit Button */}
-      <div className="sm:col-span-2 justify-self-end">
+      <div className="flex justify-end sm:col-span-2">
         <FormButton loading={isLoading} className={``} onClick={handleSubmit} text={'Register'}></FormButton>
       </div>
     </form>}
@@ -326,12 +300,12 @@ function Checkboxes({ options, name, state, setState }) {
 
     return (
       <div className='w-full pt-2 relative'>
-        <div className='grid gird-cols-1 sm:grid-cols-2 gap-4'>
+        <div className='grid gap-3 sm:grid-cols-2'>
           {options.map(option => {
             return (
               option.value && 
-              <div className='flex gap-2 items-center' key={option?.value + '_' + name}>
-                <input type='checkbox' name={name} id={option?.value + '_' + name} value={option?.value} checked={state[name].includes(option?.value)} onChange={handleCheckboxChange} required={option?.required ? 'required' : ''} className='' />
+              <div className='flex min-h-[32px] items-center gap-3' key={option?.value + '_' + name}>
+                <input type='checkbox' name={name} id={option?.value + '_' + name} value={option?.value} checked={state[name].includes(option?.value)} onChange={handleCheckboxChange} required={option?.required ? 'required' : ''} className='size-5 shrink-0' />
                 <label htmlFor={option?.value + '_' + name} className={``}>{option?.label}</label>
               </div>
             )

@@ -13,7 +13,7 @@ const CollegeDetailsModal = ({ data }) => {
       <Button variant="outlined" sx={{borderRadius: 0}} color="primary" onClick={handleOpen}>
         View College
       </Button>
-      <DataDisplayModal open={open} onClose={handleClose} data={data} />
+      <DataDisplayModal open={open} onClose={handleClose} data={data || {}} />
     </div>
   );
 };
@@ -67,11 +67,11 @@ const DataDisplayModal = ({ open, onClose, data }) => {
           justifyContent: "space-between",
           alignItems: "center",
           bgcolor: "#021720",
-          borderBottom: "1px solid #e9ecef"
+          borderBottom: "1px solid #1e293b"
         }}
       >
         <Typography variant="h6" component="div" fontWeight="bold">
-          Project Details
+          College Details
         </Typography>
         <IconButton
           aria-label="close"

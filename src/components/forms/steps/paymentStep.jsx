@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Label } from "../../ui/label";
 import { Input } from "../../ui/input";
 import FormButton from "../FormButton";
-import EventDetail from "../eventDetail";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { submit_step4 } from "../../../app/features/form/formSlice";
@@ -25,6 +24,7 @@ const PaymentStep = ({ event, imagePath, amount, prevStep }) => {
   const isPICT = form?.step3?.isPICT === "1";
   const isInternational = form?.step3?.isInternational === "1";
   const techfiesta = form?.step1?.techfiesta === "1";
+  const isFree = isPICT || isInternational || techfiesta;
   const [ countdown, setCountdown ] = useState(10);
   const navigate = useNavigate();
 
@@ -67,17 +67,16 @@ const PaymentStep = ({ event, imagePath, amount, prevStep }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if(hasRegistered){
-      toast.info("You have already registered.")
+      toast.info("Your registration has already been submitted.")
       return;
     }
-    if(!isInternational && !isPICT && !techfiesta && !validate()){
-      toast.error("Fill all the required details correctly!")
+    if(!isFree && !validate()){
+      toast.error("Please enter the 12-digit transaction ID.")
       return;
     }
     try{
       const ticket = window.localStorage.getItem('ticket') || '';
       await stepFour({ ticket, data: formData, event }).unwrap()
-      toast.success(<p>Form Submitted<br />Payment Under Verification</p>)
       window.localStorage.removeItem('ticket');
       window.localStorage.removeItem('event_name');
       dispatch(submit_step4(formData))
@@ -85,92 +84,71 @@ const PaymentStep = ({ event, imagePath, amount, prevStep }) => {
       setHasRegistered(() => true)
     }
     catch(error){
-      toast.info(error?.data?.message || error?.message  || 'Failed to Submit')
+      toast.error(error?.data?.message || error?.message || 'Unable to submit your registration. Please try again.')
     }
   };
 
   return (
     <form
-      className="w-full bg-tertiary p-4 sm:p-10 flex flex-col gap-8"
+      className="w-full p-5 sm:p-10"
       onSubmit={handleSubmit}
     >
-      <div className="space-y-8">
-        {/* Event Details Section */}
-        <EventDetail event_name={event} amount={amount}/>
+      {hasRegistered ? (
+        <div role="status" className="flex flex-col items-start gap-4 py-6">
+          <IconCircleCheck className="text-light-blue" size={56} aria-hidden="true" />
+          <h2 className="text-3xl font-semibold tracking-tight">Thank you for registering</h2>
+          <p className="max-w-[60ch] text-lg text-slate-300">
+            Your details are now being verified. A confirmation will be sent to you by email once this is complete.
+          </p>
+          <p className="text-slate-400 tabular-nums">You will return to the home page in {countdown} seconds.</p>
+        </div>
+      ) : (
+        <>
+          <h2 className="text-2xl font-semibold tracking-tight">Payment</h2>
 
-        {/* Payment Section */}
-        {!isInternational && !isPICT && !techfiesta && !hasRegistered && (
-          <div className="space-y-8">
-            <div className="bg-blue-900/20 p-6 border border-blue-500/30">
-              <h3 className="text-xl font-semibold mb-4 text-center text-blue-100">
-                Scan the QR to pay &nbsp;<span className="text-green-500" dangerouslySetInnerHTML={{ __html: amount}}></span>
-              </h3>
-              <div className="flex justify-center">
-                <div className="bg-white p-6 max-w-xs">
-                  <img loading='lazy' 
-                    src={imagePath}
-                    alt="Payment QR Code"
-                    className="w-full"
+          {isFree ? (
+            <p className="mt-4 max-w-[60ch] text-lg text-slate-300">
+              Registration is free for {isInternational ? 'international' : techfiesta ? 'TechFiesta' : 'PICT'} participants.
+              No payment is required. Please submit your registration to complete it.
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-10 md:grid-cols-[auto_1fr]">
+              <div className="mx-auto w-full max-w-[280px] bg-white p-5">
+                <img src={imagePath} alt="QR code for the registration fee payment" className="w-full" />
+              </div>
+              <div>
+                <p className="text-slate-300">Registration fee per team</p>
+                <p className="mt-1 text-4xl font-bold tracking-tight text-orange-100">{amount}</p>
+                <ol className="mt-6 list-decimal space-y-2 pl-5 text-slate-300 marker:text-orange-100">
+                  <li>Scan the QR code with any UPI application and pay the exact amount.</li>
+                  <li>Copy the 12-digit transaction ID (UTR) from your payment receipt.</li>
+                  <li>Enter it below and submit your registration.</li>
+                </ol>
+                <div className="mt-8">
+                  <Label htmlFor="payment_id" required>Transaction ID (UTR)</Label>
+                  <Input
+                    type="text"
+                    id="payment_id"
+                    name="payment_id"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={formData.payment_id}
+                    onChange={handleInputChange}
+                    validate={(value) => value.length !== 12}
+                    errorMessage="The transaction ID must contain exactly 12 digits."
+                    placeholder="12-digit transaction ID"
                   />
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Transaction ID Input */}
-            <div className="space-y-2">
-              <Label required className="text-lg flex items-center gap-2">
-                Transaction/UTR ID
-                {/* <AlertCircle
-                  className="h-4 w-4 text-blue-400"
-                  title="12 digit transaction ID required"
-                /> */}
-              </Label>
-              <Input
-                type="text"
-                name="payment_id"
-                value={formData.payment_id}
-                onChange={handleInputChange}
-                validate={(value) => {
-                  return value.length !== 12
-                }}
-                errorMessage={"Transaction ID must be exactly 12 digits"}
-                placeholder="Please enter the 12-digit Transaction ID received after payment"
-                className=""
-              />
-            </div>
+          <div className="mt-10 flex justify-between gap-4">
+            <FormButton isPrev onClick={() => prevStep()} />
+            <FormButton loading={isLoading} text="Submit registration" />
           </div>
-        )}
-
-        {/* Show message for international participants */}
-        {(isInternational || isPICT || techfiesta) && (
-          <div className="bg-green-900/20 p-6 border border-green-500/30 text-center">
-            <h3 className="text-xl font-semibold text-green-500">
-              Free Registration for {isInternational ? 'International' : techfiesta ? 'Techfiesta' : 'PICT'} Participants.
-            </h3>
-            <p className="text-slate-500 mt-2">
-              You can proceed without payment.
-            </p>
-          </div>
-        )}
-
-        {
-          hasRegistered && 
-          <div className="bg-blue-900/20 p-6 border flex flex-col items-center border-blue-500/30">
-            <IconCircleCheck color="#22c55e" size={80}/>
-            <h3 className="text-xl font-semibold text-center text-green-500">
-              Thank You for Registering <br />
-              Confirmation Mail will be received once details are verified. <br />
-              <span className="text-secondary">Redirecting in {countdown}...</span>
-            </h3>
-          </div>
-        }
-
-        {/* Submit Button */}
-        <div className="mt-6 flex w-full justify-between">
-          <FormButton isPrev onClick={() => prevStep()}/>
-          <FormButton loading={isLoading} text={'Submit'} />
-        </div>
-      </div>
+        </>
+      )}
     </form>
   );
 };

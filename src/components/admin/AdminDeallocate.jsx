@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useGetJudgeRegistrationsQuery, useLazyGetAllocatedProjectsQuery } from '../../app/services/judgeAPI'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import EventTabs from './EventTabs';
 import { toast } from 'react-toastify';
 import { DataGrid, useGridApiRef } from '@mui/x-data-grid';
 import FormButton from '../forms/FormButton';
@@ -23,17 +24,15 @@ const AdminDeallocate = () => {
   const [jid, setJid] = useState([]);
   const [pid, setPid] = useState([]);
 
-  const navigate = useNavigate();
-
   const handleDeallocate = async () => {
     if(jid.length === 0 || pid.length === 0){
-      toast.info('No judge or project selected');
+      toast.info('Please select a judge and at least one project.');
       return;
     }
     try {
       const data = { pids: pid, jids: jid };
       await deallocateJudge({data, event_name}).unwrap();
-      toast.success('Deallocation Success!')
+      toast.success('The projects have been deallocated.')
       judgeApiRef.current.setRowSelectionModel([]);
       teamsApiRef.current.setRowSelectionModel([]);
       setJid([]);
@@ -64,14 +63,11 @@ const AdminDeallocate = () => {
   }, [isSuccess, data]);  
 
   return (
-    <section className='max-w-[90rem] mx-auto flex flex-col gap-6'>
-      <div className='flex items-center justify-center gap-4'>
-        <FormButton className={`w-auto h-auto px-4 py-2`} text={`Impetus`} onClick={() => {navigate('/admin/deallocate/impetus')}}/>
-        <FormButton className={`w-auto h-auto px-4 py-2`} text={`Concepts`} onClick={() => {navigate('/admin/deallocate/concepts')}}/>
-      </div>
-      <h2 className='font-bold text-3xl'>Deallocate Judge for Projects - <span className='text-slate-400'>{event_name}</span></h2>
-      <div className='flex justify-between'>
-        <div style={{ height: '500px', width: '70%' }}>
+    <section className='w-full max-w-[90rem] mx-auto flex flex-col gap-6'>
+      <EventTabs base="/admin/deallocate" events={["impetus", "concepts"]} />
+      <h2 className='text-2xl font-bold tracking-tight sm:text-3xl'>Deallocate judges: <span className='capitalize'>{event_name}</span></h2>
+      <div className='grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]'>
+        <div style={{ height: '500px', minWidth: 0 }}>
           <DataGrid apiRef={judgeApiRef} rows={judgesData} columns={judgeColumns} loading={isLoadingJudges} initialState={{pagination: { paginationModel: { pageSize: 25 }}}} pageSizeOptions={[25, 50, 100, { value: -1, label: 'All' }]} slots={{ noRowsOverlay: CustomNoResultsOverlay }} disableRowSelectionOnClick checkboxSelection keepNonExistentRowsSelected disableMultipleRowSelection onRowSelectionModelChange={(rowId) => {
             const selectedJid = judgesData[rowId[0]]?.jid;
             setJid(() => [selectedJid]);
@@ -81,7 +77,7 @@ const AdminDeallocate = () => {
             }
           }}/>
         </div>
-        <div style={{ height: '500px', width: '26%' }}>
+        <div style={{ height: '500px', minWidth: 0 }}>
           <DataGrid apiRef={teamsApiRef} rows={teams} columns={teamColumns} loading={isFetchingAllocatedProjects} initialState={{pagination: { paginationModel: { pageSize: 25 }}}} pageSizeOptions={[25, 50, 100, { value: -1, label: 'All' }]} slots={{ noRowsOverlay: CustomNoResultsOverlay }} disableRowSelectionOnClick checkboxSelection keepNonExistentRowsSelected 
           onRowSelectionModelChange={(rowIds) => {
             const newPids = rowIds.map(rowId => teams[rowId]?.pid);
@@ -89,17 +85,16 @@ const AdminDeallocate = () => {
           }}/>
         </div>
       </div>
-      <div className='grid grid-cols-2 gap-y-4 bg-tertiary p-6'>
+      <div className='panel grid gap-6 p-6 sm:grid-cols-2'>
         <div className='flex flex-col gap-4'>
-          <p className='font-bold text-lg border-b-2 border-orange-100'>Selected Judges</p>
+          <p className='text-lg font-semibold'>Selected judges</p>
           <div className='flex flex-wrap items-center gap-2'>{jid.map(j => (<span key={j} className='bg-slate-700 rounded-sm px-2 font-semibold'>{j}</span>))}</div>
         </div>
         <div className='flex flex-col gap-4'>
-          <p className='font-bold text-lg border-b-2 border-orange-100'>Selected Teams</p>
+          <p className='text-lg font-semibold'>Selected teams</p>
           <div className='flex flex-wrap items-center gap-2'>{pid.map(p => (<span key={p} className='bg-slate-700 rounded-sm px-2 font-semibold'>{p}</span>))}</div>
         </div>
-        <br />
-        <FormButton loading={isDeallocatingJudge} text={`Deallocate`} className={`w-fit px-4`} onClick={handleDeallocate}/>
+        <FormButton loading={isDeallocatingJudge} text='Deallocate' className='justify-self-start' onClick={handleDeallocate}/>
       </div>
     </section>
   )
@@ -162,5 +157,5 @@ const judgeColumns = [
 ];
 
 const CustomNoResultsOverlay = () => {
-  return <p className='h-full flex justify-center items-center text-secondary'>No rows or Click on another Event to load data.</p>
+  return <p className='h-full flex justify-center items-center text-slate-300'>There are no entries to display.</p>
 }
