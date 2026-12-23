@@ -25,7 +25,7 @@ const Admin = () => {
         <Suspense fallback={<p className="py-36 text-center text-slate-300">Loading…</p>}>
         <Routes>
           {/* Protected Admin Routes */}
-          <Route element={<ProtectedRoute path={"/auth/login"} navigate={"/admin"} />}>
+          <Route element={<ProtectedRoute path={"/auth/login"} />}>
             <Route path="/" element={<AdminDashboard />} />
             <Route path="/verify/:event_name" element={<AdminVerify />} />
             <Route path="/registrations/:event_name" element={<AdminRegistrations />} />

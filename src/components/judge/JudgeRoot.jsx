@@ -19,7 +19,7 @@ const Judge = () => {
       <div className="min-h-[80vh] px-4 pb-24 pt-28 sm:px-8">
         <Routes>
           {/* Protected Judge Routes */}
-          <Route element={<ProtectedRoute path={"/auth/login"} navigate={"/judge"}/>}>
+          <Route element={<ProtectedRoute path={"/auth/login"}/>}>
             <Route path="/" element={<JudgeDashboard />} />
             <Route path="/evaluate" element={<Suspense fallback={<p style={{textAlign: 'center', padding: '150px 0'}}>Loading…</p>}><JudgeEvaluate /></Suspense>} />
             <Route path="/evaluate/impetus/:pid" element={<Suspense fallback={<p style={{textAlign: 'center', padding: '150px 0'}}>Loading…</p>}><EvaluateImpetus /></Suspense>} />
