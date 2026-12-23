@@ -6,6 +6,7 @@ import { Button } from '@mui/material';
 import ProjectDetailsModal from './modals/ProjectDetailsModal';
 import TeamDetailsModal from './modals/TeamDetailsModal';
 import CollegeDetailsModal from './modals/CollegeDetailsModal';
+import { paymentScreenshotColumn } from './modals/ImageModal';
 import { useGetPendingVerificationsQuery, useProcessPaymentVerificationMutation } from '../../app/services/adminAPI';
 import { toast } from 'react-toastify';
 
@@ -54,6 +55,7 @@ const columns = [
     minWidth: 150, 
     flex: 1 
   },
+  paymentScreenshotColumn('ticket'),
   {
     field: 'date', 
     headerName: 'Date', 

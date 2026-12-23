@@ -71,7 +71,7 @@ export const FileUpload = ({ value, onChange, id, disabled, errorMessage }) => {
 				)}
 			>
 				{preview ? (
-					<img src={preview} alt="Preview of the identity card" className="h-[72px] w-28 shrink-0 rounded-md bg-primary object-cover" />
+					<img src={preview} alt="Preview of the chosen image" className="h-[72px] w-28 shrink-0 rounded-md bg-primary object-cover" />
 				) : (
 					<span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white-100/10" aria-hidden="true"><IconUpload /></span>
 				)}

@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
-import { Dialog, DialogTitle, DialogContent, Typography, Box, IconButton, styled, Button, Modal } from "@mui/material";
+import { useState } from "react";
+import { Dialog, DialogTitle, DialogContent, Typography, Box, IconButton, styled, Button } from "@mui/material";
 import { IconX } from "@tabler/icons-react";
-import { useLazyGetCollegeIDQuery } from "../../../app/services/adminAPI";
-import Loader from "../../ui/Loader";
-import { toast } from "react-toastify";
+import ImageModal from "./ImageModal";
 
 const TeamDetailsModal = ({ data }) => {
   const [open, setOpen] = useState(false);
@@ -92,7 +90,7 @@ const DataDisplayModal = ({ open, onClose, data }) => {
             <h3 className="text-bold text-orange-100 mb-1">Member {index+1}</h3>
             <div className="grid grid-cols-2">
               {renderField("Name", member.name)}
-              {renderField("College ID", <ChildModal email={member.email}/>)}
+              {renderField("College ID", <ImageModal id={member.email} title={`Identity card of ${member.name}`} sx={{ m: 0, p: 0 }} />)}
               {renderField("Email", member.email)}
               {renderField("Phone", member.phone)}
               {renderField("Gender", member.gender)}
@@ -106,45 +104,3 @@ const DataDisplayModal = ({ open, onClose, data }) => {
 };
 
 export default TeamDetailsModal;
-
-const ChildModal = ({ email }) => {
-  const [open, setOpen] = useState(false);
-  const [imageURL, setImageURL] = useState('');
-  const [ getCollegeID, { data, isSuccess, isFetching, isError }] = useLazyGetCollegeIDQuery()
-
-  const handleOpen = async () => {
-    try {
-      setOpen(true);
-      await getCollegeID(email);
-    } catch (error) {
-      console.error(error);  
-      toast.error(error?.data?.message || error?.message || 'Failed to fetch.');    
-    }
-  };
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  useEffect(() => {
-    if(isSuccess){
-      setImageURL(data?.data);
-    }
-  }, [isSuccess, data])
-
-  return (
-    <>
-    <Button onClick={handleOpen} sx={{m: 0, p: 0}}>Show Image</Button>
-    <Modal
-      open={open}
-      onClose={handleClose}
-      aria-labelledby="child-modal-title"
-      aria-describedby="child-modal-description"
-    >
-      <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 'min(720px, 92vw)', maxHeight: '90vh', borderRadius: '12px', bgcolor: "#021720", p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
-        {isFetching ? <Loader /> : isError ? <Typography>No identity card was found for this member.</Typography> : <img src={imageURL} alt={`Identity card of ${email}`} className="max-h-[70vh] w-full object-contain"/>}
-        <Button onClick={handleClose} variant="outlined" sx={{borderRadius: '8px'}}>Close</Button>
-      </Box>
-    </Modal>
-    </>
-  )
-}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { events, eventsData } from '../constants'
 import { styles } from '../styles'
 import { EventBanner } from './ui/EventMark'
+import { Reveal } from './ui/Reveal'
 import scrollToTop from '../utils/scrollToTop'
 
 const Fact = ({ label, children }) => (
@@ -23,10 +24,11 @@ const RegisterHome = () => {
         <h1 className={styles.sectionHeadText}>Register for InC 2027</h1>
         <p className='mt-4 max-w-[60ch] text-lg text-slate-300'>
           Select an event to begin. Please keep a clear photo of each member&apos;s college identity card at hand.
+          The fee is paid by UPI, and a screenshot of the payment is needed at the last step.
         </p>
         <ul className='mt-12 grid gap-6 lg:grid-cols-3'>
-          {Object.values(eventsData).map(({ id, logo, name, criteria, registrations: { fees, min_team_size, max_team_size, isRegistrationOpen } }) => (
-            <li key={id} className='panel group flex flex-col overflow-hidden'>
+          {Object.values(eventsData).map(({ id, logo, name, criteria, registrations: { fees, min_team_size, max_team_size, isRegistrationOpen } }, order) => (
+            <Reveal as='li' key={id} delay={order * 0.08} whileHover={{ y: -6, transition: { duration: 0.25 } }} className='panel group flex flex-col overflow-hidden'>
               <EventBanner as='h2' id={id} logo={logo} title={name} type={events.find((event) => event._id === id).type} className='h-56' />
               <div className='flex grow flex-col p-6 sm:p-7'>
               <dl className='-mt-3 mb-7 [&>div:first-child]:border-t-0'>
@@ -48,7 +50,7 @@ const RegisterHome = () => {
                 <p className='mt-auto py-3 text-center font-medium text-slate-400'>Registration closed</p>
               )}
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

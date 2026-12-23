@@ -5,6 +5,7 @@ import EventTabs from './EventTabs';
 import ProjectDetailsModal from './modals/ProjectDetailsModal';
 import TeamDetailsModal from './modals/TeamDetailsModal';
 import CollegeDetailsModal from './modals/CollegeDetailsModal';
+import { paymentScreenshotColumn } from './modals/ImageModal';
 import { useGetVerifiedRegistrationsQuery, } from '../../app/services/adminAPI';
 import { toast } from 'react-toastify';
 
@@ -45,6 +46,7 @@ const columns = [
     minWidth: 150, 
     flex: 1 
   },
+  paymentScreenshotColumn('pid'),
   { 
     field: 'evaluations', 
     headerName: 'Evaluation Count', 

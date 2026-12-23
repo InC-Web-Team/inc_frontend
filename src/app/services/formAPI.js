@@ -73,7 +73,6 @@ export const formAPI = createApi({
             query: ({ ticket, data, event }) => ({
                 url: `/step_4?ticket=${ticket}&event=${event}`,
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: data
             })
