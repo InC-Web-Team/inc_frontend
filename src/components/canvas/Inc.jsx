@@ -97,7 +97,7 @@ const GraphicsWatch = ({ onLost }) => {
 
 export default function IncCanvas({ onDrawn, onLost }) {
   const wrapper = useRef(null);
-  const inView = useInView(wrapper);
+  const inView = useInView(wrapper, { margin: "300px" }); // begins a little early, so the cube is there when it scrolls in
   const still = Boolean(useReducedMotion());
   const [sharpness, setSharpness] = useState(2);
 
@@ -107,7 +107,7 @@ export default function IncCanvas({ onDrawn, onLost }) {
         shadows
         flat
         dpr={[1, sharpness]}
-        // nothing is drawn while the cube is off screen
+        // nothing is drawn while the cube is far off screen
         frameloop={inView && !still ? "always" : "demand"}
         camera={{ fov: 45, near: 0.1, far: 200, position: START }}
         className="cursor-grab active:cursor-grabbing [&_canvas]:![touch-action:pan-y]"

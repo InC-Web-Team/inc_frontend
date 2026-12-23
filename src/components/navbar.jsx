@@ -101,7 +101,7 @@ const Navbar = () => {
   return (
     <header ref={menuRef} className={cn(
       'fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
-      toggle ? 'border-line bg-primary' : scrolled ? 'border-line bg-primary/70 backdrop-blur-lg' : 'border-transparent'
+      toggle ? 'border-line bg-primary' : scrolled ? 'border-line bg-primary/90 backdrop-blur-lg' : 'border-transparent'
     )}>
       <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8'>
         <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
