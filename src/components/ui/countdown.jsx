@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FlipWords } from "./flip-words";
 
-const COUNTDOWN_FROM = "2026-03-20T23:59:00+05:30";
+const COUNTDOWN_FROM = "2027-03-20T23:59:00+05:30";
 
 const SECOND = 1000;
 const MINUTE = SECOND * 60;

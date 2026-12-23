@@ -1,5 +1,6 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { IconChevronDown } from "@tabler/icons-react";
 
 const AccordionContext = React.createContext({});
 const useAccordion = () => React.useContext(AccordionContext);
@@ -39,19 +40,26 @@ export function Accordion({ children, multiple, defaultIndex }) {
 }
 
 export function AccordionItem({ children }) {
-  return <div className="w-full mb-2 bg-primary">{children}</div>;
+  return <div className="w-full border-t border-slate-800 last:border-b">{children}</div>;
 }
 
 export function AccordionHeader({ children }) {
   const { isActive, index, onChangeIndex } = useAccordion();
-  
+
   return (
-    <motion.div
-      className={`py-2 px-4 sm:px-6 cursor-pointer transition-colors duration-150 ease-in-out uppercase font-medium bg-slate-800 text-white-100 flex items-start justify-between gap-2`}
+    <button
+      type="button"
+      aria-expanded={isActive}
+      className="flex w-full items-center justify-between gap-4 py-4 text-left font-medium transition-colors duration-200 hover:text-orange-100"
       onClick={() => onChangeIndex(index)}
     >
-      <span className="flex-1 min-w-0 whitespace-normal break-words leading-snug">{children}</span><span className="shrink-0 text-lg leading-none">{isActive ? '-' : '+'}</span>
-    </motion.div>
+      <span className="min-w-0 flex-1 break-words">{children}</span>
+      <IconChevronDown
+        size={20}
+        aria-hidden="true"
+        className={`shrink-0 text-light-blue transition-transform duration-300 ${isActive ? 'rotate-180' : ''}`}
+      />
+    </button>
   );
 }
 
@@ -65,11 +73,10 @@ export function AccordionPanel({ children }) {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          transition={{ type: "spring", duration: 0.4, bounce: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden"
         >
-          <motion.div className="p-5 bg-black-100">
-            {children}
-          </motion.div>
+          <div className="max-w-[70ch] pb-5 leading-relaxed text-slate-300">{children}</div>
         </motion.div>
       )}
     </AnimatePresence>

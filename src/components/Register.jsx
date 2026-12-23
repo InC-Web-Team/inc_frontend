@@ -1,151 +1,122 @@
 import { useEffect, useState } from "react";
-import FormsBanner from "./forms/formBanner";
+import { useDispatch } from "react-redux";
+import { Link, useParams } from "react-router-dom";
+import { IconCircleCheck, IconCurrencyRupee, IconUsers, IconWorld } from "@tabler/icons-react";
+
+import FormShell from "./forms/FormShell";
 import ProjectDetailsFormStep from "./forms/steps/projectDetails";
 import AddMemberStep from "./forms/steps/addMembersStep";
 import CollegeDetailsStep from "./forms/steps/collegeDetailStep";
 import PaymentStep from "./forms/steps/paymentStep";
 import StepProgressBar from "./forms/stepProgress";
-import { useParams } from "react-router-dom";
+import { FactLabel } from "./ui/FactLabel";
+import { resetForm } from "../app/features/form/formSlice";
 import { eventsData } from "../constants";
 import { qr } from "../assets";
+import scrollToTop from "../utils/scrollToTop";
 
-const osteps = [
-  { id: 1, label: "Project Details" },
-  { id: 2, label: "Add Members" },
-  { id: 3, label: "College Details" },
-  { id: 4, label: "Payment" },
-];  
-
-const pSteps = [
-  { id: 1, label: "Add Members" },
-  { id: 2, label: "College Details" },
-  { id: 3, label: "Payment" },
-];
+const STEPS = ["Project details", "Team members", "College details", "Payment"];
 
 const Register = () => {
   const { event } = useParams();
-  const [currentStep, setCurrentStep] = useState(0);
-  const [steps, setSteps] = useState(osteps);
+  const dispatch = useDispatch();
+  // Pradnya has no project, so it begins with the team
+  const firstStep = event === "pradnya" ? 1 : 0;
+  const [step, setStep] = useState(firstStep);
+  const [ready, setReady] = useState(false);
 
-  const nextStep = () => setCurrentStep((prev) => prev + 1);
-  const prevStep = () => setCurrentStep((prev) => prev - 1);
-
-  // Run effect before any early returns
   useEffect(() => {
-    if (event === "pradnya") {
-      setCurrentStep(1);
-      setSteps(pSteps);
-    }
-  }, [event]);
+    // answers are kept only for the event they were given for
+    if (window.localStorage.getItem("event_name") !== event) dispatch(resetForm());
+    setReady(true);
+  }, []);
 
-  // Get event data safely
   const eventData = eventsData[event];
 
-  // 🚨 Prevent black screen if event not found
   if (!eventData) {
     return (
-      <div className="text-center text-white pt-32">
-        <h2 className="text-3xl font-bold">Invalid Event: {event}</h2>
-        <p className="text-lg text-gray-400 mt-2">
-          Event not found in eventsData.
-        </p>
-      </div>
+      <Notice title="Event not found">
+        Registration is available for Impetus, Concepts and Pradnya.
+      </Notice>
     );
   }
 
-  const isRegistrationOpen = eventData.registrations?.isRegistrationOpen ?? true;
+  const { isRegistrationOpen = true, fees, min_team_size, max_team_size } = eventData.registrations;
 
   if (!isRegistrationOpen) {
     return (
-      <div className="text-center text-white pt-32 px-3">
-        <h2 className="text-3xl font-bold">Registrations Closed</h2>
-        <p className="text-lg text-gray-400 mt-2">
-          Registrations for {eventData.name} are currently closed.
-        </p>
-      </div>
+      <Notice title="Registration closed">
+        Registration for {eventData.name} is currently closed.
+      </Notice>
     );
   }
 
+  const stepProps = {
+    event,
+    nextStep: () => setStep((prev) => prev + 1),
+    prevStep: () => setStep((prev) => prev - 1),
+  };
+
   return (
-    <>
-      <div className="pt-24 p-2">
-        <FormsBanner
-          logo={eventData.logo}
-          eventName={eventData.name}
-          eventDescription={eventData.short_desc}
-          fees={eventData.registrations.fees.national}
-          min_team_size={eventData.registrations.min_team_size}
-          max_team_size={eventData.registrations.max_team_size}
-        />
+    <FormShell
+      event={event}
+      eventData={eventData}
+      type="Team registration"
+      aside={
+        <>
+          <StepProgressBar steps={STEPS.slice(firstStep).map((label, index) => ({ id: index + 1, label }))} currentStep={step - firstStep} />
+          <dl className="mt-7 space-y-4 border-t border-line pt-6 max-lg:hidden">
+            <Fact Icon={IconUsers} label="Team size">{min_team_size} to {max_team_size} members</Fact>
+            <Fact Icon={IconCurrencyRupee} label="National fee">{fees.national} per team</Fact>
+            <Fact Icon={IconWorld} label="International fee">Free</Fact>
+          </dl>
+        </>
+      }
+    >
+      {/* the key replays the entrance at every step */}
+      <div key={step} className="animate-step">
+        {ready && step === 0 && <ProjectDetailsFormStep {...stepProps} />}
+        {ready && step === 1 && <AddMemberStep {...stepProps} isPradnya={event === "pradnya"} />}
+        {ready && step === 2 && <CollegeDetailsStep {...stepProps} />}
+        {ready && step === 3 && <PaymentStep {...stepProps} amount={fees.national} imagePath={qr} />}
+        {step === 4 && <Registered eventName={eventData.name} />}
       </div>
-
-      <div className="container mx-auto px-2 pb-16">
-        <StepProgressBar
-          steps={steps}
-          currentStep={event === "pradnya" ? currentStep - 1 : currentStep}
-        />
-
-        <div className="mt-8">
-
-          {/* Step 0 */}
-          {currentStep === 0 && (
-            <GradientWrapper>
-              <ProjectDetailsFormStep
-                event={event}
-                nextStep={nextStep}
-                prevStep={prevStep}
-              />
-            </GradientWrapper>
-          )}
-
-          {/* Step 1 */}
-          {currentStep === 1 && (
-            <GradientWrapper>
-              <AddMemberStep
-                event={event}
-                minMembers={event === "pradnya" ? 1 : 2}
-                maxMembers={event === "pradnya" ? 2 : 5}
-                nextStep={nextStep}
-                prevStep={prevStep}
-                isPradnya={event === "pradnya"}
-              />
-            </GradientWrapper>
-          )}
-
-          {/* Step 2 */}
-          {currentStep === 2 && (
-            <GradientWrapper>
-              <CollegeDetailsStep
-                event={event}
-                nextStep={nextStep}
-                prevStep={prevStep}
-              />
-            </GradientWrapper>
-          )}
-
-          {/* Step 3 */}
-          {currentStep === 3 && (
-            <GradientWrapper>
-              <PaymentStep
-                event={event}
-                amount={eventData.registrations.fees.national}
-                imagePath={qr}
-                prevStep={prevStep}
-              />
-            </GradientWrapper>
-          )}
-        </div>
-      </div>
-    </>
+    </FormShell>
   );
 };
 
 export default Register;
 
-const GradientWrapper = ({ children }) => {
+const Fact = ({ Icon, label, children }) => (
+  <div>
+    <FactLabel Icon={Icon}>{label}</FactLabel>
+    <dd className="mt-1 font-medium">{children}</dd>
+  </div>
+);
+
+const Registered = ({ eventName }) => {
+  useEffect(() => { scrollToTop(); }, []);
+
   return (
-    <div className="bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 w-full max-w-7xl mx-auto p-px">
-      {children}
+    <div role="status" className="p-6 py-12 sm:p-10 lg:py-20">
+      <IconCircleCheck className="animate-pop text-orange-100" size={64} stroke={1.5} aria-hidden="true" />
+      <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">Thank you for registering</h2>
+      <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-slate-300">
+        Your {eventName} registration has been received. The organisers will verify your details, and a
+        confirmation will be sent to you by email once this is complete.
+      </p>
+      <div className="mt-9 flex flex-wrap gap-4">
+        <Link to="/" className="btn btn-primary">Return to the home page</Link>
+        <Link to="/register" className="btn btn-outline">Register another team</Link>
+      </div>
     </div>
   );
 };
+
+const Notice = ({ title, children }) => (
+  <section className="mx-auto flex min-h-[75vh] w-full max-w-7xl flex-col items-start justify-center px-4 pt-28 sm:px-8">
+    <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <p className="mt-4 text-lg text-slate-300">{children}</p>
+    <Link to="/register" className="btn btn-primary mt-8">View all events</Link>
+  </section>
+);

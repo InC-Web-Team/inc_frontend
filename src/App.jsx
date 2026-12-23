@@ -1,139 +1,49 @@
-import { useState, useEffect } from "react";
+import { Suspense, lazy, useCallback, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { About, Navbar, Sponsors } from "./components";
 import Hero from "./components/HeroParallax";
 import Events from "./components/Events";
 import Notification from "./components/Modal";
-import useDimension from "./hooks/useDimension";
-import MobileContext from "./hooks/MobileContext";
 import RegisterHome from "./components/RegisterHome";
-import Test from "./components/Test";
+import Contact from "./components/Contact";
+import HowToRegister from "./components/HowToRegister";
 import AnimatedCounter from "./components/AnimatedCounter";
+import { MotionConfig } from "framer-motion";
 import { ToastContainer, Zoom } from "react-toastify";
 import PageNotFound from "./components/PageNotFound";
 import Footer from "./components/footer";
-import { Suspense, lazy } from "react";
-import Admin from "./components/admin/AdminRoot";
 import AdminLogin from "./components/admin/AdminLogin";
-import JudgeRegister from "./components/forms/JudgeRegister";
-import Judge from "./components/judge/JudgeRoot";
-import GenerateSynopsis from "./components/GenerateSynopsis";
 
-import { AnimatePresence } from "framer-motion";
 import Preloader from "./components/Preloader";
-import AdminViewAllocations from "./components/admin/AdminViewAllocation.jsx";
-import ProjectJudgesAllocation from "./components/admin/ProjectJudgeAllocation.jsx";
-import AnalyticsDashboard from "./components/admin/AnalyticsDashboard.jsx";
-import AdminReallocate from "./components/admin/ProjectReallocate.jsx";
-import AdminJudgingSchedule from "./components/admin/ProjectSchedule.jsx";
-import Attendance from "./components/admin/Attendance.jsx";
 
-// Lazy components
+// Loaded on demand, so visitors to the home page do not download the forms and dashboards
 const Register = lazy(() => import("./components/Register.jsx"));
 const Committee = lazy(() => import("./components/committee"));
 const EventDetails = lazy(() => import("./components/EventDetails"));
-// const Results = lazy(() => import("./components/Results"));
+const Admin = lazy(() => import("./components/admin/AdminRoot"));
+const JudgeRegister = lazy(() => import("./components/forms/JudgeRegister"));
+const Judge = lazy(() => import("./components/judge/JudgeRoot"));
+const GenerateSynopsis = lazy(() => import("./components/GenerateSynopsis"));
 
-// Suspense wrappers
-const RegisterWithSuspense = () => (
-  <Suspense
-    fallback={
-      <div
-        style={{
-          textAlign: "center",
-          padding: "150px 0",
-          color: "white",
-          fontSize: "18px",
-        }}
-      >
-        Loading Registration...
-      </div>
-    }
-  >
-    <Register />
-  </Suspense>
+const PageLoading = () => (
+  <p role="status" className="grid min-h-[75vh] place-items-center text-lg text-slate-300">Loading…</p>
 );
-
-const EventDetailsWithSuspense = () => (
-  <Suspense
-    fallback={
-      <div
-        style={{
-          textAlign: "center",
-          padding: "150px 0",
-          color: "white",
-          fontSize: "18px",
-        }}
-      >
-        Loading Event Details...
-      </div>
-    }
-  >
-    <EventDetails />
-  </Suspense>
-);
-
-const CommitteeWithSuspense = () => (
-  <Suspense
-    fallback={
-      <div
-        style={{
-          textAlign: "center",
-          padding: "150px 0",
-          color: "white",
-          fontSize: "18px",
-        }}
-      >
-        Loading Committee...
-      </div>
-    }
-  >
-    <Committee />
-  </Suspense>
-);
-
-/*
-const ResultsWithSuspense = () => (
-  <Suspense
-    fallback={
-      <div
-        style={{
-          textAlign: "center",
-          padding: "150px 0",
-          color: "white",
-          fontSize: "18px",
-        }}
-      >
-        Loading Results...
-      </div>
-    }
-  >
-    <Results />
-  </Suspense>
-);
-*/
 
 const App = () => {
-  const [loading, setLoading] = useState(true); // PRELOADER
-  const isMobile = useDimension();
+  // The introduction plays once per visit, and only on the home page
+  const [loading, setLoading] = useState(
+    () => window.location.pathname === "/" && !window.sessionStorage.getItem("introSeen")
+  );
   const location = useLocation();
 
-  // Show preloader ONLY on landing page "/"
-  useEffect(() => {
-    if (location.pathname !== "/") {
-      setLoading(false);
-    }
-  }, [location.pathname]);
+  const finishIntro = useCallback(() => {
+    window.sessionStorage.setItem("introSeen", "1");
+    setLoading(false);
+  }, []);
 
   return (
-    <MobileContext.Provider value={isMobile}>
-
-      {/* Preloader only when on "/" and still loading */}
-      {location.pathname === "/" && loading && (
-        <AnimatePresence>
-          <Preloader onFinish={() => setLoading(false)} />
-        </AnimatePresence>
-      )}
+    <>
+      {loading && <Preloader onFinish={finishIntro} />}
 
       {/* Render the main website AFTER preloader finishes */}
       {!loading && (
@@ -153,7 +63,10 @@ const App = () => {
 
           <Navbar />
 
-          <div className="relative z-0 bg-primary min-h-full" key={location.pathname}>
+          <div className="relative z-0 bg-primary min-h-full animate-page" key={location.pathname}>
+            <main>
+            <MotionConfig reducedMotion="user">
+            <Suspense fallback={<PageLoading />}>
             <Routes>
               {/* PUBLIC ROUTES */}
               <Route
@@ -162,22 +75,18 @@ const App = () => {
                 element={
                   <>
                     <Hero key="hero-component" />
-                    <About />
                     <Events key="events-component" />
+                    <HowToRegister />
+                    <About />
                     <AnimatedCounter />
                     <Sponsors />
+                    <Contact />
                     <Notification />
                   </>
                 }
               />
 
               <Route path="/register" element={<RegisterHome />} />
-              <Route path="/admin/view/allocation" element={<AdminViewAllocations />} />
-              <Route path="/admin/view/project-judge" element={<ProjectJudgesAllocation />} />
-              <Route path="/admin/view/analytics" element={<AnalyticsDashboard />} />
-              <Route path="/admin/reallocate" element={<AdminReallocate />} />
-              <Route path="/attendance" element={<Attendance />} />
-              <Route path="/schedule" element={<AdminJudgingSchedule />} />
               <Route
                 path="/register/judge/:event_name"
                 element={<JudgeRegister />}
@@ -185,38 +94,23 @@ const App = () => {
 
               <Route
                 path="/register/:event"
-                element={<RegisterWithSuspense />}
+                element={<Register />}
               />
 
               <Route
                 path="/events/:id"
-                element={<EventDetailsWithSuspense />}
+                element={<EventDetails />}
               />
 
               <Route
                 path="/committee/:id"
-                element={<CommitteeWithSuspense />}
+                element={<Committee />}
               />
-
-              {/* 
-              <Route
-                path="/results/:id"
-                element={<ResultsWithSuspense />}
-              />
-              <Route path="/results" element={<Navigate to="/results/concepts" replace />} />
-              */}
 
               <Route
                 path="/generate-synopsis/:event_name"
                 element={<GenerateSynopsis />}
               />
-
-              {/* <Route
-                path="/results/:event_name"
-                element={<ResultsWithSuspense />}
-              /> */}
-
-              <Route path="/test" element={<Test />} />
 
               {/* ADMIN ROUTES */}
               <Route path="/auth/login" element={<AdminLogin />} />
@@ -228,12 +122,15 @@ const App = () => {
               {/* 404 */}
               <Route path="*" element={<PageNotFound />} />
             </Routes>
+            </Suspense>
+            </MotionConfig>
+            </main>
 
             <Footer />
           </div>
         </>
       )}
-    </MobileContext.Provider>
+    </>
   );
 };
 

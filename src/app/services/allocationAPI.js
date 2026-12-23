@@ -5,6 +5,7 @@ const baseURL = `${API_BASE}/allocations`;
 
 
 export const allocationAPI = createApi({
+  refetchOnMountOrArgChange: true,
   reducerPath: "allocations",
   baseQuery: fetchBaseQuery({ baseUrl: baseURL }),
   endpoints: (builder) => ({

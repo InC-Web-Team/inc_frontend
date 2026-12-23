@@ -1,46 +1,33 @@
-
-import { IconUserCheck, IconUsersGroup } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 
-const FormsBanner = ({ logo, eventName, eventDescription, eventEligibility, fees, min_team_size, max_team_size, className, ...props }) => {
-	return (
-		<div className={cn("w-full max-w-7xl mx-auto relative p-px", className)}
-		{...props}
-		>
-			<span className="absolute inset-0 bg-gradient-to-r from-dark-blue via-light-blue to-orange-100"></span>
+const Fact = ({ label, children }) => (
+	<div>
+		<dt className="text-sm text-slate-400">{label}</dt>
+		<dd className="mt-1 font-medium">{children}</dd>
+	</div>
+);
 
-			<div className="w-full sm:px-6 sm:py-4 max-sm:px-2 p-4 flex flex-col sm:flex-row max-sm:items-center gap-6 sm:gap-8 bg-tertiary relative">
-
-				<img loading='lazy'  src={logo} alt={eventName + '_logo'} className="w-[120px] sm:w-[180px] sm:pr-8 sm:border-r-[1px] flex flex-col items-center justify-center"/>
-				<div className="flex max-sm:flex-col justify-between max-sm:gap-4 w-full">
-				<div className='flex flex-col items-center sm:items-start justify-center gap-2 sm:flex-[0.8]'>
-					<h1 className="font-bold text-3xl">{eventName}</h1>
-					{eventDescription && (
-						<h2
-						className="font-normal text-xl max-sm:text-center"
-						dangerouslySetInnerHTML={{ __html: eventDescription }}
-						/>
+// The page heading for one event. Children render as the action on the right.
+const FormsBanner = ({ as: Heading = "h1", logo, eventName, eventDescription, eventEligibility, fees, min_team_size, max_team_size, className, children }) => (
+	<div className={cn("panel mx-auto flex w-full max-w-7xl flex-col gap-6 p-6 sm:flex-row sm:gap-8 sm:p-8", className)}>
+		<img src={logo} alt="" className="size-20 shrink-0 rounded-full sm:size-28" />
+		<div className="min-w-0 flex-1">
+			<Heading className="text-3xl font-bold tracking-tight sm:text-4xl">{eventName}</Heading>
+			{eventDescription && <p className="mt-2 text-slate-300 sm:text-lg">{eventDescription}</p>}
+			{(eventEligibility || fees || max_team_size) && (
+				<dl className="mt-6 flex flex-wrap gap-x-12 gap-y-4">
+					{max_team_size && <Fact label="Team size">{min_team_size} to {max_team_size} members</Fact>}
+					{fees && <Fact label="Fee per team">{fees} national, free international</Fact>}
+					{eventEligibility && (
+						<Fact label="Eligibility">
+							{eventEligibility.split('#$').map((criteria) => <span key={criteria} className="block">{criteria}</span>)}
+						</Fact>
 					)}
-				</div>
-				<div className="flex flex-col items-center sm:items-end justify-center gap-4">
-					{min_team_size && max_team_size && <p className='px-2 py-1 text-sm bg-slate-800 font-semibold rounded-md flex items-center gap-2'><IconUsersGroup /> {min_team_size}-{max_team_size} members</p>}
-					{fees && <ul className='flex sm:gap-4 gap-1'>
-						<li className='bg-slate-800 text-green-400 font-semibold px-2 py-1 rounded-md'>National: <span dangerouslySetInnerHTML={{__html: fees}}></span></li>
-						<li className='bg-slate-800 text-green-400 font-semibold px-2 py-1 rounded-md'>International: {'Free'}</li>
-					</ul>}
-					{eventEligibility && <p className='px-2 py-1 text-sm bg-slate-800 font-semibold rounded-md text-green-400 flex items-center gap-2'><IconUserCheck /> Eligibility</p>}
-					{eventEligibility && <ul className='flex flex-col gap-2'>
-						{
-							eventEligibility.split('#$').map(criteria => (
-								<li key={criteria} className="bg-black-100 text-sm px-2 py-1 rounded-md">{criteria}</li>
-							))
-						}
-					</ul>}
-				</div>
-				</div>
-			</div>	
+				</dl>
+			)}
 		</div>
-	);
-}
+		{children && <div className="flex shrink-0 items-center">{children}</div>}
+	</div>
+);
 
 export default FormsBanner;

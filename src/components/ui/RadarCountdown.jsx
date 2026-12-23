@@ -4,7 +4,7 @@ import impetus_bubble from "../../assets/logos/impetus_bubble.png";
 import concepts_bubble from "../../assets/logos/concepts_bubble.png";
 import pradnya_bubble from "../../assets/logos/pradnya_bubble.png";
 
-const COUNTDOWN_TO = "2026-03-20T23:59:00+05:30";
+const COUNTDOWN_TO = "2027-03-20T23:59:00+05:30";
 
 const images = [impetus_bubble, concepts_bubble, pradnya_bubble];
 

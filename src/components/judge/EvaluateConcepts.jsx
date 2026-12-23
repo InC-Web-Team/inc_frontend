@@ -35,7 +35,7 @@ const EvaluateConcepts = () => {
         throw error;
       }
       else{
-        toast.success("Evaluation Completed!")
+        toast.success("Your evaluation has been submitted.")
         setConceptsResult(initialState);
         navigate('/judge/evaluate');
       }
@@ -57,7 +57,7 @@ const EvaluateConcepts = () => {
   const renderSelect = (label, options, value, id) => {
     return (
       <div>
-        <Label htmlFor={id} className={`max-sm:text-lg`} required>{label}</Label>
+        <Label htmlFor={id} required>{label}</Label>
         <Select
           options={options}
           value={value}
@@ -72,35 +72,24 @@ const EvaluateConcepts = () => {
   }
 
   return (
-    <div className='w-full max-w-7xl px-2 sm:mx-auto flex flex-col gap-6'>
-      <div className={"relative p-px"}>
-        <span className="absolute inset-0 bg-gradient-to-r from-dark-blue via-light-blue to-orange-100"></span>
-        <div className="w-full sm:px-6 sm:py-4 max-sm:px-2 p-4 flex flex-col sm:flex-row max-sm:items-center gap-6 sm:gap-8 bg-tertiary relative">
-          <div className="flex max-sm:flex-col justify-between max-sm:gap-4 w-full">
-            <div className='flex flex-col items-center sm:items-start justify-center gap-2 sm:flex-[0.8]'>
-              <h1 className="font-bold sm:text-2xl text-xl">{`Evaluating for Concepts -  ${pid}`}</h1>
-            </div>
-          </div>
-        </div>	
-      </div>
-
-      <div className="bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 p-px">
+    <div className='panel mx-auto w-full max-w-3xl p-6 sm:p-10'>
+      <h1 className='text-2xl font-bold tracking-tight sm:text-3xl'>Evaluate {pid}</h1>
+      <p className='mt-2 text-slate-300'>Concepts. Please select a score for each criterion.</p>
     <form
-      className="w-full bg-tertiary p-4 sm:p-10 flex flex-col gap-4"
+      className="mt-6 grid gap-6 border-t border-slate-800 pt-8"
       onSubmit={handleSubmit}
     > 
-      {renderSelect('Significance/Originality/Innovative ideas - (1-10)', generateOptions(1, 10), conceptsResult.innovation, "innovation")}
-      {renderSelect('Overall Design & Methodology - (1-10)', generateOptions(1, 10), conceptsResult.approachToIdeas, "approachToIdeas")}
-      {renderSelect('Implementation (5) & Demonstration (5) - (1-10)', generateOptions(1, 10), conceptsResult.approachToImplementation, "approachToImplementation")}
-      {renderSelect('Result & Contribution - (1-10)', generateOptions(1, 10), conceptsResult.principles, "principles")}
-      {renderSelect('Presentation and Q & A - (1-10)', generateOptions(1, 10), conceptsResult.presentation, "presentation")}
+      {renderSelect('Significance, originality and innovative ideas (1 to 10)', generateOptions(1, 10), conceptsResult.innovation, "innovation")}
+      {renderSelect('Overall design and methodology (1 to 10)', generateOptions(1, 10), conceptsResult.approachToIdeas, "approachToIdeas")}
+      {renderSelect('Implementation (5) and demonstration (5) (1 to 10)', generateOptions(1, 10), conceptsResult.approachToImplementation, "approachToImplementation")}
+      {renderSelect('Result and contribution (1 to 10)', generateOptions(1, 10), conceptsResult.principles, "principles")}
+      {renderSelect('Presentation, questions and answers (1 to 10)', generateOptions(1, 10), conceptsResult.presentation, "presentation")}
 
       {/* Submit Button */}
       <div className="pt-4">
-        <FormButton loading={isLoading} className={`w-fit px-4`} onClick={handleSubmit} text={'Submit Score'}></FormButton>
+        <FormButton loading={isLoading} onClick={handleSubmit} text='Submit evaluation'></FormButton>
       </div>
     </form>
-    </div>
     </div>
   )
 }

@@ -1,463 +1,129 @@
-// import React from "react";
-// import { useState } from "react";
-// import { useNavigate } from "react-router-dom";
-// import { Link } from "react-router-dom";
+import { Component, Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { IconArrowRight, IconCalendarEvent, IconMapPin, IconTrophy } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 
 import scrollToTop from "../utils/scrollToTop";
-import { IncCanvas } from "./canvas";
-// import RadarCountdown from "./ui/RadarCountdown";
-import { impetus_b, concepts_b, pradnya_b } from "../assets";
-// import { pict, logo } from "../assets";
+import Domains from "./Domains";
+import { FactLabel } from "./ui/FactLabel";
+import flareCurve from "../assets/flare_curve.webp";
+import cubePicture from "../assets/inc_cube.webp";
+import { cn } from "../lib/utils";
 
-// import { useLocation } from "react-router-dom";
+const IncCanvas = lazy(() => import("./canvas/Inc"));
 
-// import { navItems } from "../constants";
-import VirtualAssistant from "./VirtualAssistant";
-// import GlassBlueOrbit from "./GlassBlueOrbit";
+const FACTS = [
+  { Icon: IconCalendarEvent, label: "Dates", value: "12, 13 and 15 March 2027" },
+  { Icon: IconMapPin, label: "Venue", value: "PICT, Dhankawadi, Pune" },
+  { Icon: IconTrophy, label: "Prize pool", value: "More than ₹7 lakh" },
+];
 
+// Without 3D graphics, or if the cube cannot be downloaded, the page keeps the picture of the cube
+class CubeBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFail(); }
+  render() { return this.state.failed ? null : this.props.children; }
+}
 
-import CircularVerticalGallery from "./ui/CircularVerticalGallery";
-// import { useState } from "react";
-import { useEffect } from "react";
-
-
-
-
-
-
-const Hero = () => {
-  // const navigate = useNavigate();
-  // const location = useLocation();
-  // const [menuOpen, setMenuOpen] = useState(false);
-
-// const items = [
-//   { image: impetus_b },
-//   { image: concepts_b },
-//   { image: pradnya_b },
-// ];
-
-
-  useEffect(() => {
-    scrollToTop();
+const Cube = () => {
+  const [state, setState] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const onDrawn = useCallback(() => setState("drawn"), []);
+  // the picture takes over at once, and the cube is built again a few times before the picture stays
+  const onLost = useCallback(() => {
+    setState("failed");
+    setAttempt((count) => Math.min(count + 1, 3));
   }, []);
-
-  // Smart navigation system: supports hash + real routes
-  // const handleNav = (item) => {
-  //   if (item.type === "route") {
-  //     navigate(item.path);
-  //   } else {
-  //     window.location.href = item.id === "home" ? "/" : `/#${item.id}`;
-  //   }
-  // };
+  const drawn = state === "drawn";
 
   return (
-    <section className="relative w-full min-h-screen bg-[#020712] text-white overflow-hidden">
-
-      {/* Ambient glows */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(248,113,22,0.18),transparent_65%)]" />
-
-      {/* Soft grid overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.22]"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(148, 163, 184, 0.10) 1px, transparent 1px)
-          `,
-          backgroundSize: "46px 46px",
-        }}
+    <>
+      <img
+        src={cubePicture}
+        alt=""
+        width="1008"
+        height="1060"
+        className={cn("absolute inset-0 h-full w-full object-contain", state === "failed" && "animate-float", drawn && "opacity-0 transition-opacity delay-500 duration-300")}
       />
-      
+      <div className={cn("absolute inset-0", drawn ? "transition-opacity duration-500" : "opacity-0")}>
+        <CubeBoundary key={attempt} onFail={() => setState("failed")}>
+          <Suspense fallback={null}>
+            <IncCanvas onDrawn={onDrawn} onLost={onLost} />
+          </Suspense>
+        </CubeBoundary>
+      </div>
+    </>
+  );
+};
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-20 lg:py-24 
-                      flex flex-col gap-10 lg:flex-row lg:gap-8">
+// The introduction arrives in reading order
+const rise = (order) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay: 0.1 + order * 0.1, ease: [0.22, 1, 0.36, 1] },
+});
 
-        {/* MOBILE MENU BUTTON */}
-        {/* <div className="lg:hidden fixed top-5 left-5 z-[999]">
-          <button
-            onClick={() => setMenuOpen(true)}
-            className="w-12 h-12 rounded-full bg-[#051017]/80 backdrop-blur-xl border border-cyan-400/40
-            flex items-center justify-center shadow-[0_0_12px_rgba(0,255,255,0.35)]
-            active:scale-95 transition">
-            <span className="text-cyan-300 text-xl">☰</span>
-          </button>
-        </div> */}
+const Hero = () => {
+  const { hash } = useLocation();
 
-        {/* MOBILE SLIDE-IN MENU */}
-        {/* <motion.div
-          initial={{ x: "-100%" }}
-          animate={{ x: menuOpen ? 0 : "-100%" }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="fixed inset-y-0 left-0 z-[998]
-                     w-[260px] bg-[#051017]/95 backdrop-blur-xl 
-                     border-r border-cyan-400/40 p-4 flex flex-col gap-6 lg:hidden"
-        >
-          <button
-            onClick={() => setMenuOpen(false)}
-            className="self-end text-cyan-300 text-2xl mb-4"
-          >
-            ✕
-          </button>
+  useEffect(() => {
+    if (!hash) scrollToTop();
+  }, []);
 
-          <div className="flex flex-col gap-3">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => {
-                  handleNav(item);
-                  setMenuOpen(false);
-                }}
-                className="px-4 py-3 border border-cyan-300/20 bg-[#06131d]/50 
-                           hover:bg-cyan-300/10 transition-all"
-              >
-                <p className="text-[12px] tracking-[0.2em] uppercase text-cyan-100">
-                  {item.title}
-                </p>
-              </button>
-            ))}
-          </div>
-        </motion.div> */}
+  return (
+    <section className="relative isolate overflow-hidden">
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_60%_at_74%_28%,rgba(23,70,162,0.65),transparent_70%),radial-gradient(ellipse_45%_45%_at_100%_75%,rgba(212,98,28,0.28),transparent_70%),radial-gradient(ellipse_40%_50%_at_0%_0%,rgba(23,70,162,0.25),transparent_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+      <div className="absolute inset-0 -z-20 bg-grid-white/[0.05] [mask-image:radial-gradient(ellipse_75%_65%_at_65%_30%,black,transparent)]" />
 
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-x-6 gap-y-4 px-4 pb-8 pt-24 sm:px-8 sm:pt-28 md:grid-cols-[1.15fr_1fr] lg:min-h-[calc(100svh-17rem)] lg:pt-24">
+        <div>
+          <motion.h1 {...rise(0)} className="text-[clamp(2.75rem,min(6.4vw,10.5svh),5.25rem)] font-semibold leading-[1.02] tracking-tight">
+            Impetus and Concepts <span className="text-orange-100">2027</span>
+          </motion.h1>
+          <motion.p {...rise(1)} className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate-200">
+            The flagship technical event of SCTR&apos;s Pune Institute of Computer Technology, bringing
+            together student innovators from India and abroad for three days of projects and programming.
+          </motion.p>
 
-
-
-        <div className="hidden lg:flex flex-col w-full lg:w-[320px] max-w-[330px] mx-auto lg:mx-0 gap-6">
-
-  {/* 🔵 Shiny Blue Glass Orbit */}
-<div className="hidden lg:flex flex-col w-[320px] mx-auto lg:mx-0 gap-6">
-
-  {/* FIXED: ensure the container has actual size */}
-  <div className="relative w-[320px] h-[600px] bg-transparent">
-    <CircularVerticalGallery
-  items={[
-    { image: impetus_b },
-    { image: pradnya_b },
-    { image: concepts_b },
-  ]}
-/>
-
-  </div>
-
-</div>
-
-
-  {/* 🟢 Radar Countdown stays the same */}
-  {/* <div className="hidden lg:block w-full lg:w-[320px] max-w-[330px] mx-auto lg:mx-0">
-    <RadarCountdown />
-  </div> */}
-
-</div>
-
-
-
-
-
-
-
-
-        {/* CENTER HOLOGRAM PANEL */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex-1 flex flex-col items-center gap-6"
-        >
-
-          {/* HEADER */}
-          <div className="flex flex-col items-center justify-center gap-2 mb-6">
-
-            {/* MOBILE */}
-            <div className="flex flex-col items-center justify-center gap-2 sm:hidden">
-              <p className="text-[16px] tracking-[0.28em] text-slate-100/85 uppercase mb-2 text-center">
-                SCTR&apos;S PUNE INSTITUTE OF COMPUTER TECHNOLOGY
-              </p><p className="text-[11px] tracking-[0.28em] text-slate-100/85 uppercase mb-2 text-center">
-                  PRESENTS
-              </p>
-
-              {/* <div className="flex items-center justify-center gap-5 mt-2">
-                <a href="https://pict.edu" target="_blank" rel="noopener noreferrer">
-                  <img src={pict} alt="PICT" className="w-14 h-14 object-contain" />
-                </a>
-
-                <img
-                  src={logo}
-                  alt="INC Logo"
-                  className="w-14 h-14 drop-shadow-[0_0_14px_rgba(56,189,248,0.6)]"
-                />
-              </div> */}
-
-              <h1 className=" tracking-[0.22em] text-3xl uppercase mt-2">
-                INC 2026
-              </h1>
-            </div>
-
-            {/* DESKTOP */}
-            <div className="hidden sm:flex flex-col items-center justify-center gap-3">
-              <p className="text-[12px] tracking-[0.32em] text-white/90 uppercase mb-2 text-center font-light">
-  SCTR’S PUNE INSTITUTE OF COMPUTER TECHNOLOGY
-</p>
-<p className="text-[10px] tracking-[0.5em] text-white/60 uppercase text-center">
-  • presents •
-</p>
-
-
-              <div className="flex items-center justify-center gap-4">
-                {/* <a href="https://pict.edu" target="_blank" rel="noopener noreferrer">
-                  <img src={pict} alt="PICT" className="w-12 h-12 object-contain" />
-                </a>
-
-                <span className="h-10 w-[2px] bg-white/60 rounded-full"></span>
-
-                <Link to="/" className="flex items-center gap-3 hover:opacity-90">
-                  <img
-                    src={logo}
-                    alt="INC Logo"
-                    className="w-12 h-12 drop-shadow-[0_0_14px_rgba(56,189,248,0.6)]"
-                  /> */}
-                  <h1 className="font-bold tracking-[0.22em] text-[26px] uppercase">
-                    INC 2026
-                  </h1>
-                {/* </Link> */}
+          <motion.dl {...rise(2)} className="mt-7 flex flex-wrap gap-x-8 gap-y-4 max-sm:flex-col max-sm:gap-0 xl:flex-nowrap">
+            {FACTS.map(({ Icon, label, value }) => (
+              <div key={label} className="max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:border-t max-sm:border-line max-sm:py-2.5 xl:[&+&]:border-l xl:[&+&]:border-slate-700 xl:[&+&]:pl-8">
+                <FactLabel Icon={Icon} className="max-sm:text-base">{label}</FactLabel>
+                <dd className="whitespace-nowrap sm:mt-1 font-semibold">{value}</dd>
               </div>
-            </div>
+            ))}
+          </motion.dl>
 
-          </div>
-
-          {/* HOLOGRAM */}
-          <div
-  className="relative w-full max-w-max-w-2xl aspect-[16/10] rounded-2xl
-  border border-slate-400/40 bg-black/50 backdrop-blur-2xl
-  overflow-hidden shadow-[0_0_80px_rgba(22,80,140,0.55)]
-  ring-1 ring-slate-300/10"
->
-
-  {/* --- BACKGROUND VIDEO --- */}
-  <video
-    className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
-    autoPlay
-    loop
-    muted
-    playsInline
-  >
-    <source src="https://res.cloudinary.com/dwvkine0i/video/upload/v1774278832/higherquality_jfa9rb.mp4" type="video/mp4" />
-  </video>
-
-  {/* --- TOP GRADIENT LINE --- */}
-  <div
-    className="absolute inset-x-0 top-0 h-[2px]
-    bg-gradient-to-r from-sky-400/80 via-cyan-100/80 to-orange-400/80
-    drop-shadow-[0_0_6px_rgba(56,189,248,0.8)]"
-  />
-
-  {/* --- SIDE GRADIENT LINES --- */}
-  <div
-    className="absolute left-0 top-0 h-full w-[2px]
-    bg-gradient-to-b from-sky-300/70 to-transparent"
-  />
-  <div
-    className="absolute right-0 top-0 h-full w-[2px]
-    bg-gradient-to-b from-orange-300/70 to-transparent"
-  />
-
-  {/* --- SCANLINES --- */}
-  <div
-    className="pointer-events-none absolute inset-0 opacity-20 mix-blend-soft-light"
-    style={{
-      backgroundImage:
-        "linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
-      backgroundSize: "100% 12px",
-    }}
-  />
-
-  {/* --- RADIAL DARKEN EDGE --- */}
-  <div className="absolute inset-0 bg-[radial-gradient(circle,_transparent_55%,_rgba(0,0,0,0.65)_100%)] pointer-events-none" />
-
-  {/* --- HUD TITLE --- */}
-  <div
-    className="
-      absolute left-4 top-3 text-[10px] tracking-[0.22em]
-      uppercase text-slate-200/90 bg-none backdrop-filter-none
-      mix-blend-normal z-20
-    "
-  >
-    PICT INC 39th Edition
-  </div>
-
-  {/* --- MAIN INNER SECTION (CANVAS + FLARES) --- */}
-  <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-
-    {/* DARK + SILVER FLARE BG */}
-    <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }}>
-      {/* Soft silver noise */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%)",
-          filter: "blur(40px)",
-          opacity: 0.35,
-        }}
-      />
-
-      {/* Metallic sweep shimmer */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.08), transparent 80%)",
-          mixBlendMode: "screen",
-          animation: "silverSweep 6s ease-in-out infinite",
-          opacity: 0.45,
-        }}
-      />
-
-      {/* Grain layer */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.2) 0.7px, transparent 1px)",
-          backgroundSize: "22px 22px",
-          opacity: 0.15,
-        }}
-      />
-    </div>
-
-    {/* Silver Orb */}
-    <div
-      className="absolute w-[70%] h-[70%] rounded-full blur-3xl"
-      style={{
-        background:
-          "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.32), transparent 70%)",
-        filter: "drop-shadow(0 0 60px rgba(255,255,255,0.28))",
-        opacity: 0.85,
-        zIndex: 1,
-      }}
-    />
-
-    {/* MAIN CANVAS */}
-    <div
-      className="relative w-[86%] h-[86%]"
-      style={{
-        filter: "drop-shadow(0 0 30px rgba(255,255,255,0.25))",
-        zIndex: 2,
-      }}
-    >
-      <IncCanvas />
-    </div>
-
-    {/* Inline Animations */}
-    <style>
-      {`
-        @keyframes silverSweep {
-          0% { opacity: 0; transform: translateX(-20%) rotate(0deg); }
-          50% { opacity: 0.35; transform: translateX(20%) rotate(0deg); }
-          100% { opacity: 0; transform: translateX(60%) rotate(0deg); }
-        }
-      `}
-    </style>
-  </div>
-
-  {/* --- BOTTOM STATUS BAR --- */}
-  <div
-    className="absolute inset-x-0 bottom-0 px-4 py-2
-    border-t border-slate-400/40 bg-black/75 backdrop-blur-xl
-    flex items-center justify-between text-[10px]"
-  >
-    <p className="uppercase tracking-[0.25em] text-slate-200/90">
-      Save the Dates — 27 to 29 March 2026!
-    </p>
-
-    <div className="flex items-center gap-1">
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-300/80" />
-    </div>
-  </div>
-
-</div>
-
-
-          {/* CTA */}
-          <div className="flex flex-col items-center gap-5 mt-1">
-            <div className="flex flex-col sm:flex-row gap-4">
-             <button
-  // onClick={() => navigate("/register")}
-  className="relative inline-block p-px font-semibold leading-6 text-white-100 bg-tertiary shadow-2xl cursor-pointer shadow-zinc-900 
-             transition-transform duration-300 ease-in-out hover:scale-105 active:scale-95 z-10 group/canvas-card"
->
-  {/* visible border (soft → bright on hover) */}
-  <span className="absolute inset-0 bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 p-[4px] 
-                   opacity-90 transition-opacity duration-500 group-hover/canvas-card:opacity-100"></span>
-
-  <span className="relative z-10 block px-4 py-2 bg-gray-950 ">
-    <div className="relative z-10 flex items-center space-x-2">
-      <span className="transition-all duration-500 group-hover/canvas-card:translate-x-1">
-        Registrations Closed
-      </span>
-
-      {/* <svg
-        className="w-6 h-6 transition-transform duration-500 group-hover/canvas-card:translate-x-1"
-        aria-hidden="true"
-        fill="currentColor"
-        viewBox="0 0 20 20"
-      >
-        <path
-          clipRule="evenodd"
-          fillRule="evenodd"
-          d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
-        />
-      </svg> */}
-    </div>
-  </span>
-</button>
-
-
-              {/* <button
-                onClick={() => navigate("/events/impetus")}
-                className="px-8 py-2.5 rounded-lg border border-slate-400/70 bg-black/60 backdrop-blur-xl
-                  text-[11px] sm:text-xs tracking-[0.28em] uppercase hover:border-orange-400/80 hover:bg-orange-500/10 transition-colors"
-              >
-                Explore Events
-              </button> */}
-            </div>
-
-            {/* Tracks Icons */}
-            {/* <div className="flex items-center gap-6 opacity-90">
-
-              <img
-                src={impetus_b}
-                alt="Impetus"
-                className="w-8 sm:w-10 cursor-pointer hover:scale-110"
-                onClick={() => navigate("/events/impetus")}
-              />
-
-              <img
-                src={pradnya_b}
-                alt="Pradnya"
-                className="w-8 sm:w-10 cursor-pointer hover:scale-110"
-                onClick={() => navigate("/events/pradnya")}
-              />
-
-              <img
-                src={concepts_b}
-                alt="Concepts"
-                className="w-7 sm:w-9 cursor-pointer hover:scale-110"
-                onClick={() => navigate("/events/concepts")}
-              />
-
-            </div> */}
-          </div>
-        </motion.div>
-
-        {/* RIGHT — AI Assistant */}
-        <div className="flex justify-center lg:justify-start w-full lg:w-[320px] shrink-0 mt-10 lg:mt-0 lg:ml-4">
-          <VirtualAssistant />
+          <motion.div {...rise(3)} className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
+            <Link to="/register" className="btn btn-primary min-h-[54px] px-7 text-lg max-sm:w-full">
+              Register now <IconArrowRight size={22} aria-hidden="true" />
+            </Link>
+            <Link to="/#events" className="btn btn-outline min-h-[54px] px-7 text-lg max-sm:w-full">Explore the events</Link>
+          </motion.div>
         </div>
 
+        <div className="relative mx-auto aspect-square w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[min(560px,62svh)]" aria-hidden="true">
+          <img
+            src={flareCurve}
+            alt=""
+            className="pointer-events-none absolute -left-[4%] -top-[8%] h-[116%] w-auto max-w-none"
+          />
+          <div className="absolute inset-x-[22%] bottom-[7%] left-[28%] h-[9%] rounded-[50%] bg-light-blue/30 blur-2xl" />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 lg:left-[5%]"
+          >
+            <Cube />
+          </motion.div>
+        </div>
       </div>
-     
 
+      <motion.div {...rise(4)} className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10">
+        <Domains />
+      </motion.div>
     </section>
   );
 };

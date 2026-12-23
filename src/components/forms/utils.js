@@ -1,21 +1,21 @@
 
 const validate_isEmpty = {
 	bool: (value) => (!value),
-	message: (msg) => (msg || 'Field Cannot be empty'),
+	message: (msg) => (msg || 'This field is required.'),
 }
 
 const validate_email = {
 	bool: (value) => (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value)),
-	message: (msg) => (msg || 'Enter a Valid Email ID'),
+	message: (msg) => (msg || 'Please enter a valid email address.'),
 }
 
 const validate_phone = {
 	bool: (value) => (!/^(\+\d{2,3}\s\(\d{3}\)\s\d{3}-\d{4}|\(\d{3}\)\s\d{3}-\d{4}|\d{10,13})$/.test(value)),
-	message: (msg) => (msg || 'Enter a Valid Phone No.'),
+	message: (msg) => (msg || 'Please enter a valid phone number.'),
 }
 
 const validate_wordCount = {
-	bool: (value, min, max) => (min > value || value > max), message: (msg, min, max) => (msg || `Required words between ${min} and ${max}`)
+	bool: (value, min, max) => (min > value || value > max), message: (msg, min, max) => (msg || `Please write between ${min} and ${max} words.`)
 }
 
 const validate = (event, formData) => {
@@ -81,4 +81,10 @@ function generateOptions(min, max) {
   return options
 }
 
-export { validate, validate_isEmpty, validate_phone, validate_email, validate_wordCount, validateMember, validateCollegeDetails, formatPhoneNumber, validateJudgeForm, generateOptions, }
+// Runs every field's own check, so that all missing answers are marked, then moves to the first of them
+const showErrors = (form) => {
+  form.querySelectorAll('input, select, textarea').forEach((field) => field.dispatchEvent(new FocusEvent('focusout', { bubbles: true })));
+  setTimeout(() => form.querySelector('[aria-invalid="true"]')?.focus(), 50);
+};
+
+export { showErrors, validate, validate_isEmpty, validate_phone, validate_email, validate_wordCount, validateMember, validateCollegeDetails, formatPhoneNumber, validateJudgeForm, generateOptions, }

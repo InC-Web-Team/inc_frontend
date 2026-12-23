@@ -4,11 +4,13 @@ import {
   concepts,
   pradnya,
   techfiesta,
+  impetus_lg, concepts_lg, pradnya_lg,
 } from "../assets";
 
 const notifications = [
-  "🔴 Impetus registrations are now closed.",
-  "🔴 Concepts registrations are now closed.",
+  "Registration for Impetus is open.",
+  "Registration for Concepts is open.",
+  "Registration for Pradnya is open.",
 ]
 
 //   export const navItems = [
@@ -25,7 +27,6 @@ export const navItems = [
   { id: "events", title: "Events", type: "hash" },
   { id: "committee", title: "Committee", type: "route", path: "/committee/core" },
   { id: "register", title: "Register", type: "route", path: "/register" },
-  { id: "schedule", title: "Schedule", type: "route", path: "/schedule" }
 ];
 
 
@@ -58,9 +59,9 @@ const navLinks = [
     title: "Committee",
   },
   {
-    id: "schedule",
-    isHome: false,
-    title: "Schedule",
+    id: "contact",
+    isHome: true,
+    title: "Contact",
   },
   {
     id: "register",
@@ -184,11 +185,11 @@ const sponsors = {
 //   { id: 5, _id: 'impetus', title: "Special Event", description: "An exciting surprise awaits! Stay tuned for something unforgettable.", logo: logo, color:"bg-slate-700", team_size: '1-5 members', type: 'Unveiling Soon', date: "To Be Announced" },
 // ];
 const events = [
-  { id: 1, _id: 'impetus', title: "Impetus", description: "International Level Project Exhibition and Competition.", logo: impetus, color: "bg-slate-700", team_size: '2-5 members', type: 'Project Expo', date: "Registration Closed" },
-  { id: 2, _id: 'pradnya', title: "Pradnya", description: "Compete with the best minds in the National Level Coding Contest.", logo: pradnya, color: "bg-slate-700", team_size: '1-2 members', type: 'Coding Competition', date: "Registration Closed" },
-  { id: 3, _id: 'concepts', title: "Concepts", description: "The most grand project exhibition event Concepts for final year student.", logo: concepts, color: "bg-slate-700", team_size: '1-6 members', type: 'Project Expo', date: "Registration Closed" },
-  { id: 4, _id: 'techfiesta', title: "TechFiesta", description: "International Hackathon", logo: techfiesta, color: "bg-slate-700", team_size: '4-5 members', type: 'Hackathon', date: "Registration Closed" },
-  { id: 5, _id: 'impetus', title: "Special Event", description: "An exciting surprise awaits! Stay tuned for something unforgettable.", logo: logo, color: "bg-slate-700", team_size: '1-5 members', type: 'Unveiling Soon', date: "To Be Announced" },
+  { id: 1, _id: 'impetus', title: "Impetus", description: "An international project exhibition and competition for first, second and third year engineering students.", logo: impetus, art: impetus_lg, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
+  { id: 2, _id: 'concepts', title: "Concepts", description: "The premier project exhibition for final year engineering students, celebrating innovation and achievement.", logo: concepts, art: concepts_lg, team_size: 'Teams of 1 to 6', type: 'Project exhibition', date: "Registration open" },
+  { id: 3, _id: 'pradnya', title: "Pradnya", description: "A programming contest that tests logical thinking and problem solving at junior and senior levels.", logo: pradnya, art: pradnya_lg, team_size: 'Teams of 1 or 2', type: 'Programming contest', date: "Registration open" },
+  { id: 4, _id: 'techfiesta', title: "TechFiesta", description: "The international hackathon, hosted on its own website.", logo: techfiesta, team_size: 'Teams of 4 or 5', type: 'Hackathon', date: "Registration closed" },
+  { id: 5, _id: null, title: "Special event", description: "Details of this event will be shared in due course.", logo: logo, team_size: 'Teams of 1 to 5', type: 'Details to follow', date: "To be announced" },
 ];
 
 const eventsData = {
@@ -196,14 +197,14 @@ const eventsData = {
     id: 'impetus',
     logo: impetus,
     criteria:
-      "First, Second and Third Year Engineering Students.",
+      "First, second and third year engineering students.",
     name: "Impetus",
 
-    short_desc: "International Level Project Exhibition and Competition.",
+    short_desc: "An international project exhibition and competition.",
 
-    description: ["Impetus is an intercollegiate international level competition and has been attracting corporate giants for not only sponsorship but also in terms of time and guidance to the participants. Industries such as eQ Technologic, Microsoft, Mobiliya, Deutsche Bank Group, Avaya, Siemens, Sagitech, Apporbit, e-Zest, HP, Indian Oil, 3 Ogeestudio, Tata, Mojo Networks, Ryussi, Tibco, Calsoft, Persistent, Pubmatic, IBM, Airtight, AthenaHealth, IEEE, ACM, CSI, were closely associated with this event. During the 3 day event, first year, second year and third year students from various colleges across India and abroad showcase their projects in domains like", `Application Development `, `Communication, Networking, Security `, `git Learning, Pattern Recognition, Artificial Intelligence`, `Embedded systems, VLSI, IoT, Remote Sensing`, `Blockchain, Cloud Computing`, `Others`],
+    description: ["Impetus is an intercollegiate, international-level competition. Over the three days of InC, first, second and third year students from colleges across India and abroad exhibit their projects across a wide range of domains. Organisations from across industry support the event with sponsorship, time and guidance for participants."],
 
-    domains: [`Application Development `, `Communication Networking`, `Security`, `Pattern Recognition, Artificial Intelligence`, `Digital / Image / Speech / Video Processing`, `Others`],
+    domains: [`Application development`, `Communication networks`, `Security`, `Pattern recognition and artificial intelligence`, `Digital, image, speech and video processing`, `Other`],
 
     // domains: [
     //   {
@@ -229,30 +230,28 @@ const eventsData = {
     // ],
 
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
-        national: `&#8377;100/-`,
+        national: `₹100`,
         international: `Free`,
       },
       min_team_size: 1,
       max_team_size: 6,
     },
-    prize: `Total Cash prizes worth &#8377;7 Lakh.`,
+    prize: `Total cash prizes worth ₹7 lakh`,
     rules: [
-      `Judge's decision will be final.`,
-      `Project status must be in "Ready to Demonstrate".`,
+      `The decision of the judges is final.`,
+      `Projects must be ready to demonstrate.`,
     ],
-    note: `Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded &#8377;1 Lakh Cash Prize from PICT.`,
+    note: `Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded ₹1 Lakh Cash Prize from PICT.`,
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "March 27, 2026",
   },
   concepts: {
     id: 'concepts',
     logo: concepts,
-    criteria: "Final year students enrolled in BE / BTech degree.",
-    schedule: "March 27, 2026",
+    criteria: "Final year students enrolled in a BE or BTech degree.",
     name: "Concepts",
     notices: [
       "1. The Participants should be present on campus and the labs during the time period allocated.",
@@ -263,11 +262,11 @@ const eventsData = {
     ],
 
     short_desc:
-      "The Premier Project Exhibition showcasing Innovation and Achievement",
+      "The premier project exhibition for innovation and achievement.",
 
-    description: ["Concepts is an inter-collegiate international-level competition and has been attracting corporate giants for not only sponsorship but also  for guiding and mentoring the participants for their Quality products/projects and providing on spot job offers & internships. It offers Patent registration fees for Innovative and Patentable projects. During the 3 day event, Final Year students from various colleges across India and abroad showcase their projects.",],
+    description: ["Concepts is an intercollegiate, international-level competition for final year students from colleges across India and abroad. Industry partners support the event not only through sponsorship but also by guiding and mentoring participants, and by extending on-the-spot job offers and internships. Patent registration fees are offered for innovative and patentable projects."],
 
-    domains: [`Application Development `, `Communication Networking`, `Security`, `Pattern Recognition, Artificial Intelligence`, `Digital / Image / Speech / Video Processing`, `Others`],
+    domains: [`Application development`, `Communication networks`, `Security`, `Pattern recognition and artificial intelligence`, `Digital, image, speech and video processing`, `Other`],
 
     // domains: [
     //   {
@@ -293,21 +292,21 @@ const eventsData = {
     // ],
 
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
-        national: `&#8377;300/-`,
+        national: `₹300`,
         international: `Free`,
       },
       min_team_size: 1,
       max_team_size: 6,
     },
 
-    prize: "Total Cash prizes worth &#8377;7 Lakh.",
-    note: ` Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded &#8377;1 Lakh Cash Prize from PICT.`,
+    prize: "Total cash prizes worth ₹7 lakh",
+    note: ` Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded ₹1 Lakh Cash Prize from PICT.`,
 
     rules: [
-      'Judges decision will be final.',
-      'Project status must be in "Ready to Demonstrate".',
+      'The decision of the judges is final.',
+      'Projects must be ready to demonstrate.',
     ],
     button_link: "https://pictinc.org/register/events/concepts",
   },
@@ -317,16 +316,15 @@ const eventsData = {
     //   "Neha 9579678142"
     // ],
     id: 'pradnya',
-    prize: "Total Cash prizes worth &#8377;7 Lakh",
+    prize: "Total cash prizes worth ₹7 lakh",
     note1: `🔹Judge's decision will be final.`,
     note3: `🔹Already registered candidates need not register again.`,
-    schedule: "March 27, 2026",
-    criteria: `Junior Level - First or Second year students of any undergraduate degree/course.#$Senior Level - Third and Final year students of any undergraduate degree/course.`,
+    criteria: `Junior level: first and second year students of any undergraduate course.#$Senior level: third and final year students of any undergraduate course.`,
     logo: pradnya,
     name: "Pradnya",
-    short_desc: "Competitive Programming",
+    short_desc: "A competitive programming contest.",
 
-    description: ["PRADNYA is a one of a kind programming event meticulously forged by our finest, catering to rookies and veterans alike, from all over the world. This Contest puts the programmer's logical thinking and Problem solving skills to the test using programming languages, which guarantees to appraise their skills as a programmer.",],
+    description: ["Pradnya is a programming contest open to newcomers and experienced programmers from around the world. It challenges participants to apply logical thinking and problem solving and offers a rigorous measure of their skill."],
 
     eligibility: [
       { tag: "Number of members in team", details: "maximum 2 members" },
@@ -344,37 +342,37 @@ const eventsData = {
 
     rounds: [
       {
-        name: "Wild Card Round",
+        name: "Wild card round",
         details:
-          "The wildcard round is open to both junior and senior teams, and the top 5 teams from each category will enter directly into the programming round (Round 2). This round will be conducted online on the coding platform. The wildcard round will include programming questions where the participants can code using any programming language they prefer.",
+          "The wild card round is open to junior and senior teams. It is held online, and participants may solve the programming questions in any language they prefer. The top five teams from each category advance directly to the programming round (Round 2).",
       },
       {
-        name: "Round 1 : MCQ Round [Day 1] ",
+        name: "Round 1: Multiple choice (Day 1)",
         details:
-          "In this event the participants are given multiple-choice and short-answer questions. This round is conducted for both levels using a web platform specially designed by the PICT Pradnya team. The team will communicate information regarding scheduled slots for this round to the participants one day before the event.",
+          "Participants at both levels answer multiple-choice and short-answer questions on a web platform built by the PICT Pradnya team. Time slots are communicated to participants one day before the event.",
       },
       {
-        name: "Round 2: Programming Round [Day 2]",
+        name: "Round 2: Programming (Day 2)",
         details:
-          "Winners in the MCQ-based round and wild card winners are eligible for the programming contest. Five problem statements are allotted to each level, i.e., the junior and senior levels.  This round is held on an online programming platform. The team will communicate information regarding scheduled slots for this round to the participants one day before the event.",
+          "Winners of the multiple choice and wild card rounds qualify for the programming contest. Each level, junior and senior, receives five problem statements on an online programming platform. Time slots are communicated to participants one day before the event.",
       },
       {
-        name: "Round 3: Judges Round  [Day 2]",
+        name: "Round 3: Jury (Day 2)",
         details:
-          "In the final round, the top 5 teams qualified for round 2 will enter the judging round. Esteemed industry professionals are invited to serve as judges for this competition stage. During the judging round, the judges will evaluate the five teams based on their solutions from round 2. The judges will then select the top three winning teams.",
+          "The top five teams from Round 2 present to a jury of industry professionals, who evaluate their solutions and select the three winning teams.",
       },
     ],
     registrations: {
-      isRegistrationOpen: false,
+      isRegistrationOpen: true,
       fees: {
-        national: `&#8377;100/-`,
+        national: `₹100`,
         international: `Free`,
       },
       min_team_size: 1,
       max_team_size: 2,
     },
     rules: [
-      "All students whose colleges are located within the Pune district are required to attend this round in person at the PICT Campus.", "For students residing outside of the Pune district, there is an option to take the round in hybrid mode.",
+      "Students whose colleges are in Pune district must attend in person at the PICT campus.", "Students from outside Pune district may take part in hybrid mode.",
     ],
     button_link: "https://pictinc.org/register/events/pradnya",
     rule_book: ""
@@ -417,17 +415,19 @@ const eventsData = {
     // ],
 
     registrations: {
+      // The admin panel and backend cannot verify Nova entries yet
+      isRegistrationOpen: false,
       fees: {
-        national: `&#8377;300/-`,
+        national: `₹300`,
         international: `Free`,
       },
       min_team_size: 1,
       max_team_size: 5,
     },
-    prize: `Total Cash prizes worth &#8377;7 Lakh.`,
+    prize: `Total cash prizes worth ₹7 lakh`,
     rules: [
-      `Judge's decision will be final.`,
-      `Project status must be in "Ready to Demonstrate".`,
+      `The decision of the judges is final.`,
+      `Projects must be ready to demonstrate.`,
     ],
     additional: [
       {
@@ -441,11 +441,10 @@ const eventsData = {
           ["Creative 3D models, animations, and assets for games or standalone projects.", "1-3 members per team."],
       },
     ],
-    note: `Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded &#8377;1 Lakh Cash Prize from PICT.`,
+    note: `Project addressing the societal needs like Health, Agriculture, Kids/Women Safety, Education etc. & selected project shall be awarded ₹1 Lakh Cash Prize from PICT.`,
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "March 27, 2026",
   }, 
   */
 };

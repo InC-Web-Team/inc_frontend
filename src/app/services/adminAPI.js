@@ -4,6 +4,7 @@ import { API_BASE } from '../../app/config/api';
 const baseURL = `${API_BASE}/events`;
 
 export const adminAPI = createApi({
+  refetchOnMountOrArgChange: true,
   reducerPath: "admins",
   baseQuery: fetchBaseQuery({ baseUrl: baseURL }),
   endpoints: (builder) => ({
@@ -40,7 +41,7 @@ export const adminAPI = createApi({
     }),
     getCollegeID: builder.query({
       query: (email) => ({
-        url: `/verify-file?email=${email}`,
+        url: `/verify-file?email=${encodeURIComponent(email)}`,
         method: 'GET',
         credentials: 'include',
         validateStatus: (res) => {

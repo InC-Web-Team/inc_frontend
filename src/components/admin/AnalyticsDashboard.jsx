@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useGetDashboardQuery } from '../../app/services/analyticsAPI';
+import EventTabs from './EventTabs';
 import {
   BarChart,
   Bar,
@@ -42,14 +43,13 @@ const CHART_THEME = {
   hoverBand: 'rgba(95, 157, 247, 0.14)',
 };
 
-const cardBase =
-  'bg-primary rounded-2xl backdrop-blur-sm shadow-[0_20px_56px_rgba(0,0,0,0.6)] border-2 border-white/15';
-const sectionWrap = 'space-y-3 p-4 sm:p-5 rounded-2xl bg-primary/20';
+const cardBase = 'rounded-xl border border-slate-800 bg-tertiary';
+const sectionWrap = 'space-y-4';
 
 const formatDateLabel = (dateString) => {
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return dateString;
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
 };
 
 const clampPercent = (value) => Math.max(0, Math.min(100, value));
@@ -59,13 +59,13 @@ const CustomTooltip = ({ active, payload, label }) => {
 
   return (
     <div
-      className="rounded-lg px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+      className="rounded-lg border border-slate-600 px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
       style={{
         backgroundColor: CHART_THEME.tooltipBg,
         color: CHART_THEME.tooltipText,
       }}
     >
-      {label ? <p className="text-xs text-white-100/80 mb-1">{formatDateLabel(label)}</p> : null}
+      {label ? <p className="text-xs text-slate-300 mb-1">{formatDateLabel(label)}</p> : null}
       {payload.map((entry) => (
         <p key={entry.name} className="text-xs" style={{ color: entry.color }}>
           {entry.name}: <span className="font-semibold">{entry.value}</span>
@@ -75,30 +75,29 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-const KpiCard = ({ title, value, valueClassName, accent }) => (
+const KpiCard = ({ title, value, valueClassName }) => (
   <div className={`${cardBase} p-4 sm:p-5 relative overflow-hidden`}>
-    <span className="absolute inset-x-0 top-0 h-[2px]" style={{ backgroundColor: accent }} />
-    <p className="text-[11px] uppercase tracking-[0.16em] text-white-100/70">{title}</p>
+    <p className="text-sm text-slate-300">{title}</p>
     <p className={`mt-2 text-2xl sm:text-3xl font-bold ${valueClassName}`}>{value}</p>
   </div>
 );
 
 const ExecutiveCard = ({ label, value, tone = 'text-white-100', subtext }) => (
   <div className={`${cardBase} p-4 sm:p-5`}>
-    <p className="text-[11px] uppercase tracking-[0.16em] text-white-100/60">{label}</p>
+    <p className="text-sm text-slate-300">{label}</p>
     <p className={`mt-2 text-xl sm:text-2xl font-bold ${tone}`}>{value}</p>
-    {subtext ? <p className="mt-1 text-xs text-secondary">{subtext}</p> : null}
+    {subtext ? <p className="mt-1 text-xs text-slate-300">{subtext}</p> : null}
   </div>
 );
 
 const SectionTitle = ({ children }) => (
-  <h2 className="text-base sm:text-lg font-semibold tracking-wide text-white-100/95">{children}</h2>
+  <h2 className="text-base sm:text-lg font-semibold text-slate-300">{children}</h2>
 );
 
 const getDomainColor = (domain, idx) => DOMAIN_COLOR_MAP[domain] || COLORS[idx % COLORS.length];
 const getDomainFullName = (domain) => DOMAIN_FULL_NAME_MAP[domain] || domain;
 
-const DashboardContent = ({ domainData, geographicData }) => {
+const DashboardContent = ({ domainData, geographicData, totalJudges }) => {
   const computed = useMemo(() => {
     const datesSet = new Set();
     domainData.forEach((domain) => {
@@ -135,7 +134,6 @@ const DashboardContent = ({ domainData, geographicData }) => {
       (sum, domain) => sum + domain.completelyEvaluated,
       0
     );
-    const totalJudges = domainData.reduce((sum, domain) => sum + domain.judges, 0);
 
     const avgCompletionRate = clampPercent(
       Math.round((totalCompletelyEvaluated / (totalEvaluated || 1)) * 100)
@@ -165,7 +163,7 @@ const DashboardContent = ({ domainData, geographicData }) => {
       dailyDelta: delta,
       dailyDeltaPct: deltaPct,
     };
-  }, [domainData]);
+  }, [domainData, totalJudges]);
 
   const locationTypeData = [
     { name: 'Outside Maharashtra', value: geographicData.outsideMaharashtra },
@@ -185,8 +183,8 @@ const DashboardContent = ({ domainData, geographicData }) => {
   if (!domainData.length) {
     return (
       <div className={`${cardBase} p-8 text-center`}>
-        <p className="text-white-100/90 font-medium">No analytics data available.</p>
-        <p className="text-secondary text-sm mt-1">Please refresh once project metrics are synced.</p>
+        <p className="text-slate-300 font-medium">There are no figures to show yet.</p>
+        <p className="text-slate-300 text-sm mt-1">Figures appear once projects have been registered.</p>
       </div>
     );
   }
@@ -195,75 +193,65 @@ const DashboardContent = ({ domainData, geographicData }) => {
     <div className="space-y-8">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         <ExecutiveCard
-          label="Today Allocation"
+          label="Latest day"
           value={computed.latestDailyAllocation}
           tone="text-light-blue"
-          subtext="Latest day in selected range"
+          subtext="Projects allocated"
         />
         <ExecutiveCard
-          label="Daily Trend"
+          label="Daily change"
           value={`${computed.dailyDelta > 0 ? '+' : ''}${computed.dailyDelta} (${computed.dailyDeltaPct > 0 ? '+' : ''}${computed.dailyDeltaPct}%)`}
-          tone={computed.dailyDelta >= 0 ? 'text-emerald-400' : 'text-orange-100'}
-          subtext="Compared to previous day"
+          tone={computed.dailyDelta >= 0 ? 'text-light-blue' : 'text-orange-100'}
+          subtext="Compared with the previous day"
         />
         <ExecutiveCard
-          label="Completion Health"
+          label="Completion rate"
           value={`${computed.avgCompletionRate}%`}
-          tone="text-secondary"
-          subtext="Completely evaluated / evaluated"
+          tone="text-white-100"
+          subtext="Completely evaluated, of those evaluated"
         />
         <ExecutiveCard
-          label="Projects Per Judge"
+          label="Projects per judge"
           value={computed.judgesToProjectsRatio}
           tone="text-white-100"
-          subtext="Allocation efficiency indicator"
+          subtext="Allocated projects for each judge"
         />
       </div>
 
       <div className={`${sectionWrap}`}>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] px-2 py-1 rounded-full bg-tertiary/70 text-secondary">
-            Live Snapshot
-          </span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <KpiCard
-          title="Total Allocated"
+          title="Projects allocated"
           value={computed.totalProjectsAllocated}
           valueClassName="text-white-100"
-          accent="#5F9DF7"
         />
         <KpiCard
           title="Evaluated"
           value={computed.totalEvaluated}
           valueClassName="text-light-blue"
-          accent="#1746A2"
         />
         <KpiCard
-          title="Partially Evaluated"
+          title="Partially evaluated"
           value={computed.totalPartiallyEvaluated}
           valueClassName="text-orange-100"
-          accent="#d4621c"
         />
         <KpiCard
-          title="Completely Evaluated"
+          title="Completely evaluated"
           value={computed.totalCompletelyEvaluated}
-          valueClassName="text-emerald-400"
-          accent="#34d399"
+          valueClassName="text-light-blue"
         />
         <KpiCard
-          title="Total Judges"
+          title="Judges"
           value={computed.totalJudges}
-          valueClassName="text-secondary"
-          accent="#5593ad"
+          valueClassName="text-white-100"
         />
       </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className={`${cardBase} p-4 sm:p-5`}>
-          <SectionTitle>Daily Allocated Projects (Per Domain)</SectionTitle>
-          <p className="text-xs text-white-100/60 mt-1 mb-4">Last 6 days across all active domains.</p>
+          <SectionTitle>Projects allocated each day, by domain</SectionTitle>
+          <p className="text-xs text-slate-300 mt-1 mb-4">All active domains.</p>
           <ResponsiveContainer width="100%" height={340}>
             <BarChart data={computed.dailyProjectData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={CHART_THEME.grid} />
@@ -289,8 +277,8 @@ const DashboardContent = ({ domainData, geographicData }) => {
         </div>
 
         <div className={`${cardBase} p-4 sm:p-5`}>
-          <SectionTitle>Evaluation Summary</SectionTitle>
-          <p className="text-xs text-white-100/60 mt-1 mb-4">Evaluated vs partial vs complete by domain.</p>
+          <SectionTitle>Evaluation status by domain</SectionTitle>
+          <p className="text-xs text-slate-300 mt-1 mb-4">Projects partially or completely evaluated.</p>
           <ResponsiveContainer width="100%" height={340}>
             <BarChart
               data={computed.evaluationData}
@@ -308,16 +296,15 @@ const DashboardContent = ({ domainData, geographicData }) => {
               />
               <Tooltip content={<CustomTooltip />} cursor={{ fill: CHART_THEME.hoverBand }} />
               <Legend wrapperStyle={{ color: CHART_THEME.axis, fontSize: 12 }} />
-              <Bar dataKey="Evaluated" stackId="a" fill="#5F9DF7" />
-              <Bar dataKey="PartiallyEvaluated" stackId="a" fill="#d4621c" />
-              <Bar dataKey="CompletelyEvaluated" stackId="a" fill="#10b981" />
+              <Bar dataKey="PartiallyEvaluated" name="Partially evaluated" stackId="a" fill="#d4621c" />
+              <Bar dataKey="CompletelyEvaluated" name="Completely evaluated" stackId="a" fill="#4cb6ff" />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       <div className={sectionWrap}>
-        <SectionTitle>Judges per Domain</SectionTitle>
+        <SectionTitle>Judges in each domain</SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
           {domainData.map((domain, idx) => (
             <div
@@ -328,19 +315,19 @@ const DashboardContent = ({ domainData, geographicData }) => {
                 className="absolute top-3 right-4 h-2 w-2 rounded-full"
                 style={{ backgroundColor: getDomainColor(domain.domain, idx) }}
               />
-              <p className="text-xs uppercase tracking-[0.16em] text-white-100/60">{domain.domain}</p>
+              <p className="text-sm text-slate-300">{domain.domain}</p>
               <p className="mt-2 text-3xl font-bold text-white-100">{domain.judges}</p>
-              <p className="text-xs text-secondary">{getDomainFullName(domain.domain)}</p>
+              <p className="text-xs text-slate-300">{getDomainFullName(domain.domain)}</p>
             </div>
           ))}
         </div>
       </div>
 
       <div className={`${sectionWrap}`}>
-        <SectionTitle>Geographic Breakdown</SectionTitle>
+        <SectionTitle>Where the teams come from</SectionTitle>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <GeoCard
-          title="Maharashtra Origin"
+          title="Maharashtra"
           leftLabel="Outside Maharashtra"
           leftValue={geographicData.outsideMaharashtra}
           rightLabel="From Maharashtra"
@@ -349,7 +336,7 @@ const DashboardContent = ({ domainData, geographicData }) => {
           colors={['#1746A2', '#10b981']}
         />
         <GeoCard
-          title="International vs National"
+          title="National and international"
           leftLabel="International"
           leftValue={geographicData.international}
           rightLabel="National"
@@ -358,7 +345,7 @@ const DashboardContent = ({ domainData, geographicData }) => {
           colors={['#5F9DF7', '#d4621c']}
         />
         <GeoCard
-          title="Pune Region Distribution"
+          title="Pune district"
           leftLabel="Within Pune"
           leftValue={geographicData.withinPune}
           rightLabel="Outside Pune"
@@ -369,39 +356,21 @@ const DashboardContent = ({ domainData, geographicData }) => {
       </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <SummaryCard
-          title="Domain Categories"
-          value={computed.totalDomains}
-          description="Total active domain groups"
-        />
-        <SummaryCard
-          title="Avg. Completion Rate"
-          value={`${computed.avgCompletionRate}%`}
-          description="Completely evaluated / evaluated"
-        />
-        <SummaryCard
-          title="Judges to Projects"
-          value={computed.judgesToProjectsRatio}
-          description="Allocated projects per judge"
-        />
-      </div>
-
       <div className={`${cardBase} overflow-hidden`}>
-        <div className="px-5 py-4 bg-gradient-to-r from-dark-blue/20 to-orange-100/10">
-          <SectionTitle>Domain-wise Detailed Metrics</SectionTitle>
+        <div className="px-5 py-4">
+          <SectionTitle>Figures by domain</SectionTitle>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead className="sticky top-0 z-10">
-              <tr className="text-left text-xs uppercase tracking-wider text-white-100/65 bg-primary">
+              <tr className="text-left text-sm text-slate-300 bg-primary">
                 <th className="px-5 py-3">Domain</th>
-                <th className="px-5 py-3">Total Allocated (6d)</th>
+                <th className="px-5 py-3">Allocated</th>
                 <th className="px-5 py-3">Evaluated</th>
-                <th className="px-5 py-3">Partially Eval.</th>
-                <th className="px-5 py-3">Completely Eval.</th>
+                <th className="px-5 py-3">Partially evaluated</th>
+                <th className="px-5 py-3">Completely evaluated</th>
                 <th className="px-5 py-3">Judges</th>
-                <th className="px-5 py-3">Completion %</th>
+                <th className="px-5 py-3">Completion</th>
               </tr>
             </thead>
             <tbody>
@@ -413,12 +382,12 @@ const DashboardContent = ({ domainData, geographicData }) => {
                 return (
                   <tr key={domain.domain} className={idx % 2 ? 'bg-tertiary/80' : 'bg-primary/45'}>
                     <td className="px-5 py-3 font-medium text-white-100">{domain.domain}</td>
-                    <td className="px-5 py-3 text-white-100/85">{totalAllocatedDomain}</td>
+                    <td className="px-5 py-3 text-slate-300">{totalAllocatedDomain}</td>
                     <td className="px-5 py-3 text-light-blue font-semibold">{domain.evaluated}</td>
                     <td className="px-5 py-3 text-orange-100">{domain.partiallyEvaluated}</td>
-                    <td className="px-5 py-3 text-emerald-400">{domain.completelyEvaluated}</td>
-                    <td className="px-5 py-3 text-secondary font-semibold">{domain.judges}</td>
-                    <td className="px-5 py-3 text-white-100/90">{completionPct}%</td>
+                    <td className="px-5 py-3 text-light-blue">{domain.completelyEvaluated}</td>
+                    <td className="px-5 py-3 text-slate-300 font-semibold">{domain.judges}</td>
+                    <td className="px-5 py-3 text-slate-300">{completionPct}%</td>
                   </tr>
                 );
               })}
@@ -434,14 +403,14 @@ const GeoCard = ({ title, leftLabel, leftValue, rightLabel, rightValue, data, co
   <div className={`${cardBase} p-4 h-full`}>
     <SectionTitle>{title}</SectionTitle>
     <div className="grid grid-cols-2 gap-2 my-3">
-      <div className="rounded-md bg-primary/50 p-1.5 text-center">
-        <p className="text-[10px] text-white-100/65">{leftLabel}</p>
+      <div className="p-1.5 text-center">
+        <p className="text-xs text-slate-300">{leftLabel}</p>
         <p className="text-lg font-semibold leading-tight" style={{ color: colors[0] }}>
           {leftValue}
         </p>
       </div>
-      <div className="rounded-md bg-primary/50 p-1.5 text-center">
-        <p className="text-[10px] text-white-100/65">{rightLabel}</p>
+      <div className="p-1.5 text-center">
+        <p className="text-xs text-slate-300">{rightLabel}</p>
         <p className="text-lg font-semibold leading-tight" style={{ color: colors[1] }}>
           {rightValue}
         </p>
@@ -462,36 +431,11 @@ const GeoCard = ({ title, leftLabel, leftValue, rightLabel, rightValue, data, co
   </div>
 );
 
-const SummaryCard = ({ title, value, description }) => (
-  <div className={`${cardBase} p-4 sm:p-5`}>
-    <p className="text-xs uppercase tracking-[0.14em] text-white-100/65">{title}</p>
-    <p className="text-[2rem] leading-none font-bold text-white-100 mt-2">{value}</p>
-    <p className="text-xs text-secondary mt-1">{description}</p>
-  </div>
-);
-
-const TabButton = ({ label, active, onClick }) => (
-  <button
-    type="button"
-    aria-pressed={active}
-    onClick={onClick}
-    className={`relative px-3 sm:px-4 py-3 text-sm sm:text-base font-medium transition-colors duration-200 ${
-      active ? 'text-white-100' : 'text-white-100/55 hover:text-white-100/85'
-    }`}
-  >
-    {label}
-    <span
-      className={`absolute left-0 bottom-0 h-[2px] w-full transition-opacity duration-200 bg-gradient-to-r from-dark-blue via-light-blue to-orange-100 ${
-        active ? 'opacity-100' : 'opacity-0'
-      }`}
-    />
-  </button>
-);
-
 const normalizeDashboardData = (apiData) => {
   if (!apiData) {
     return {
       domainData: [],
+      totalJudges: 0,
       geographicData: {
         outsideMaharashtra: 0,
         fromMaharashtra: 0,
@@ -566,6 +510,7 @@ const normalizeDashboardData = (apiData) => {
 
   return {
     domainData: Array.from(domainMap.values()),
+    totalJudges: Number(apiData.totalJudges || 0),
     geographicData: {
       outsideMaharashtra: Number(geographic.outside_maharashtra ?? 0),
       fromMaharashtra: Number(geographic.from_maharashtra ?? 0),
@@ -581,80 +526,20 @@ const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('impetus');
   const { data: dashboardData, isFetching, isError } = useGetDashboardQuery(activeTab);
 
-  const tabData = {
-    impetus: {
-      info: 'Impetus track analytics and judging status overview.',
-      infoAccent: 'bg-light-blue',
-    },
-    concepts: {
-      info: 'Concepts track analytics and judging status overview.',
-      infoAccent: 'bg-orange-100',
-    },
-  };
-
-  const currentBase = tabData[activeTab] || tabData.impetus;
-  const current = useMemo(() => {
-    const normalized = normalizeDashboardData(dashboardData);
-
-    return {
-      ...currentBase,
-      domainData: normalized.domainData,
-      geographicData: normalized.geographicData,
-    };
-  }, [dashboardData, currentBase]);
+  const current = useMemo(() => normalizeDashboardData(dashboardData), [dashboardData]);
 
   return (
-    <div className="relative min-h-screen pt-20 sm:pt-24 p-3 sm:p-6 text-white-100 overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(95,157,247,0.18),transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(212,98,28,0.14),transparent_55%)]" />
-      <div className="relative z-10 max-w-[1280px] mx-auto space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-wide">Project Evaluation Analytics</h1>
-          <p className="text-sm text-secondary mt-1">
-            Domain tracking, evaluation flow, judge metrics, and geographic insights
-          </p>
-          </div>
-          <span className="text-xs px-2.5 py-1.5 rounded-md bg-tertiary/70 text-white-100/75 w-fit">
-            Admin Dashboard
-          </span>
-        </div>
-
-        <div className="w-full">
-          <div className="flex gap-1 sm:gap-2">
-            <TabButton
-              label="Impetus"
-              active={activeTab === 'impetus'}
-              onClick={() => setActiveTab('impetus')}
-            />
-            <TabButton
-              label="Concepts"
-              active={activeTab === 'concepts'}
-              onClick={() => setActiveTab('concepts')}
-            />
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <div className={`${cardBase} p-3 flex items-center gap-2`}>
-            <span className={`h-2 w-2 rounded-full ${current.infoAccent}`} />
-            <p className="text-sm text-white-100/90">
-              {current.info}
-              {isFetching ? ' Refreshing...' : ''}
-              {isError ? ' Failed to load analytics data.' : ''}
-            </p>
-          </div>
+    <section className="mx-auto w-full max-w-7xl">
+      <EventTabs value={activeTab} onSelect={setActiveTab} events={["impetus", "concepts"]} />
+      <h2 className="mb-8 mt-6 text-2xl font-bold tracking-tight sm:text-3xl">Evaluation analytics: <span className="capitalize">{activeTab}</span></h2>
+      {isFetching && <p role="status" className="mb-6 text-slate-300">Refreshing…</p>}
+      {isError && <p role="alert" className="mb-6 text-red-300">The analytics could not be loaded. Please try again.</p>}
           <DashboardContent
             domainData={current.domainData}
             geographicData={current.geographicData}
+            totalJudges={current.totalJudges}
           />
-        </div>
-
-        <footer className="pt-4 text-center text-xs text-white-100/55">
-          Analytics Dashboard | Real-time domain insights, evaluation status, and location segmentation
-        </footer>
-      </div>
-    </div>
+    </section>
   );
 };
 

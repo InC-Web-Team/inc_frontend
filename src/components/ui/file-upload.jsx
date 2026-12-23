@@ -1,145 +1,90 @@
-import { cn } from "../../lib/utils";
-import { useRef } from "react";
-import { motion } from "framer-motion";
-import { IconUpload } from "@tabler/icons-react";
+import { useEffect, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
+import { IconUpload } from "@tabler/icons-react";
+import { cn } from "../../lib/utils";
+import compressImage from "../../utils/compressImage";
+import { FieldError } from "./FieldError";
 
-const mainVariant = {
-	initial: {
-		x: 0,
-		y: 0,
-	},
-	animate: {
-		x: 20,
-		y: -20,
-		opacity: 0.9,
-	},
-};
+// Chooses one image. onChange receives a file that is small enough to send.
+export const FileUpload = ({ value, onChange, id, disabled, errorMessage }) => {
+	const inputRef = useRef(null);
+	const [preparing, setPreparing] = useState(false);
+	const [problem, setProblem] = useState("");
+	const [preview, setPreview] = useState(null);
 
-const secondaryVariant = {
-	initial: {
-		opacity: 0,
-	},
-	animate: {
-		opacity: 1,
-	},
-};
+	useEffect(() => {
+		if (!value) return setPreview(null);
+		const url = URL.createObjectURL(value);
+		setPreview(url);
+		return () => URL.revokeObjectURL(url);
+	}, [value]);
 
-export const FileUpload = ({
-	value, onChange, ...otherProps
-}) => {
-	const fileInputRef = useRef(null);
-
-	const handleClick = () => {
-		fileInputRef.current?.click();
+	const choose = async (file) => {
+		if (!file) return;
+		setProblem("");
+		setPreparing(true);
+		try {
+			onChange(await compressImage(file));
+		} catch (error) {
+			console.error(error);
+			setProblem("This file could not be opened as an image. Please choose a JPG or PNG photo.");
+		} finally {
+			setPreparing(false);
+		}
 	};
 
 	const { getRootProps, isDragActive } = useDropzone({
 		multiple: false,
 		noClick: true,
-		onDrop: (files) => { onChange(files) },
-		onDropRejected: () => {
-			// console.log(error);
-		},
+		noKeyboard: true,
+		disabled: disabled || preparing,
+		onDrop: ([file]) => choose(file),
 	});
 
+	const message = problem || (!value && errorMessage);
+
 	return (
-		(<div className="w-full" {...getRootProps()}>
-			<motion.div
-				onClick={handleClick}
-				whileHover="animate"
-				className="group/file block rounded-lg cursor-pointer w-full relative overflow-hidden">
-				<input
-					ref={fileInputRef}
-					id="collegeID"
-					name="collegeID"
-					type="file"
-					accept="image/*"
-					onChange={(e) => onChange(e.target.files)}
-					{...otherProps}
-					className="hidden" />
-				<div className="flex flex-col items-center justify-center">
-					<p
-						className="relative z-20 font-sans font-normal text-secondary text-base">
-						Drag and Drop or Click to Upload ( upto <span className="text-red-500 text-sm">512kb</span> )
-					</p>
-					<div className="relative w-full max-w-xl mx-auto">
-						{value &&
-							<div
-								className={cn(
-									"relative overflow-hidden z-40 bg-[#060C1C] flex flex-col items-start justify-start md:h-24 p-4 mt-4 w-full mx-auto",
-									"shadow-sm"
-								)}>
-								<div className="flex justify-between w-full items-center gap-4">
-									<motion.p
-										initial={{ opacity: 0 }}
-										animate={{ opacity: 1 }}
-										layout
-										className="text-base text-neutral-300 truncate max-w-xs">
-										{value.name}
-									</motion.p>
-									<motion.p
-										initial={{ opacity: 0 }}
-										animate={{ opacity: 1 }}
-										layout
-										className="rounded-md px-2 py-1 w-fit flex-shrink-0 text-sm bg-slate-800 text-white shadow-input">
-										{(value.size / (1024 * 1024)).toFixed(2)} MB
-									</motion.p>
-								</div>
-
-								<div
-									className="flex text-sm md:flex-row flex-col items-start md:items-center w-full mt-2 justify-between text-neutral-400">
-									<motion.p
-										initial={{ opacity: 0 }}
-										animate={{ opacity: 1 }}
-										layout
-										className="px-2 py-1 rounded-md bg-slate-800">
-										{value.type}
-									</motion.p>
-
-									<motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} layout>
-										modified{" "}
-										{new Date(value.lastModified).toLocaleDateString()}
-									</motion.p>
-								</div>
-							</div>
-						}
-						{!value && (
-							<motion.div
-								layoutId="file-upload"
-								variants={mainVariant}
-								transition={{
-									type: "spring",
-									stiffness: 300,
-									damping: 20,
-								}}
-								className={cn(
-									"relative group-hover/file:shadow-2xl z-40 bg-[#060C1C] border-[1px] border-secondary flex items-center justify-center h-32 mt-4 w-full max-w-[8rem] mx-auto",
-									"shadow-[0px_10px_50px_rgba(0,0,0,0.1)]"
-								)}>
-								{isDragActive ? (
-									<motion.p
-										initial={{ opacity: 0 }}
-										animate={{ opacity: 1 }}
-										className="text-neutral-600 flex flex-col items-center">
-										Drop it
-										<IconUpload className="h-4 w-4 text-white-100" />
-									</motion.p>
-								) : (
-									<IconUpload className="h-4 w-4 text-white-100" />
-								)}
-							</motion.div>
-						)}
-
-						{!value && (
-							<motion.div
-								variants={secondaryVariant}
-								className="absolute opacity-0 border border-dashed border-secondary inset-0 z-30 bg-transparent flex items-center justify-center h-32 mt-4 w-full max-w-[8rem] mx-auto"></motion.div>
-						)}
-					</div>
-				</div>
-			</motion.div>
-		</div>)
+		<div {...getRootProps()} role={undefined} tabIndex={undefined}>
+			<input
+				ref={inputRef}
+				id={id}
+				type="file"
+				accept="image/*"
+				disabled={disabled || preparing}
+				onChange={(e) => {
+					choose(e.target.files[0]);
+					// clearing the value lets the same file be chosen again for the next member
+					e.target.value = "";
+				}}
+				className="hidden"
+			/>
+			<button
+				type="button"
+				aria-invalid={Boolean(message) || undefined}
+				disabled={disabled || preparing}
+				onClick={() => inputRef.current.click()}
+				className={cn(
+					"flex min-h-[104px] w-full items-center gap-5 rounded-lg border border-dashed border-white-100/25 bg-white-100/[0.03] p-4 text-left transition-colors duration-200 enabled:hover:border-orange-100 enabled:hover:bg-white-100/[0.06] disabled:opacity-60",
+					value && "border-solid",
+					isDragActive && "border-orange-100",
+					message && "border-red-400"
+				)}
+			>
+				{preview ? (
+					<img src={preview} alt="Preview of the chosen image" className="h-[72px] w-28 shrink-0 rounded-md bg-primary object-cover" />
+				) : (
+					<span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white-100/10" aria-hidden="true"><IconUpload /></span>
+				)}
+				<span className="min-w-0" role="status">
+					<span className={cn("block font-medium", value && !preparing && "truncate")}>
+						{preparing ? "Preparing your image…" : value ? value.name : isDragActive ? "Release to add the image" : "Choose a photo or drop it here"}
+					</span>
+					<span className="mt-0.5 block text-sm text-slate-300">
+						{value && !preparing ? "Ready to upload. Select to replace." : "JPG or PNG. Large photos are reduced for you."}
+					</span>
+				</span>
+			</button>
+			{message && <FieldError>{message}</FieldError>}
+		</div>
 	);
 };
-

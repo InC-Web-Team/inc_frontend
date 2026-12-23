@@ -4,6 +4,7 @@ import { API_BASE } from '../../app/config/api';
 const baseURL = `${API_BASE}/judge`;
 
 export const judgeAPI = createApi({
+    refetchOnMountOrArgChange: true,
     reducerPath: "judges",
     baseQuery: fetchBaseQuery({ baseUrl: baseURL }),
     endpoints: (builder) => ({

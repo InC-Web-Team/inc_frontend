@@ -1,72 +1,42 @@
-import { motion } from 'framer-motion';
+import { IconCheck } from '@tabler/icons-react';
+import { cn } from '../../lib/utils';
 
-const StepProgressBar = ({ steps, currentStep }) => {
-  const totalSteps = steps.length;
-  const progressWidth = `${(100 / (totalSteps - 1)) * currentStep}%`;
-
-  return (
-    <div className="w-full max-w-4xl mx-auto px-4">
-      <div className="mt-8 mb-16 relative">
-        {/* Background Line */}
-        <div className="absolute top-1/2 left-0 w-full h-1 bg-tertiary -translate-y-1/2" />
-        
-        {/* Progress Line */}
-        <motion.div 
-          className="absolute top-1/2 left-0 h-1 bg-orange-100 -translate-y-1/2"
-          initial={{ width: '0%' }}
-          animate={{ width: progressWidth }}
-          transition={{ duration: 0.4, ease: 'easeInOut' }}
-        />
-
-        {/* Steps */}
-        <div className="relative flex justify-between">
-          {steps.map(({ id, label }) => (
-            <div key={id} className="relative z-10">
-              {/* Step Circle */}
-              <div 
-                className={`w-12 h-12 rounded-full flex items-center justify-center border-2
-                  ${currentStep >= id - 1
-                    ? 'border-orange-500 bg-tertiary' 
-                    : 'border-gray-700 bg-tertiary'
-                  } transition-colors duration-300`}
-              >
-                {currentStep > id - 1 ? (
-                  <svg 
-                    className="w-6 h-6 text-orange-500" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={2} 
-                      d="M5 13l4 4L19 7" 
-                    />
-                  </svg>
-                ) : (
-                  <span className={`text-lg ${
-                    currentStep >= id - 1 ? 'text-orange-500' : 'text-gray-500'
-                  }`}>
-                    {id}
-                  </span>
-                )}
-              </div>
-              
-              {/* Step Label */}
-              <div className="absolute max-sm:hidden -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <span className={`text-sm font-medium ${
-                  currentStep >= id - 1 ? 'text-orange-500' : 'text-gray-500'
-                }`}>
-                  {label}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+// A list of steps beside the form on wide screens, and a bar above it on narrow ones
+const StepProgressBar = ({ steps, currentStep }) => (
+  <>
+    <div className="lg:hidden">
+      <p className="flex justify-between gap-4 font-medium">
+        {steps[currentStep]?.label ?? 'Submitted'}
+        <span className="tabular-nums text-slate-400">{Math.min(currentStep + 1, steps.length)} of {steps.length}</span>
+      </p>
+      <div className="mt-3 flex gap-1.5" aria-hidden="true">
+        {steps.map(({ id }, index) => (
+          <span key={id} className={cn('h-1 flex-1 rounded-full transition-colors duration-500', index <= currentStep ? 'bg-orange-100' : 'bg-white-100/15')} />
+        ))}
       </div>
     </div>
-  );
-};
+
+    <ol className="max-lg:hidden">
+      {steps.map(({ id, label }, index) => {
+        const done = currentStep > index;
+        const current = currentStep === index;
+        return (
+          <li key={id} aria-current={current ? 'step' : undefined} className="group/step relative flex items-center gap-4 pb-6 last:pb-0">
+            <span aria-hidden="true" className={cn('absolute left-[17px] top-9 h-[calc(100%-36px)] w-px group-last/step:hidden', done ? 'bg-orange-100' : 'bg-white-100/15')} />
+            <span
+              className={cn(
+                'grid size-9 shrink-0 place-items-center rounded-full border text-sm font-semibold transition-colors duration-300',
+                done ? 'border-orange-100 bg-orange-100 text-primary' : current ? 'border-orange-100 text-orange-100' : 'border-white-100/20 text-slate-400'
+              )}
+            >
+              {done ? <IconCheck size={18} aria-label="Completed" /> : id}
+            </span>
+            <span className={cn(current ? 'font-semibold' : 'font-medium', !done && !current && 'text-slate-400')}>{label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  </>
+);
 
 export default StepProgressBar;

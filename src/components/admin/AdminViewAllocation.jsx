@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
-import { Chip, Box, Typography, Card, CardContent, TextField, InputAdornment, MenuItem, Select, FormControl, InputLabel } from '@mui/material';
+import EventTabs from './EventTabs';
+import { Chip, Box, Typography, TextField, MenuItem, Select, FormControl, InputLabel } from '@mui/material';
 import { API_BASE } from '../../app/config/api';
 
 const AdminViewAllocations = () => {
@@ -192,6 +193,15 @@ const AdminViewAllocations = () => {
   }, [rows]);
 
   // Columns Definition
+  const selectEvent = (event) => {
+    setActiveTab(event);
+    setFilterStatus('all');
+    setFilterOnlineStatus('all');
+    setFilterDomain('all');
+    setFilterSlot('all');
+    setSearchEmail('');
+  };
+
   const columns = [
     { 
       field: 'serialNo', 
@@ -201,7 +211,7 @@ const AdminViewAllocations = () => {
       sortable: false,
       filterable: false
     },
-    { field: 'jid', headerName: 'JID', width: 100, minWidth: 100 },
+    { field: 'jid', headerName: 'Judge ID', width: 140, minWidth: 140 },
     { field: 'name', headerName: 'Judge Name', width: 200, minWidth: 200 },
     { field: 'email', headerName: 'Email', width: 250, minWidth: 200, flex: 1 },
     { field: 'phone', headerName: 'Phone', width: 150, minWidth: 130 },
@@ -223,7 +233,7 @@ const AdminViewAllocations = () => {
 
         if (!domains.length) {
           return (
-            <span className="text-zinc-500 text-sm italic">
+            <span className="text-slate-400 text-sm italic">
               No domains
             </span>
           );
@@ -244,7 +254,7 @@ const AdminViewAllocations = () => {
                 label={domain}
                 size="small"
                 sx={{
-                  bgcolor: '#27272a',
+                  bgcolor: '#060C1C',
                   color: '#e2e8f0',
                   fontSize: '0.75rem',
                   height: 24,
@@ -277,7 +287,7 @@ const AdminViewAllocations = () => {
 
         if (!slots.length) {
           return (
-            <span className="text-zinc-500 text-sm italic">
+            <span className="text-slate-400 text-sm italic">
               No slots
             </span>
           );
@@ -298,7 +308,7 @@ const AdminViewAllocations = () => {
                 label={slot}
                 size="small"
                 sx={{
-                  bgcolor: '#27272a',
+                  bgcolor: '#060C1C',
                   color: '#e2e8f0',
                   fontSize: '0.75rem',
                   height: 24,
@@ -320,11 +330,11 @@ const AdminViewAllocations = () => {
       width: 130,
       minWidth: 130,
       renderCell: (params) => (
-        <Box className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium
+        <Box className={`inline-flex items-center gap-1.5 px-3 py-1 text-sm font-medium
           ${params.value === 'Online'
-            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-            : 'bg-zinc-700 text-zinc-400 border border-zinc-600'}`}>
-          ● {params.value}
+            ? 'border border-light-blue text-light-blue'
+            : 'border border-slate-600 text-slate-300'}`}>
+          {params.value}
         </Box>
       ),
     },
@@ -336,7 +346,7 @@ const AdminViewAllocations = () => {
       width: 130,
       minWidth: 130,
       renderCell: (params) => (
-        <Typography fontWeight={600} color="#22c55e" fontSize="0.9rem">
+        <Typography fontWeight={600} color="#5F9DF7" fontSize="0.9rem">
           {params.value} / {params.row.totalAllocated}
         </Typography>
       ),
@@ -347,7 +357,7 @@ const AdminViewAllocations = () => {
       width: 110,
       minWidth: 110,
       renderCell: (params) => (
-        <Typography fontWeight={600} color={params.value > 0 ? "#eab308" : "#22c55e"} fontSize="0.9rem">
+        <Typography fontWeight={600} color={params.value > 0 ? "#d4621c" : "#5F9DF7"} fontSize="0.9rem">
           {params.value}
         </Typography>
       ),
@@ -363,7 +373,7 @@ const AdminViewAllocations = () => {
       renderCell: (params) => {
         const pid = params.value;
         if (pid === '-') {
-          return <span className="text-zinc-500 text-lg">-</span>;
+          return <span className="text-slate-400 text-lg">-</span>;
         }
 
         const chip = params.row[`proj${i + 1}Chip`];
@@ -389,198 +399,72 @@ const AdminViewAllocations = () => {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-zinc-950 text-white p-6 flex items-center justify-center">
-        <Typography variant="h5">Loading Judge Allocations...</Typography>
+      <section className="min-h-[50vh] flex items-center justify-center">
+        <Typography variant="h5">Loading judge allocations…</Typography>
       </section>
     );
   }
 
   if (error) {
     return (
-      <section className="min-h-screen bg-zinc-950 text-white p-6 flex items-center justify-center">
+      <section className="min-h-[50vh] flex items-center justify-center">
         <Typography variant="h6" color="error">{error}</Typography>
       </section>
     );
   }
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-white pt-20 pb-10 px-6">
-      <div className="max-w-[95rem] mx-auto">
-        <h1 className="font-bold text-4xl text-center mb-10 text-white tracking-tight">
-          Judge Allocations
-        </h1>
+    <section className="mx-auto w-full max-w-[90rem]">
+        <EventTabs value={activeTab} onSelect={selectEvent} events={["impetus", "concepts"]} />
+        <h2 className="mb-8 mt-6 text-2xl font-bold tracking-tight sm:text-3xl">Judge allocations: <span className="capitalize">{activeTab}</span></h2>
 
-        {/* Tabs */}
-        <div className="flex justify-center mb-10">
-          <div className="flex bg-zinc-900 rounded-xl p-1 border border-zinc-800">
-            <button
-              onClick={() => { 
-                setActiveTab('impetus'); 
-                setFilterStatus('all'); 
-                setFilterOnlineStatus('all'); 
-                setFilterDomain('all');
-                setFilterSlot('all');
-                setSearchEmail(''); 
-              }}
-              className={`px-10 py-3 rounded-lg font-medium transition-all ${
-                activeTab === 'impetus'
-                  ? 'bg-zinc-800 text-white shadow-lg'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Impetus
-            </button>
-            <button
-              onClick={() => { 
-                setActiveTab('concepts'); 
-                setFilterStatus('all'); 
-                setFilterOnlineStatus('all'); 
-                setFilterDomain('all');
-                setFilterSlot('all');
-                setSearchEmail(''); 
-              }}
-              className={`px-10 py-3 rounded-lg font-medium transition-all ${
-                activeTab === 'concepts'
-                  ? 'bg-zinc-800 text-white shadow-lg'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Concepts
-            </button>
-          </div>
-        </div>
-
-        {/* Summary Cards - 7 cards in a row including filtered count */}
-        <div className="grid grid-cols-2 md:grid-cols-7 gap-4 mb-8">
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#94a3b8" variant="body2" gutterBottom>Total Judges</Typography>
-              <Typography variant="h3" fontWeight={700} color="white">
-                {summary.total}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#22c55e" variant="body2" gutterBottom>Online</Typography>
-              <Typography variant="h3" fontWeight={700} color="#22c55e">
-                {summary.online}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#94a3b8" variant="body2" gutterBottom>Offline</Typography>
-              <Typography variant="h3" fontWeight={700} color="#94a3b8">
-                {summary.offline}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#22c55e" variant="body2" gutterBottom>Completed</Typography>
-              <Typography variant="h3" fontWeight={700} color="#22c55e">
-                {summary.completed}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#eab308" variant="body2" gutterBottom>Partially Done</Typography>
-              <Typography variant="h3" fontWeight={700} color="#eab308">
-                {summary.partial}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ bgcolor: '#18181b', border: '1px solid #3f3f46', borderRadius: 2 }}>
-            <CardContent className="text-center">
-              <Typography color="#ef4444" variant="body2" gutterBottom>Incomplete</Typography>
-              <Typography variant="h3" fontWeight={700} color="#ef4444">
-                {summary.incomplete}
-              </Typography>
-            </CardContent>
-          </Card>
-
-          {/* Filtered Results Card - Same style as other cards */}
-          <Card sx={{ 
-            bgcolor: '#18181b', 
-            border: '1px solid #3f3f46', 
-            borderRadius: 2,
-            background: 'linear-gradient(135deg, #1e1e2f 0%, #18181b 100%)'
-          }}>
-            <CardContent className="text-center">
-              <Typography color="#60a5fa" variant="body2" gutterBottom fontWeight={600}>
-                Filtered Results
-              </Typography>
-              <Typography variant="h3" fontWeight={700} color="#60a5fa">
-                {filteredRows.length}
-              </Typography>
-              <Typography variant="caption" color="#94a3b8" sx={{ mt: 0.5, display: 'block' }}>
-                out of {rows.length}
-              </Typography>
-            </CardContent>
-          </Card>
-        </div>
+        <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 sm:grid-cols-4 xl:grid-cols-7">
+          {[
+            ['All judges', summary.total],
+            ['Online', summary.online],
+            ['Offline', summary.offline],
+            ['Completed', summary.completed],
+            ['Partially done', summary.partial],
+            ['Incomplete', summary.incomplete],
+            ['Matching the filters', filteredRows.length],
+          ].map(([label, value]) => (
+            <div key={label} className="bg-tertiary p-5 last:max-xl:col-span-2">
+              <dt className="text-sm text-slate-300">{label}</dt>
+              <dd className="mt-1 text-3xl font-bold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
 
         {/* Filter Section */}
         <div className="flex flex-wrap gap-4 mb-6 items-center">
           {/* Evaluation Status Filters */}
           <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => setFilterStatus('all')}
-              className={`px-6 py-2.5 rounded-xl font-medium transition-all ${
-                filterStatus === 'all' ? 'bg-white text-black shadow-lg' : 'bg-zinc-800 hover:bg-zinc-700 text-white'
-              }`}
-            >
-              All Judges
-            </button>
-
-            <button
-              onClick={() => setFilterStatus('completed')}
-              className={`px-6 py-2.5 rounded-xl font-medium transition-all flex items-center gap-2 ${
-                filterStatus === 'completed' ? 'bg-emerald-600 text-white' : 'bg-zinc-800 hover:bg-zinc-700 text-white'
-              }`}
-            >
-              Completed
-            </button>
-
-            <button
-              onClick={() => setFilterStatus('partial')}
-              className={`px-6 py-2.5 rounded-xl font-medium transition-all flex items-center gap-2 ${
-                filterStatus === 'partial' ? 'bg-amber-600 text-white' : 'bg-zinc-800 hover:bg-zinc-700 text-white'
-              }`}
-            >
-              Partially Done
-            </button>
-
-            <button
-              onClick={() => setFilterStatus('incomplete')}
-              className={`px-6 py-2.5 rounded-xl font-medium transition-all flex items-center gap-2 ${
-                filterStatus === 'incomplete' ? 'bg-red-600 text-white' : 'bg-zinc-800 hover:bg-zinc-700 text-white'
-              }`}
-            >
-              Incomplete
-            </button>
+            {[['all', 'All judges'], ['completed', 'Completed'], ['partial', 'Partially done'], ['incomplete', 'Incomplete']].map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filterStatus === key}
+                onClick={() => setFilterStatus(key)}
+                className={`min-h-[40px] rounded-lg border px-4 text-sm font-medium transition-colors duration-200 ${filterStatus === key ? 'border-orange-100 bg-orange-100 text-primary' : 'border-slate-600 hover:border-light-blue'}`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           {/* Online/Offline Dropdown Filter */}
-          <FormControl sx={{ minWidth: 150 }} size="small">
-            <InputLabel sx={{ color: '#a1a1aa' }}>Online Status</InputLabel>
+          <FormControl sx={{ minWidth: 150, width: { xs: "100%", sm: "auto" } }} size="small">
+            <InputLabel sx={{ color: '#cbd5e1' }}>Online Status</InputLabel>
             <Select
               value={filterOnlineStatus}
               onChange={(e) => setFilterOnlineStatus(e.target.value)}
               label="Online Status"
               sx={{
                 color: 'white',
-                backgroundColor: '#27272a',
-                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#3f3f46' },
-                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#52525b' },
-                '& .MuiSvgIcon-root': { color: '#a1a1aa' }
+                backgroundColor: '#060C1C',
+                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#1e293b' },
+                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#334155' },
+                '& .MuiSvgIcon-root': { color: '#cbd5e1' }
               }}
             >
               <MenuItem value="all">All</MenuItem>
@@ -590,18 +474,18 @@ const AdminViewAllocations = () => {
           </FormControl>
 
           {/* Domain Filter Dropdown */}
-          <FormControl sx={{ minWidth: 200 }} size="small">
-            <InputLabel sx={{ color: '#a1a1aa' }}>Domain</InputLabel>
+          <FormControl sx={{ minWidth: 200, width: { xs: "100%", sm: "auto" } }} size="small">
+            <InputLabel sx={{ color: '#cbd5e1' }}>Domain</InputLabel>
             <Select
               value={filterDomain}
               onChange={(e) => setFilterDomain(e.target.value)}
               label="Domain"
               sx={{
                 color: 'white',
-                backgroundColor: '#27272a',
-                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#3f3f46' },
-                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#52525b' },
-                '& .MuiSvgIcon-root': { color: '#a1a1aa' }
+                backgroundColor: '#060C1C',
+                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#1e293b' },
+                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#334155' },
+                '& .MuiSvgIcon-root': { color: '#cbd5e1' }
               }}
             >
               {uniqueDomains.map(domain => (
@@ -613,18 +497,18 @@ const AdminViewAllocations = () => {
           </FormControl>
 
           {/* Slot Filter Dropdown */}
-          <FormControl sx={{ minWidth: 200 }} size="small">
-            <InputLabel sx={{ color: '#a1a1aa' }}>Slot</InputLabel>
+          <FormControl sx={{ minWidth: 200, width: { xs: "100%", sm: "auto" } }} size="small">
+            <InputLabel sx={{ color: '#cbd5e1' }}>Slot</InputLabel>
             <Select
               value={filterSlot}
               onChange={(e) => setFilterSlot(e.target.value)}
               label="Slot"
               sx={{
                 color: 'white',
-                backgroundColor: '#27272a',
-                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#3f3f46' },
-                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#52525b' },
-                '& .MuiSvgIcon-root': { color: '#a1a1aa' }
+                backgroundColor: '#060C1C',
+                '& .MuiOutlinedInput-notchedOutline': { borderColor: '#1e293b' },
+                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#334155' },
+                '& .MuiSvgIcon-root': { color: '#cbd5e1' }
               }}
             >
               {uniqueSlots.map(slot => (
@@ -637,7 +521,7 @@ const AdminViewAllocations = () => {
 
           {/* Email Search Input */}
           <TextField
-            placeholder="Search by email..."
+            placeholder="Search by email"
             value={searchEmail}
             onChange={(e) => setSearchEmail(e.target.value)}
             size="small"
@@ -645,25 +529,19 @@ const AdminViewAllocations = () => {
               minWidth: 250,
               '& .MuiOutlinedInput-root': {
                 color: 'white',
-                backgroundColor: '#27272a',
-                '& fieldset': { borderColor: '#3f3f46' },
-                '&:hover fieldset': { borderColor: '#52525b' },
+                backgroundColor: '#060C1C',
+                '& fieldset': { borderColor: '#1e293b' },
+                '&:hover fieldset': { borderColor: '#334155' },
               },
-              '& .MuiInputLabel-root': { color: '#a1a1aa' },
-              '& .MuiInputBase-input::placeholder': { color: '#71717a' }
+              '& .MuiInputLabel-root': { color: '#cbd5e1' },
+              '& .MuiInputBase-input::placeholder': { color: '#94a3b8' }
             }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <span className="text-zinc-400">🔍</span>
-                </InputAdornment>
-              ),
-            }}
+            inputProps={{ 'aria-label': 'Search by email' }}
           />
         </div>
 
         {/* DataGrid with fixed row height */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-tertiary">
           <div className="overflow-x-auto">
             <DataGrid
               rows={filteredRows}
@@ -681,32 +559,32 @@ const AdminViewAllocations = () => {
                 '& .MuiDataGrid-cell': {
                   color: '#e2e8f0',
                   fontSize: '0.9rem',
-                  borderRight: '1px solid #3f3f46',
+                  borderRight: '1px solid #1e293b',
                   padding: '6px 12px',
                   display: 'flex',
                   alignItems: 'center',
                 },
                 '& .MuiDataGrid-columnHeader': {
-                  backgroundColor: '#18181b',
-                  color: '#a1a1aa',
+                  backgroundColor: '#021720',
+                  color: '#cbd5e1',
                   fontWeight: 600,
                   fontSize: '0.9rem',
-                  borderBottom: '2px solid #52525b',
-                  borderRight: '1px solid #3f3f46',
+                  borderBottom: '2px solid #334155',
+                  borderRight: '1px solid #1e293b',
                 },
                 '& .MuiDataGrid-row': {
-                  borderBottom: '1px solid #27272a',
+                  borderBottom: '1px solid #060C1C',
                 },
                 '& .MuiDataGrid-row:hover': {
-                  backgroundColor: '#27272a',
+                  backgroundColor: '#060C1C',
                 },
                 '& .MuiDataGrid-toolbarContainer': {
-                  backgroundColor: '#18181b',
+                  backgroundColor: '#021720',
                   color: '#e2e8f0',
                   padding: '8px',
                 },
                 '& .MuiDataGrid-footerContainer': {
-                  backgroundColor: '#18181b',
+                  backgroundColor: '#021720',
                   color: '#e2e8f0',
                   display: 'flex',
                   justifyContent: 'center',
@@ -735,7 +613,7 @@ const AdminViewAllocations = () => {
                   color: '#e2e8f0',
                 },
                 '& .MuiTablePagination-actions button:hover': {
-                  backgroundColor: '#27272a',
+                  backgroundColor: '#060C1C',
                   color: '#fff',
                 },
                 '& .MuiSelect-icon': {
@@ -749,7 +627,6 @@ const AdminViewAllocations = () => {
             />
           </div>
         </div>
-      </div>
     </section>
   );
 };
