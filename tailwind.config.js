@@ -32,6 +32,11 @@ const config = {
       },
       animation: {
         expand: "expand 6s ease forwards",
+        page: "page 0.35s ease-out",
+        step: "step 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+        pop: "pop 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+        drop: "drop 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
+        float: "float 6s ease-in-out infinite",
         scroll:
           "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
         marquee: 'marquee 20s linear infinite',
@@ -41,6 +46,11 @@ const config = {
         spotlight: "spotlight 4s ease-out .75s 1 forwards",
       },
       keyframes: {
+        page: { from: { opacity: 0 } },
+        step: { from: { opacity: 0, transform: "translateY(18px)" } },
+        pop: { from: { opacity: 0, transform: "scale(0.9)" } },
+        drop: { from: { opacity: 0, transform: "translateY(-8px)" } },
+        float: { "50%": { transform: "translateY(-3%)" } },
         expand: {
           "0%": { width: "0" },
           "100%": { width: "100%" },

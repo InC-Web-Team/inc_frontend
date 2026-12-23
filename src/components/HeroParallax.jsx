@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Component, Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IconArrowRight } from "@tabler/icons-react";
 import { motion } from "framer-motion";
@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import scrollToTop from "../utils/scrollToTop";
 import Domains from "./Domains";
 import flareCurve from "../assets/flare_curve.webp";
+import cubePicture from "../assets/inc_cube.webp";
+import { cn } from "../lib/utils";
 
 const IncCanvas = lazy(() => import("./canvas/Inc"));
 
@@ -14,6 +16,45 @@ const FACTS = [
   { label: "Venue", value: "PICT, Dhankawadi, Pune" },
   { label: "Prize pool", value: "More than ₹7 lakh" },
 ];
+
+// Without 3D graphics, or if the cube cannot be downloaded, the page keeps the picture of the cube
+class CubeBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFail(); }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+const Cube = () => {
+  const [state, setState] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const onDrawn = useCallback(() => setState("drawn"), []);
+  // the picture takes over at once, and the cube is built again a few times before the picture stays
+  const onLost = useCallback(() => {
+    setState("failed");
+    setAttempt((count) => Math.min(count + 1, 3));
+  }, []);
+  const drawn = state === "drawn";
+
+  return (
+    <>
+      <img
+        src={cubePicture}
+        alt=""
+        width="1008"
+        height="1060"
+        className={cn("absolute inset-0 h-full w-full object-contain", state === "failed" && "animate-float", drawn && "opacity-0 transition-opacity delay-500 duration-300")}
+      />
+      <div className={cn("absolute inset-0", drawn ? "transition-opacity duration-500" : "opacity-0")}>
+        <CubeBoundary key={attempt} onFail={() => setState("failed")}>
+          <Suspense fallback={null}>
+            <IncCanvas onDrawn={onDrawn} onLost={onLost} />
+          </Suspense>
+        </CubeBoundary>
+      </div>
+    </>
+  );
+};
 
 // The introduction arrives in reading order
 const rise = (order) => ({
@@ -74,14 +115,12 @@ const Hero = () => {
             transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 lg:left-[5%]"
           >
-            <Suspense fallback={null}>
-              <IncCanvas />
-            </Suspense>
+            <Cube />
           </motion.div>
         </div>
       </div>
 
-      <motion.div {...rise(4)} className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-8 sm:pb-20">
+      <motion.div {...rise(4)} className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10">
         <Domains />
       </motion.div>
     </section>
