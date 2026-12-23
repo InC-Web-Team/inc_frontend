@@ -72,11 +72,14 @@ const Register = () => {
         </>
       }
     >
-      {ready && step === 0 && <ProjectDetailsFormStep {...stepProps} />}
-      {ready && step === 1 && <AddMemberStep {...stepProps} isPradnya={event === "pradnya"} />}
-      {ready && step === 2 && <CollegeDetailsStep {...stepProps} />}
-      {ready && step === 3 && <PaymentStep {...stepProps} amount={fees.national} imagePath={qr} />}
-      {step === 4 && <Registered eventName={eventData.name} />}
+      {/* the key replays the entrance at every step */}
+      <div key={step} className="animate-step">
+        {ready && step === 0 && <ProjectDetailsFormStep {...stepProps} />}
+        {ready && step === 1 && <AddMemberStep {...stepProps} isPradnya={event === "pradnya"} />}
+        {ready && step === 2 && <CollegeDetailsStep {...stepProps} />}
+        {ready && step === 3 && <PaymentStep {...stepProps} amount={fees.national} imagePath={qr} />}
+        {step === 4 && <Registered eventName={eventData.name} />}
+      </div>
     </FormShell>
   );
 };
@@ -95,7 +98,7 @@ const Registered = ({ eventName }) => {
 
   return (
     <div role="status" className="p-6 py-12 sm:p-10 lg:py-20">
-      <IconCircleCheck className="text-orange-100" size={64} stroke={1.5} aria-hidden="true" />
+      <IconCircleCheck className="animate-pop text-orange-100" size={64} stroke={1.5} aria-hidden="true" />
       <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">Thank you for registering</h2>
       <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-slate-300">
         Your {eventName} registration has been received. The organisers will verify your details, and a

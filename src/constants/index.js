@@ -247,13 +247,11 @@ const eventsData = {
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "12 March 2027",
   },
   concepts: {
     id: 'concepts',
     logo: concepts,
     criteria: "Final year students enrolled in a BE or BTech degree.",
-    schedule: "12 March 2027",
     name: "Concepts",
     notices: [
       "1. The Participants should be present on campus and the labs during the time period allocated.",
@@ -321,7 +319,6 @@ const eventsData = {
     prize: "Total cash prizes worth ₹7 lakh",
     note1: `🔹Judge's decision will be final.`,
     note3: `🔹Already registered candidates need not register again.`,
-    schedule: "12 March 2027",
     criteria: `Junior level: first and second year students of any undergraduate course.#$Senior level: third and final year students of any undergraduate course.`,
     logo: pradnya,
     name: "Pradnya",
@@ -448,7 +445,6 @@ const eventsData = {
 
     // contact: ['Apoorvaraj 8530191073 ', 'Mrugank 7083823772', 'Vrushali 9766176681', 'Aarti 9405119460'],
     button_link: "https://pictinc.org/register/events/impetus",
-    schedule: "12 March 2027",
   }, 
   */
 };

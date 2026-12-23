@@ -17,7 +17,7 @@ const Announcements = () => {
   return (
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
       {isOpen && (
-        <div id="announcements" className="panel w-[min(22rem,calc(100vw-2rem))] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
+        <div id="announcements" className="panel origin-bottom-right animate-pop w-[min(22rem,calc(100vw-2rem))] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
           <h2 className="text-lg font-semibold">Announcements</h2>
           <ul className="mt-4 divide-y divide-slate-800">
             {notifications.map((text) => <li key={text} className="py-3 text-slate-200">{text}</li>)}

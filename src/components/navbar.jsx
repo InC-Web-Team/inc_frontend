@@ -90,7 +90,7 @@ const Navbar = () => {
         className={cn(
           'block whitespace-nowrap py-2 font-medium transition-colors duration-200 hover:text-orange-100',
           isActive(link) && 'text-orange-100',
-          isCta && 'btn btn-primary inline-flex min-h-[44px] px-5 py-2 text-primary hover:text-primary'
+          isCta ? 'btn btn-primary inline-flex min-h-[44px] px-5 py-2 text-primary hover:text-primary' : 'nav-line w-fit'
         )}
       >
         {link.title}
@@ -109,9 +109,9 @@ const Navbar = () => {
             <img src={pict} alt="Pune Institute of Computer Technology" className="h-10 w-auto" />
           </a>
           <span className='h-9 w-px bg-slate-600' aria-hidden='true'></span>
-          <Link to='/' className='flex items-center gap-2.5'>
+          <Link to='/' aria-label='PICT InC 2027' className='flex items-center gap-2.5'>
             <img src={logo} alt="" className='size-10' />
-            <span className='font-semibold sm:text-lg'><span className='max-sm:hidden'>PICT </span>InC 2027</span>
+            <span className='font-semibold max-[359px]:hidden sm:text-lg'><span className='max-sm:hidden'>PICT </span>InC 2027</span>
           </Link>
         </div>
 
@@ -141,7 +141,7 @@ const Navbar = () => {
         <nav
           id='mobile-menu'
           aria-label='Main'
-          className={cn('max-h-[calc(100svh-72px)] overflow-y-auto border-t border-line bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
+          className={cn('max-h-[calc(100svh-72px)] overflow-y-auto animate-drop border-t border-line bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
         >
           <ul className='mx-auto flex max-w-7xl flex-col gap-2 text-lg'>
             {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}

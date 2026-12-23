@@ -1,6 +1,7 @@
 import { IconArrowUpRight, IconMail, IconMapPin, IconWorld } from "@tabler/icons-react";
 
 import { styles } from "../styles";
+import { Reveal } from "./ui/Reveal";
 
 const EMAIL = "inc@pict.edu";
 const DETAILS = [
@@ -26,10 +27,10 @@ const Contact = () => (
         </p>
       </div>
       <dl className="border-b border-line">
-        {DETAILS.map(({ Icon, label, text, action, href }) => {
+        {DETAILS.map(({ Icon, label, text, action, href }, index) => {
           const external = href.startsWith("http");
           return (
-            <div key={label} className="flex gap-5 border-t border-line py-6">
+            <Reveal key={label} delay={index * 0.08} className="flex gap-5 border-t border-line py-6">
               <Icon size={26} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
               <div>
                 <dt className="font-semibold">{label}</dt>
@@ -44,7 +45,7 @@ const Contact = () => (
                   </a>
                 </dd>
               </div>
-            </div>
+            </Reveal>
           );
         })}
       </dl>

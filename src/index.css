@@ -50,7 +50,30 @@
 
   .btn {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-2.5 font-semibold whitespace-nowrap
-      transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+      transition-[color,background-color,border-color,transform] duration-200 enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  a.btn {
+    @apply active:scale-[0.97];
+  }
+
+  /* the arrow of a button leans towards where it leads */
+  .btn .tabler-icon-arrow-right, .btn .tabler-icon-arrow-left {
+    @apply transition-transform duration-200;
+  }
+
+  .btn:hover .tabler-icon-arrow-right {
+    @apply translate-x-1;
+  }
+
+  .btn:hover .tabler-icon-arrow-left {
+    @apply -translate-x-1;
+  }
+
+  /* a line that is drawn under a link of the main menu */
+  .nav-line {
+    @apply bg-[linear-gradient(theme('colors.orange-100'),theme('colors.orange-100'))] bg-[length:0_2px] bg-[position:0_100%] bg-no-repeat
+      transition-[background-size,color] duration-300 hover:bg-[length:100%_2px] aria-[current]:bg-[length:100%_2px];
   }
 
   .btn-primary {

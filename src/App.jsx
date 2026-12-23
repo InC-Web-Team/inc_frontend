@@ -63,7 +63,7 @@ const App = () => {
 
           <Navbar />
 
-          <div className="relative z-0 bg-primary min-h-full" key={location.pathname}>
+          <div className="relative z-0 bg-primary min-h-full animate-page" key={location.pathname}>
             <main>
             <MotionConfig reducedMotion="user">
             <Suspense fallback={<PageLoading />}>

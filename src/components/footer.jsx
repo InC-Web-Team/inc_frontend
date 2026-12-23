@@ -16,15 +16,15 @@ const Column = ({ title, links }) => (
 )
 
 const Footer = () => {
-  // no invitation to register for visitors who are already registering
-  const isRegistering = useLocation().pathname.startsWith('/register')
+  // no invitation to register for visitors who are already registering, nor for organisers and judges
+  const isInvited = !/^\/(register|admin|auth|judge)/.test(useLocation().pathname)
 
   return (
   <footer className='w-full border-t border-line bg-tertiary'>
     <div className='mx-auto w-full max-w-7xl px-4 sm:px-8'>
-      {!isRegistering && <div className='flex flex-col gap-8 border-b border-line py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between'>
+      {isInvited && <div className='flex flex-col gap-8 border-b border-line py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between'>
         <h2 className='text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl'>
-          Join us at PICT, Pune <span className='block text-orange-100'>12, 13 and 15 March 2027</span>
+          Join us at PICT, Pune <span className='block text-orange-100'>for InC 2027</span>
         </h2>
         <Link to='/register' className='btn btn-primary min-h-[54px] self-start px-7 text-lg lg:self-auto'>Register now</Link>
       </div>}

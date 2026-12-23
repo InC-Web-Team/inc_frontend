@@ -4,6 +4,7 @@ import { IconDownload } from '@tabler/icons-react';
 
 import { eventsData, ruleBookLinks } from '../constants';
 import { EventMark } from './ui/EventMark';
+import { Reveal } from './ui/Reveal';
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel } from './ui/accordian';
 import scrollToTop from '../utils/scrollToTop';
 import { cn } from '../lib/utils';
@@ -16,10 +17,10 @@ const Fact = ({ label, children }) => (
 );
 
 const Block = ({ title, children }) => (
-  <section>
+  <Reveal as='section'>
     <h2 className='text-2xl font-semibold tracking-tight sm:text-3xl'>{title}</h2>
     <div className='mt-5'>{children}</div>
-  </section>
+  </Reveal>
 );
 
 const EventDetails = () => {
@@ -55,7 +56,7 @@ const EventDetails = () => {
       </nav>
 
       <header className='flex flex-col gap-x-14 gap-y-8 py-12 sm:py-16 md:flex-row md:items-center'>
-        <EventMark src={data.logo} className='size-32 shrink-0 sm:size-52' />
+        <EventMark key={data.id} src={data.logo} className='size-32 animate-pop shrink-0 sm:size-52' />
         <div>
           <h1 className='text-5xl font-semibold tracking-tight sm:text-7xl'>{data.name}</h1>
           <p className='mt-3 text-lg text-slate-300 sm:text-xl'>{data.short_desc}</p>
@@ -82,7 +83,6 @@ const EventDetails = () => {
           <Fact label='Eligibility'>
             {data.criteria.split('#$').map((c) => <span key={c} className='block [&+&]:mt-2'>{c}</span>)}
           </Fact>
-          <Fact label='Begins'>{data.schedule}</Fact>
           <Fact label='Team size'>{min_team_size} to {max_team_size} members</Fact>
           <Fact label='Fee per team'>{fees.national} for national entries, free for international entries</Fact>
           <Fact label='Prizes'>{data.prize}</Fact>

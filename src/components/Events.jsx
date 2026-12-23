@@ -14,7 +14,7 @@ const Fact = ({ label, children }) => (
 );
 
 const HostedEvent = ({ event, order }) => (
-  <Reveal as="li" delay={order * 0.08} className="panel group flex flex-col overflow-hidden">
+  <Reveal as="li" delay={order * 0.08} whileHover={{ y: -6, transition: { duration: 0.25 } }} className="panel group flex flex-col overflow-hidden">
     <EventBanner id={event._id} logo={event.logo} title={event.title} type={event.type} className="h-64" />
     <div className="flex grow flex-col p-6 sm:p-7">
       <p className="leading-relaxed text-slate-300">{event.description}</p>
@@ -54,7 +54,7 @@ const OtherEvent = ({ event }) => (
 );
 
 const Events = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-16 sm:px-8 sm:pt-24">
+  <section className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-16 sm:px-8 sm:pt-20">
     <span className="hash-span" id="events">&nbsp;</span>
     <h2 className={styles.sectionHeadText}>Events</h2>
     <p className="mt-4 max-w-[60ch] text-lg text-slate-300">
