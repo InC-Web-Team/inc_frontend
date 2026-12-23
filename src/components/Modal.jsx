@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { IconBell, IconX } from "@tabler/icons-react";
+import { IconBell, IconSpeakerphone, IconX } from "@tabler/icons-react";
 
 import { notifications } from "../constants";
 
@@ -20,7 +20,7 @@ const Announcements = () => {
         <div id="announcements" className="panel origin-bottom-right animate-pop w-[min(22rem,calc(100vw-2rem))] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
           <h2 className="text-lg font-semibold">Announcements</h2>
           <ul className="mt-4 divide-y divide-slate-800">
-            {notifications.map((text) => <li key={text} className="py-3 text-slate-200">{text}</li>)}
+            {notifications.map((text) => <li key={text} className="flex items-center gap-3 py-3 text-slate-200"><IconSpeakerphone size={20} stroke={1.75} className="shrink-0 text-orange-100" aria-hidden="true" />{text}</li>)}
           </ul>
           <Link to="/register" className="btn btn-primary mt-4 w-full">Register now</Link>
         </div>

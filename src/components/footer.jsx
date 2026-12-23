@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { IconArrowUp } from '@tabler/icons-react'
+import { IconArrowUp, IconMail, IconMapPin } from '@tabler/icons-react'
 import { logo } from '../assets'
 import { events, navLinks } from '../constants'
 import { cn } from '../lib/utils'
@@ -42,8 +42,9 @@ const Footer = () => {
         </Link>
         <div className='col-span-2 md:col-span-1'>
           <h3 className='text-sm text-slate-400'>Contact</h3>
-          <a href='mailto:inc@pict.edu' className={`mt-3 text-lg font-medium ${linkClass}`}>inc@pict.edu</a>
-          <address className='mt-2 max-w-[36ch] not-italic leading-relaxed text-slate-300'>
+          <a href='mailto:inc@pict.edu' className={cn(linkClass, 'mt-3 inline-flex items-center gap-2.5 text-lg font-medium')}><IconMail size={20} stroke={1.75} className='shrink-0 text-orange-100' aria-hidden='true' />inc@pict.edu</a>
+          <address className='mt-2 flex max-w-[40ch] gap-2.5 not-italic leading-relaxed text-slate-300'>
+            <IconMapPin size={20} stroke={1.75} className='mt-0.5 shrink-0 text-orange-100' aria-hidden='true' />
             Pune Institute of Computer Technology, Sr. No. 27, near Trimurti Chowk, Dhankawadi, Pune, Maharashtra 411043
           </address>
         </div>

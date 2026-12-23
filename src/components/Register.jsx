@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Link, useParams } from "react-router-dom";
-import { IconCircleCheck } from "@tabler/icons-react";
+import { IconCircleCheck, IconCurrencyRupee, IconUsers, IconWorld } from "@tabler/icons-react";
 
 import FormShell from "./forms/FormShell";
 import ProjectDetailsFormStep from "./forms/steps/projectDetails";
@@ -9,6 +9,7 @@ import AddMemberStep from "./forms/steps/addMembersStep";
 import CollegeDetailsStep from "./forms/steps/collegeDetailStep";
 import PaymentStep from "./forms/steps/paymentStep";
 import StepProgressBar from "./forms/stepProgress";
+import { FactLabel } from "./ui/FactLabel";
 import { resetForm } from "../app/features/form/formSlice";
 import { eventsData } from "../constants";
 import { qr } from "../assets";
@@ -65,9 +66,9 @@ const Register = () => {
         <>
           <StepProgressBar steps={STEPS.slice(firstStep).map((label, index) => ({ id: index + 1, label }))} currentStep={step - firstStep} />
           <dl className="mt-7 space-y-4 border-t border-line pt-6 max-lg:hidden">
-            <Fact label="Team size">{min_team_size} to {max_team_size} members</Fact>
-            <Fact label="National fee">{fees.national} per team</Fact>
-            <Fact label="International fee">Free</Fact>
+            <Fact Icon={IconUsers} label="Team size">{min_team_size} to {max_team_size} members</Fact>
+            <Fact Icon={IconCurrencyRupee} label="National fee">{fees.national} per team</Fact>
+            <Fact Icon={IconWorld} label="International fee">Free</Fact>
           </dl>
         </>
       }
@@ -86,10 +87,10 @@ const Register = () => {
 
 export default Register;
 
-const Fact = ({ label, children }) => (
+const Fact = ({ Icon, label, children }) => (
   <div>
-    <dt className="text-sm text-slate-400">{label}</dt>
-    <dd className="mt-0.5 font-medium">{children}</dd>
+    <FactLabel Icon={Icon}>{label}</FactLabel>
+    <dd className="mt-1 font-medium">{children}</dd>
   </div>
 );
 

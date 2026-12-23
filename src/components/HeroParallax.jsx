@@ -1,10 +1,11 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { IconArrowRight } from "@tabler/icons-react";
+import { IconArrowRight, IconCalendarEvent, IconMapPin, IconTrophy } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 
 import scrollToTop from "../utils/scrollToTop";
 import Domains from "./Domains";
+import { FactLabel } from "./ui/FactLabel";
 import flareCurve from "../assets/flare_curve.webp";
 import cubePicture from "../assets/inc_cube.webp";
 import { cn } from "../lib/utils";
@@ -12,9 +13,9 @@ import { cn } from "../lib/utils";
 const IncCanvas = lazy(() => import("./canvas/Inc"));
 
 const FACTS = [
-  { label: "Dates", value: "12, 13 and 15 March 2027" },
-  { label: "Venue", value: "PICT, Dhankawadi, Pune" },
-  { label: "Prize pool", value: "More than ₹7 lakh" },
+  { Icon: IconCalendarEvent, label: "Dates", value: "12, 13 and 15 March 2027" },
+  { Icon: IconMapPin, label: "Venue", value: "PICT, Dhankawadi, Pune" },
+  { Icon: IconTrophy, label: "Prize pool", value: "More than ₹7 lakh" },
 ];
 
 // Without 3D graphics, or if the cube cannot be downloaded, the page keeps the picture of the cube
@@ -86,10 +87,10 @@ const Hero = () => {
           </motion.p>
 
           <motion.dl {...rise(2)} className="mt-7 flex flex-wrap gap-x-8 gap-y-4 max-sm:flex-col max-sm:gap-0 xl:flex-nowrap">
-            {FACTS.map(({ label, value }) => (
+            {FACTS.map(({ Icon, label, value }) => (
               <div key={label} className="max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:border-t max-sm:border-line max-sm:py-2.5 xl:[&+&]:border-l xl:[&+&]:border-slate-700 xl:[&+&]:pl-8">
-                <dt className="text-slate-400 sm:text-sm">{label}</dt>
-                <dd className="whitespace-nowrap sm:mt-0.5 font-semibold">{value}</dd>
+                <FactLabel Icon={Icon} className="max-sm:text-base">{label}</FactLabel>
+                <dd className="whitespace-nowrap sm:mt-1 font-semibold">{value}</dd>
               </div>
             ))}
           </motion.dl>

@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { IconCurrencyRupee, IconSchool, IconUsers, IconWorld } from '@tabler/icons-react'
 import { events, eventsData } from '../constants'
 import { styles } from '../styles'
 import { EventBanner } from './ui/EventMark'
+import { FactLabel } from './ui/FactLabel'
 import { Reveal } from './ui/Reveal'
 import scrollToTop from '../utils/scrollToTop'
 
-const Fact = ({ label, children }) => (
+const Fact = ({ Icon, label, children }) => (
   <div className='flex justify-between gap-6 border-t border-line py-3'>
-    <dt className='text-slate-400'>{label}</dt>
+    <FactLabel Icon={Icon} className='text-base'>{label}</FactLabel>
     <dd className='text-right font-medium'>{children}</dd>
   </div>
 )
@@ -32,11 +34,11 @@ const RegisterHome = () => {
               <EventBanner as='h2' id={id} logo={logo} title={name} type={events.find((event) => event._id === id).type} markClassName="md:max-lg:-right-14 md:max-lg:top-1/2 md:max-lg:size-48 md:max-lg:-translate-y-1/2" className='h-44 md:max-lg:h-auto md:max-lg:w-[38%] md:max-lg:shrink-0 lg:h-56' />
               <div className='flex grow flex-col p-6 sm:p-7'>
               <dl className='-mt-3 mb-7 [&>div:first-child]:border-t-0'>
-                <Fact label='Team size'>{min_team_size} to {max_team_size} members</Fact>
-                <Fact label='National fee'>{fees.national} per team</Fact>
-                <Fact label='International fee'>Free</Fact>
+                <Fact Icon={IconUsers} label='Team size'>{min_team_size} to {max_team_size} members</Fact>
+                <Fact Icon={IconCurrencyRupee} label='National fee'>{fees.national} per team</Fact>
+                <Fact Icon={IconWorld} label='International fee'>Free</Fact>
                 <div className='border-t border-line pt-3'>
-                  <dt className='text-slate-400'>Eligibility</dt>
+                  <FactLabel Icon={IconSchool} className='text-base'>Eligibility</FactLabel>
                   <dd className='mt-1 font-medium'>
                     {criteria.split('#$').map((line) => <span key={line} className='mt-1 block'>{line}</span>)}
                   </dd>

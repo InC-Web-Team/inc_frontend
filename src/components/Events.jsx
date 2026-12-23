@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowUpRight, IconCurrencyRupee, IconUsers } from "@tabler/icons-react";
 
 import { events, eventsData } from "../constants";
 import { styles } from "../styles";
 import { EventBanner, EventMark } from "./ui/EventMark";
+import { FactLabel } from "./ui/FactLabel";
 import { Reveal } from "./ui/Reveal";
 
-const Fact = ({ label, children }) => (
+const Fact = ({ Icon, label, children }) => (
   <div>
-    <dt className="text-sm text-slate-400">{label}</dt>
-    <dd className="mt-0.5 font-medium">{children}</dd>
+    <FactLabel Icon={Icon}>{label}</FactLabel>
+    <dd className="mt-1 font-medium">{children}</dd>
   </div>
 );
 
@@ -19,8 +20,8 @@ const HostedEvent = ({ event, order }) => (
     <div className="flex grow flex-col p-6 sm:p-7">
       <p className="leading-relaxed text-slate-300">{event.description}</p>
       <dl className="mb-7 mt-6 grid grid-cols-2 gap-6 border-t border-line pt-5">
-        <Fact label="Team">{event.team_size.replace("Teams of ", "")} members</Fact>
-        <Fact label="National fee">{eventsData[event._id].registrations.fees.national} per team</Fact>
+        <Fact Icon={IconUsers} label="Team">{event.team_size.replace("Teams of ", "")} members</Fact>
+        <Fact Icon={IconCurrencyRupee} label="National fee">{eventsData[event._id].registrations.fees.national} per team</Fact>
       </dl>
       <div className="mt-auto grid grid-cols-2 gap-3">
         <Link to={`/register/${event._id}`} aria-label={`Register for ${event.title}`} className="btn btn-primary px-4">Register</Link>

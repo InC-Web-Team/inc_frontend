@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
-import { IconDownload } from '@tabler/icons-react';
+import { IconCurrencyRupee, IconDownload, IconSchool, IconTrophy, IconUsers } from '@tabler/icons-react';
 
 import { eventsData, ruleBookLinks } from '../constants';
 import { EventMark } from './ui/EventMark';
+import { FactLabel } from './ui/FactLabel';
 import { Reveal } from './ui/Reveal';
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel } from './ui/accordian';
 import scrollToTop from '../utils/scrollToTop';
 import { cn } from '../lib/utils';
 
-const Fact = ({ label, children }) => (
+const Fact = ({ Icon, label, children }) => (
   <div className='border-t border-line py-4 first:border-t-0 md:max-lg:[&:nth-child(2)]:border-t-0'>
-    <dt className='text-sm text-slate-400'>{label}</dt>
-    <dd className='mt-1 font-medium'>{children}</dd>
+    <FactLabel Icon={Icon}>{label}</FactLabel>
+    <dd className='mt-1.5 font-medium'>{children}</dd>
   </div>
 );
 
@@ -80,12 +81,12 @@ const EventDetails = () => {
       <div className='grid gap-x-16 gap-y-10 sm:gap-y-12 lg:grid-cols-[1fr_1.9fr]'>
         <div className='panel self-start p-6 sm:p-8 lg:sticky lg:top-24'>
         <dl className='-mt-4 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-10'>
-          <Fact label='Eligibility'>
+          <Fact Icon={IconSchool} label='Eligibility'>
             {data.criteria.split('#$').map((c) => <span key={c} className='block [&+&]:mt-2'>{c}</span>)}
           </Fact>
-          <Fact label='Team size'>{min_team_size} to {max_team_size} members</Fact>
-          <Fact label='Fee per team'>{fees.national} for national entries, free for international entries</Fact>
-          <Fact label='Prizes'>{data.prize}</Fact>
+          <Fact Icon={IconUsers} label='Team size'>{min_team_size} to {max_team_size} members</Fact>
+          <Fact Icon={IconCurrencyRupee} label='Fee per team'>{fees.national} for national entries, free for international entries</Fact>
+          <Fact Icon={IconTrophy} label='Prizes'>{data.prize}</Fact>
         </dl>
         {isRegistrationOpen && (
           <Link to={`/register/${data.id}`} className='btn btn-primary mt-4 w-full'>

@@ -31,7 +31,7 @@ const Contact = () => (
           const external = href.startsWith("http");
           return (
             <Reveal key={label} delay={index * 0.08} className="flex gap-5 border-t border-line py-6">
-              <Icon size={26} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <Icon size={26} stroke={1.75} className="mt-0.5 shrink-0 text-orange-100" aria-hidden="true" />
               <div>
                 <dt className="font-semibold">{label}</dt>
                 <dd className="mt-1 max-w-[42ch] leading-relaxed text-slate-300 [&>a]:text-white-100">

@@ -1,6 +1,9 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { IconMenu2, IconX } from '@tabler/icons-react'
+import {
+  IconArrowsExchange, IconCalendarEvent, IconChartBar, IconClipboardCheck, IconClock, IconHome, IconInfoCircle, IconLayoutDashboard,
+  IconLogout, IconMail, IconMenu2, IconRosetteDiscountCheck, IconUser, IconUserMinus, IconUserPlus, IconUserSearch, IconUsers, IconUsersGroup, IconX,
+} from '@tabler/icons-react'
 
 import { navLinks, adminNavlinks, judgeNavLinks, } from '../constants'
 
@@ -11,6 +14,14 @@ import { useDispatch } from 'react-redux'
 import { resetAuthState } from '../app/features/auth/authSlice'
 import { toast } from 'react-toastify'
 import { cn } from '../lib/utils'
+
+// The icons of the menu on phones and tablets, by the title of the link
+const ICONS = {
+  About: IconInfoCircle, Events: IconCalendarEvent, Committee: IconUsersGroup, Contact: IconMail,
+  Dashboard: IconLayoutDashboard, Verify: IconRosetteDiscountCheck, 'Follow-up': IconClock, Teams: IconUsers, Allocate: IconUserPlus, Deallocate: IconUserMinus,
+  'View Allocations': IconClipboardCheck, 'Project Judges': IconUserSearch, Analytics: IconChartBar, Reallocate: IconArrowsExchange,
+  Home: IconHome, Evaluate: IconClipboardCheck, Profile: IconUser, Logout: IconLogout,
+}
 
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
@@ -144,7 +155,15 @@ const Navbar = () => {
           className={cn('max-h-[calc(100svh-72px)] overflow-y-auto animate-drop border-t border-line bg-tertiary px-4 py-5 sm:px-8', isAdmin ? '2xl:hidden' : 'md:hidden')}
         >
           <ul className='mx-auto flex max-w-7xl flex-col gap-2 text-lg'>
-            {navItems.map((link) => <li key={link.id}>{renderItem(link)}</li>)}
+            {navItems.map((link) => {
+              const Icon = ICONS[link.title]
+              return (
+                <li key={link.id} className='flex items-center gap-4'>
+                  {Icon && <Icon size={22} stroke={1.75} className='shrink-0 text-orange-100' aria-hidden='true' />}
+                  {renderItem(link)}
+                </li>
+              )
+            })}
           </ul>
         </nav>
       )}

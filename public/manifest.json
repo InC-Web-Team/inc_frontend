@@ -4,32 +4,40 @@
   "description": "Join PICT InC 2027, the ultimate techfest featuring competitions, workshops, and networking opportunities!",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
     },
     {
       "src": "logo-192.png",
       "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any maskable"
+      "sizes": "192x192"
     },
     {
       "src": "logo-512.png",
       "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "logo-maskable-512.png",
+      "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "landscape",
-  "theme_color": "#000609",
-  "background_color": "#ffffff",
+  "theme_color": "#000c12",
+  "background_color": "#000c12",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["events", "technology", "education", "conference"],
+  "categories": [
+    "events",
+    "technology",
+    "education",
+    "conference"
+  ],
   "screenshots": [
     {
       "src": "screenshot.png",
