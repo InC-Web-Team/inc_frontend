@@ -453,7 +453,7 @@ const AdminViewAllocations = () => {
           </div>
 
           {/* Online/Offline Dropdown Filter */}
-          <FormControl sx={{ minWidth: 150 }} size="small">
+          <FormControl sx={{ minWidth: 150, width: { xs: "100%", sm: "auto" } }} size="small">
             <InputLabel sx={{ color: '#cbd5e1' }}>Online Status</InputLabel>
             <Select
               value={filterOnlineStatus}
@@ -474,7 +474,7 @@ const AdminViewAllocations = () => {
           </FormControl>
 
           {/* Domain Filter Dropdown */}
-          <FormControl sx={{ minWidth: 200 }} size="small">
+          <FormControl sx={{ minWidth: 200, width: { xs: "100%", sm: "auto" } }} size="small">
             <InputLabel sx={{ color: '#cbd5e1' }}>Domain</InputLabel>
             <Select
               value={filterDomain}
@@ -497,7 +497,7 @@ const AdminViewAllocations = () => {
           </FormControl>
 
           {/* Slot Filter Dropdown */}
-          <FormControl sx={{ minWidth: 200 }} size="small">
+          <FormControl sx={{ minWidth: 200, width: { xs: "100%", sm: "auto" } }} size="small">
             <InputLabel sx={{ color: '#cbd5e1' }}>Slot</InputLabel>
             <Select
               value={filterSlot}

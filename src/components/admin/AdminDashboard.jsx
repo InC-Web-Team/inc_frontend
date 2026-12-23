@@ -45,7 +45,7 @@ const AdminDashboard = () => {
   return (
     <section className='w-full max-w-7xl mx-auto flex flex-col gap-8'>
       <h1 className='text-2xl font-bold tracking-tight sm:text-3xl'>Total registrations: <span className='tabular-nums text-orange-100'>{totalRegs}</span></h1>
-      <div className='grid gap-6 lg:grid-cols-3'>
+      <div className='grid gap-5 md:grid-cols-3 lg:gap-6 [&>*]:min-w-0'>
         <DashboardCard event_name={'Impetus'} verified={impetus} pending={impetusPending} incomplete={impetusIncomplete} isLoading={isFetching} />
         <DashboardCard event_name={'Concepts'} verified={concepts} pending={conceptsPending} incomplete={conceptsIncomplete} isLoading={isFetching} />
         <DashboardCard event_name={'Pradnya'} verified={pradnya} pending={pradnyaPending} incomplete={pradnyaIncomplete} isLoading={isFetching} />
@@ -75,13 +75,13 @@ const DashboardCard = ({ event_name, verified, pending, incomplete, isLoading })
   };
 
   return (
-    <div className='panel flex h-[450px] flex-col items-center justify-between p-8'>
+    <div className='panel flex h-[400px] flex-col items-center justify-between p-5 lg:h-[450px] lg:p-8'>
       <h2 className='text-2xl font-semibold'>{event_name}</h2>
       {isLoading ? <Loader /> : 
       <div className='h-[250px] w-full max-w-[300px]'>
         <Doughnut 
           data={data} 
-          options={{ maintainAspectRatio: false, aspectRatio: 1, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Poppins' } } } } }}
+          options={{ maintainAspectRatio: false, aspectRatio: 1, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, boxHeight: 10, usePointStyle: true, font: { family: 'Poppins' } } } } }}
         />
       </div>}
       <FormButton text='Review entries' onClick={() => navigate(`/admin/verify/${event_name.toLowerCase()}`)} />

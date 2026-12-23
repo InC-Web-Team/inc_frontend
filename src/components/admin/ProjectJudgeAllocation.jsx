@@ -754,8 +754,8 @@ const ProjectJudgesAllocation = () => {
         {/* Filters Row */}
         <div className="flex flex-wrap items-center gap-6 mb-8">
           {/* Date Filter */}
-          <div className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-slate-300">Date</span>
+          <div className="flex items-center gap-3 max-sm:w-full">
+            <span className="whitespace-nowrap text-slate-300 max-sm:w-24 max-sm:shrink-0">Date</span>
             <input 
               type="date" 
               aria-label="Date" value={selectedDate} 
@@ -773,8 +773,8 @@ const ProjectJudgesAllocation = () => {
           </div>
 
           {/* Domain Filter */}
-          <div className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-slate-300">Domain</span>
+          <div className="flex items-center gap-3 max-sm:w-full">
+            <span className="whitespace-nowrap text-slate-300 max-sm:w-24 max-sm:shrink-0">Domain</span>
             <select 
               aria-label="Domain" value={domainFilter} 
               onChange={(e) => setDomainFilter(e.target.value)} 
@@ -796,8 +796,8 @@ const ProjectJudgesAllocation = () => {
           </div>
 
           {/* Mode Filter */}
-          <div className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-slate-300">Mode</span>
+          <div className="flex items-center gap-3 max-sm:w-full">
+            <span className="whitespace-nowrap text-slate-300 max-sm:w-24 max-sm:shrink-0">Mode</span>
             <select 
               aria-label="Mode" value={modeFilter} 
               onChange={(e) => setModeFilter(e.target.value)} 
@@ -819,8 +819,8 @@ const ProjectJudgesAllocation = () => {
           </div>
 
           {/* Lab / Session Filter */}
-          <div className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-slate-300">Lab / Session</span>
+          <div className="flex items-center gap-3 max-sm:w-full">
+            <span className="whitespace-nowrap text-slate-300 max-sm:w-24 max-sm:shrink-0">Lab / Session</span>
             <select 
               aria-label="Lab or session" value={labFilter} 
               onChange={(e) => setLabFilter(e.target.value)} 

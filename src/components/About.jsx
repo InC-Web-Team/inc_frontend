@@ -3,10 +3,10 @@ import { Reveal } from "./ui/Reveal";
 
 const About = () => (
   <section className="relative border-y border-line bg-tertiary">
-    <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
+    <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:py-28">
       <span className="hash-span" id="about">&nbsp;</span>
       <h2 className={`${styles.sectionHeadText} max-w-[18ch]`}>A stage for student innovation</h2>
-      <div className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[1.7fr_1fr]">
+      <div className="mt-8 grid gap-x-10 gap-y-10 sm:mt-12 md:grid-cols-[1.7fr_1fr] lg:gap-x-16">
         <Reveal>
           <p className="max-w-[44ch] text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
             Impetus and Concepts (InC) is an intercollegiate, international-level competition recognised by

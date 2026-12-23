@@ -14,8 +14,8 @@ const Fact = ({ label, children }) => (
 );
 
 const HostedEvent = ({ event, order }) => (
-  <Reveal as="li" delay={order * 0.08} whileHover={{ y: -6, transition: { duration: 0.25 } }} className="panel group flex flex-col overflow-hidden">
-    <EventBanner id={event._id} logo={event.logo} title={event.title} type={event.type} className="h-64" />
+  <Reveal as="li" delay={order * 0.08} whileHover={{ y: -6, transition: { duration: 0.25 } }} className="panel group flex flex-col overflow-hidden md:max-lg:flex-row">
+    <EventBanner id={event._id} logo={event.logo} title={event.title} type={event.type} markClassName="md:max-lg:-right-14 md:max-lg:top-1/2 md:max-lg:size-48 md:max-lg:-translate-y-1/2" className="h-48 md:max-lg:h-auto md:max-lg:w-[38%] md:max-lg:shrink-0 lg:h-64" />
     <div className="flex grow flex-col p-6 sm:p-7">
       <p className="leading-relaxed text-slate-300">{event.description}</p>
       <dl className="mb-7 mt-6 grid grid-cols-2 gap-6 border-t border-line pt-5">
@@ -54,16 +54,16 @@ const OtherEvent = ({ event }) => (
 );
 
 const Events = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-16 sm:px-8 sm:pt-20">
+  <section className="relative mx-auto w-full max-w-7xl px-4 pb-4 pt-10 sm:px-8 sm:pt-20">
     <span className="hash-span" id="events">&nbsp;</span>
     <h2 className={styles.sectionHeadText}>Events</h2>
     <p className="mt-4 max-w-[60ch] text-lg text-slate-300">
       Three competitions, each with its own audience. Choose the one that suits your year of study.
     </p>
-    <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+    <ul className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
       {events.filter((event) => event.art).map((event, order) => <HostedEvent key={event.id} event={event} order={order} />)}
     </ul>
-    <ul className="mt-6 grid gap-6 md:grid-cols-2">
+    <ul className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 md:grid-cols-2">
       {events.filter((event) => !event.art).map((event) => <OtherEvent key={event.id} event={event} />)}
     </ul>
   </section>

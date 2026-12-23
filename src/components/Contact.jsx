@@ -17,9 +17,9 @@ const DETAILS = [
 ];
 
 const Contact = () => (
-  <section className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28">
+  <section className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
     <span className="hash-span" id="contact">&nbsp;</span>
-    <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+    <div className="grid gap-x-10 gap-y-8 md:grid-cols-[1fr_1.3fr] lg:grid-cols-2 lg:gap-x-16">
       <div>
         <h2 className={styles.sectionHeadText}>Contact us</h2>
         <p className="mt-4 max-w-[42ch] text-lg text-slate-300">

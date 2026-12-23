@@ -75,7 +75,7 @@ const Hero = () => {
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_60%_at_74%_28%,rgba(23,70,162,0.65),transparent_70%),radial-gradient(ellipse_45%_45%_at_100%_75%,rgba(212,98,28,0.28),transparent_70%),radial-gradient(ellipse_40%_50%_at_0%_0%,rgba(23,70,162,0.25),transparent_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
       <div className="absolute inset-0 -z-20 bg-grid-white/[0.05] [mask-image:radial-gradient(ellipse_75%_65%_at_65%_30%,black,transparent)]" />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-x-6 gap-y-4 px-4 pb-10 pt-28 sm:px-8 lg:min-h-[calc(100svh-17rem)] lg:grid-cols-[1.15fr_1fr] lg:pb-8 lg:pt-24">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-x-6 gap-y-4 px-4 pb-8 pt-24 sm:px-8 sm:pt-28 md:grid-cols-[1.15fr_1fr] lg:min-h-[calc(100svh-17rem)] lg:pt-24">
         <div>
           <motion.h1 {...rise(0)} className="text-[clamp(2.75rem,min(6.4vw,10.5svh),5.25rem)] font-semibold leading-[1.02] tracking-tight">
             Impetus and Concepts <span className="text-orange-100">2027</span>
@@ -85,20 +85,20 @@ const Hero = () => {
             together student innovators from India and abroad for three days of projects and programming.
           </motion.p>
 
-          <motion.dl {...rise(2)} className="mt-7 flex flex-wrap gap-x-8 gap-y-4 xl:flex-nowrap">
+          <motion.dl {...rise(2)} className="mt-7 flex flex-wrap gap-x-8 gap-y-4 max-sm:flex-col max-sm:gap-0 xl:flex-nowrap">
             {FACTS.map(({ label, value }) => (
-              <div key={label} className="border-l-0 xl:[&+&]:border-l xl:[&+&]:border-slate-700 xl:[&+&]:pl-8">
-                <dt className="text-sm text-slate-400">{label}</dt>
-                <dd className="mt-0.5 whitespace-nowrap font-semibold">{value}</dd>
+              <div key={label} className="max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:border-t max-sm:border-line max-sm:py-2.5 xl:[&+&]:border-l xl:[&+&]:border-slate-700 xl:[&+&]:pl-8">
+                <dt className="text-slate-400 sm:text-sm">{label}</dt>
+                <dd className="whitespace-nowrap sm:mt-0.5 font-semibold">{value}</dd>
               </div>
             ))}
           </motion.dl>
 
-          <motion.div {...rise(3)} className="mt-8 flex flex-wrap gap-4">
-            <Link to="/register" className="btn btn-primary min-h-[54px] px-7 text-lg">
+          <motion.div {...rise(3)} className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
+            <Link to="/register" className="btn btn-primary min-h-[54px] px-7 text-lg max-sm:w-full">
               Register now <IconArrowRight size={22} aria-hidden="true" />
             </Link>
-            <Link to="/#events" className="btn btn-outline min-h-[54px] px-7 text-lg">Explore the events</Link>
+            <Link to="/#events" className="btn btn-outline min-h-[54px] px-7 text-lg max-sm:w-full">Explore the events</Link>
           </motion.div>
         </div>
 

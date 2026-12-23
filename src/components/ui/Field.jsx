@@ -47,4 +47,4 @@ export const FormSection = ({ title, children }) => (
 );
 
 export const formClass = "space-y-10 p-5 sm:p-10";
-export const actionsClass = "flex justify-between gap-3 border-t border-line pt-8";
+export const actionsClass = "flex justify-between gap-3 border-t border-line pt-8 max-sm:[&>.btn-primary]:flex-1";

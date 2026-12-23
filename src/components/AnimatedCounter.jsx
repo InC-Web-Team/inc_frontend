@@ -23,7 +23,7 @@ const AnimatedCounter = () => {
 
   return (
     <section className="border-b border-line">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1fr_auto]">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_auto]">
         <div>
           <h2 className={styles.sectionHeadText}>A prize pool of more than</h2>
           <p className="mt-4 max-w-[46ch] text-lg text-slate-300">
@@ -39,7 +39,7 @@ const AnimatedCounter = () => {
         >
           {format(PRIZE_POOL)}
         </p>
-        <Link to="/register" className="btn btn-primary justify-self-start lg:hidden">
+        <Link to="/register" className="btn btn-primary sm:justify-self-start lg:hidden">
           Register your team
         </Link>
       </div>

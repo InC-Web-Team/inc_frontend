@@ -10,7 +10,7 @@ import scrollToTop from '../utils/scrollToTop';
 import { cn } from '../lib/utils';
 
 const Fact = ({ label, children }) => (
-  <div className='border-t border-line py-4 first:border-t-0'>
+  <div className='border-t border-line py-4 first:border-t-0 md:max-lg:[&:nth-child(2)]:border-t-0'>
     <dt className='text-sm text-slate-400'>{label}</dt>
     <dd className='mt-1 font-medium'>{children}</dd>
   </div>
@@ -55,12 +55,12 @@ const EventDetails = () => {
         </ul>
       </nav>
 
-      <header className='flex flex-col gap-x-14 gap-y-8 py-12 sm:py-16 md:flex-row md:items-center'>
-        <EventMark key={data.id} src={data.logo} className='size-32 animate-pop shrink-0 sm:size-52' />
+      <header className='flex flex-col gap-x-14 gap-y-6 py-9 sm:py-16 md:flex-row md:items-center'>
+        <EventMark key={data.id} src={data.logo} className='size-24 animate-pop shrink-0 sm:size-52' />
         <div>
           <h1 className='text-5xl font-semibold tracking-tight sm:text-7xl'>{data.name}</h1>
           <p className='mt-3 text-lg text-slate-300 sm:text-xl'>{data.short_desc}</p>
-          <div className='mt-7 flex flex-wrap gap-4'>
+          <div className='mt-6 flex flex-wrap gap-3 max-sm:[&>a]:flex-1 sm:mt-7 sm:gap-4'>
             {isRegistrationOpen ? (
               <Link to={`/register/${data.id}`} className='btn btn-primary'>
                 Register now
@@ -77,9 +77,9 @@ const EventDetails = () => {
         </div>
       </header>
 
-      <div className='grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.9fr]'>
+      <div className='grid gap-x-16 gap-y-10 sm:gap-y-12 lg:grid-cols-[1fr_1.9fr]'>
         <div className='panel self-start p-6 sm:p-8 lg:sticky lg:top-24'>
-        <dl className='-mt-4'>
+        <dl className='-mt-4 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-10'>
           <Fact label='Eligibility'>
             {data.criteria.split('#$').map((c) => <span key={c} className='block [&+&]:mt-2'>{c}</span>)}
           </Fact>

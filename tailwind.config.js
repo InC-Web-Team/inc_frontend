@@ -7,6 +7,8 @@ import svgToDataUri from "mini-svg-data-uri";
 const config = {
   content: ["./src/**/*.{js,jsx}"],
   mode: "jit",
+  // a colour change on hover does not stay after a tap on a touch screen
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
